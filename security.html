@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0A1628">
+  <meta name="robots" content="index, follow">
+  <title>Безопасность — Кварто</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230A1628'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%23D4AF37' stroke-width='2'/%3E%3Cpath d='M22 16v32M43 16 25 32l19 16' fill='none' stroke='%23D4AF37' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #0A1628; --card: #12233F; --gold: #D4AF37; --gold-light: #F4D98B; --text: #FFFFFF; --muted: #A8B2C1; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--text); background: var(--bg); font-family: "Manrope", "Segoe UI", Arial, sans-serif; font-size: 16px; line-height: 1.75; -webkit-font-smoothing: antialiased; }
+    a { color: var(--gold); text-underline-offset: 3px; }
+    ::selection { color: var(--bg); background: var(--gold); }
+    .bar { position: sticky; z-index: 5; top: 0; border-bottom: 1px solid rgba(212, 175, 55, 0.25); background: rgba(10, 22, 40, 0.9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+    .bar-inner, main, footer { width: calc(100% - 40px); max-width: 820px; margin-inline: auto; }
+    .bar-inner { display: flex; min-height: 64px; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--gold); font-family: "Cormorant Garamond", Georgia, serif; font-size: 24px; font-weight: 600; letter-spacing: 0.06em; text-decoration: none; }
+    .brand svg { width: 32px; height: 32px; }
+    .back { color: var(--muted); font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-decoration: none; text-transform: uppercase; transition: color 0.3s; }
+    .back:hover { color: var(--gold); }
+    main { padding: 56px 0 72px; }
+    .kicker { margin: 0 0 14px; color: var(--gold); font-size: 11px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; }
+    h1 { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(2.4rem, 6vw, 3.6rem); font-weight: 500; line-height: 1.08; }
+    .meta { margin: 18px 0 0; color: var(--muted); font-size: 14px; }
+    .notice { margin: 32px 0 0; padding: 18px 20px; border: 1px dashed rgba(212, 175, 55, 0.5); border-radius: 12px; color: var(--muted); font-size: 14px; }
+    .notice strong { color: var(--gold-light); }
+    nav.toc { margin: 36px 0 0; padding: 22px 24px; border: 1px solid rgba(212, 175, 55, 0.15); border-radius: 16px; background: var(--card); }
+    nav.toc p { margin: 0 0 10px; color: var(--gold); font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+    nav.toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 32px; }
+    nav.toc li { break-inside: avoid; color: var(--muted); font-size: 14px; }
+    nav.toc a { color: var(--muted); text-decoration: none; }
+    nav.toc a:hover { color: var(--gold); }
+    section { margin-top: 48px; scroll-margin-top: 84px; }
+    h2 { margin: 0 0 14px; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.9rem; font-weight: 500; line-height: 1.2; }
+    h2 span { color: var(--gold); }
+    p, li { color: #D5DBE4; }
+    p { margin: 0 0 14px; }
+    ul, ol { margin: 0 0 14px; padding-left: 22px; }
+    li + li { margin-top: 6px; }
+    table { width: 100%; margin: 6px 0 16px; border-collapse: collapse; font-size: 15px; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid rgba(168, 178, 193, 0.15); text-align: left; vertical-align: top; }
+    th { color: var(--gold); font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+    .callout { margin: 8px 0 16px; padding: 18px 20px; border-left: 3px solid var(--gold); border-radius: 0 12px 12px 0; background: rgba(212, 175, 55, 0.08); }
+    .callout p:last-child { margin-bottom: 0; }
+    mark.fill { padding: 1px 6px; border-radius: 4px; color: var(--bg); background: var(--gold-light); font-weight: 600; }
+    footer { padding: 28px 0 40px; border-top: 1px solid rgba(212, 175, 55, 0.3); color: var(--muted); font-size: 13px; }
+    footer nav { display: flex; margin-bottom: 12px; flex-wrap: wrap; gap: 8px 22px; }
+    footer nav a { color: var(--muted); }
+    footer nav a[aria-current] { color: var(--gold); }
+    @media (max-width: 600px) { nav.toc ol { columns: 1; } th, td { padding: 10px 8px; } }
+    @media print { .bar, nav.toc, .notice { display: none; } body { color: #000; background: #fff; } p, li, td { color: #000; } mark.fill { background: #ffe9a8; } }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div class="bar-inner">
+      <a class="brand" href="index.html" aria-label="Кварто — на главную">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 10v20M28 10 16 20l13 10" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Кварто
+      </a>
+      <a class="back" href="index.html">← На сайт</a>
+    </div>
+  </header>
+  <main>
+    <p class="kicker">Защита клиентов</p>
+    <h1>Безопасность</h1>
+    <p class="meta">Редакция от 15 декабря 2026 г.</p>
+    <!-- ПЕРЕД ПУБЛИКАЦИЕЙ: заполните все места, выделенные жёлтым, и удалите этот блок .notice -->
+    <p class="notice"><strong>Черновик для заполнения.</strong> Места, выделенные жёлтым, нужно заменить реальными данными компании. Перед публикацией текст должен проверить юрист.</p>
+    <nav class="toc" aria-label="Содержание"><p>Содержание</p><ol><li><a href="#s1">Главное правило</a></li><li><a href="#s2">Чего мы никогда не делаем</a></li><li><a href="#s3">Наши официальные каналы связи</a></li><li><a href="#s4">Как проходит безопасный перевод</a></li><li><a href="#s5">Как мы защищаем ваши данные</a></li><li><a href="#s6">Если вы столкнулись с мошенниками</a></li></ol></nav>
+    <section id="s1">
+      <h2><span>1.</span> Главное правило</h2>
+      <div class="callout">
+        <p><strong>Кварто работает только в Москве и только при личной встрече.</strong></p>
+        <p>Если вам предлагают оформить перевод «удалённо» от имени Кварто, отправить деньги заранее или перевести их на чью-то карту — это мошенники.</p>
+      </div>
+    </section>
+    <section id="s2">
+      <h2><span>2.</span> Чего мы никогда не делаем</h2>
+      <ul>
+        <li>не пишем первыми с личных аккаунтов в мессенджерах и соцсетях;</li>
+        <li>не просим отправить деньги до согласования всех условий и до личной встречи;</li>
+        <li>не просим переводить деньги на карты частных лиц;</li>
+        <li>не просим сообщить коды из SMS, пароли, CVC/CVV-коды и данные для входа в банк;</li>
+        <li>не просим установить программы удалённого доступа;</li>
+        <li>не торопим и не ставим условий вроде «курс действует ещё 5 минут — платите сейчас».</li>
+      </ul>
+    </section>
+    <section id="s3">
+      <h2><span>3.</span> Наши официальные каналы связи</h2>
+      <p>Связывайтесь с нами только через официальные каналы:</p>
+      <ul>
+        <li>форма заявки на сайте <a href="index.html">Кварто</a>;</li>
+        <li>email: <mark class="fill">[email для обращений]</mark>;</li>
+        <li>телефон: <mark class="fill">[телефон]</mark>;</li>
+        <li><mark class="fill">[официальный аккаунт в Telegram / WhatsApp — если есть]</mark>.</li>
+      </ul>
+      <p>Проверяйте адрес сайта в строке браузера: <mark class="fill">[официальный домен, например kvarto.ru]</mark>. Мошенники создают сайты с похожими названиями и адресами.</p>
+    </section>
+    <section id="s4">
+      <h2><span>4.</span> Как проходит безопасный перевод</h2>
+      <ol>
+        <li>Вы оставляете заявку на официальном сайте.</li>
+        <li>Специалист сообщает вам комиссию и итоговую сумму и согласует встречу в Москве.</li>
+        <li>На встрече вы лично проверяете сумму, получателя и комиссию.</li>
+        <li>Только после вашего подтверждения выполняется перевод, и вы получаете подтверждение.</li>
+      </ol>
+      <p>До личной встречи и вашего подтверждения от вас не требуется никаких платежей.</p>
+    </section>
+    <section id="s5">
+      <h2><span>5.</span> Как мы защищаем ваши данные</h2>
+      <p>Мы запрашиваем только те данные, которые нужны для оказания услуги и выполнения требований закона. Доступ к ним есть только у сотрудников, которые работают с вашей заявкой. Подробнее — в <a href="privacy.html">Политике конфиденциальности</a>.</p>
+    </section>
+    <section id="s6">
+      <h2><span>6.</span> Если вы столкнулись с мошенниками</h2>
+      <ol>
+        <li>Прекратите общение и ничего не отправляйте.</li>
+        <li>Не сообщайте личные данные, коды и пароли.</li>
+        <li>Сохраните переписку, номера телефонов, адреса аккаунтов и сайтов.</li>
+        <li>Сообщите нам по официальным каналам: <mark class="fill">[email для обращений]</mark> или <mark class="fill">[телефон]</mark>.</li>
+        <li>Если вы уже перевели деньги — сразу обратитесь в свой банк и в полицию.</li>
+      </ol>
+    </section>
+  </main>
+  <footer>
+    <nav aria-label="Документы"><a href="privacy.html">Политика конфиденциальности</a><a href="terms.html">Правила обслуживания</a><a href="security.html" aria-current="page">Безопасность</a><a href="index.html">На главную</a></nav>
+    <p>© Кварто, 2026. Все права защищены.</p>
+  </footer>
+</body>
+</html>

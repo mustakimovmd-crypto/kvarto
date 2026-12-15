@@ -1,0 +1,2415 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0A1628">
+  <meta name="description" content="Кварто — простые и понятные денежные переводы для частных клиентов и компаний. Москва, оформление при личной встрече.">
+  <title>Кварто — денежные переводы</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230A1628'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%23D4AF37' stroke-width='2'/%3E%3Cpath d='M22 16v32M43 16 25 32l19 16' fill='none' stroke='%23D4AF37' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ===== ЦВЕТА И ОБЩИЕ НАСТРОЙКИ ===== */
+    :root {
+      --color-bg: #0A1628;
+      --color-card: #12233F;
+      --color-hover: #1A2E52;
+      --color-gold: #D4AF37;
+      --color-gold-light: #F4D98B;
+      --color-text: #FFFFFF;
+      --color-muted: #A8B2C1;
+      --color-error: #E5484D;
+      --color-hero-mid: #0F2140;
+      --color-hero-deep: #14294D;
+      --ease-main: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+      --ease-land: cubic-bezier(0.65, 0, 0.35, 1);
+      --header-height: 64px;
+      --font-main: "Manrope", "Segoe UI", Arial, sans-serif;
+      --font-display: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scrollbar-color: var(--color-gold) var(--color-bg); scrollbar-width: thin; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      overflow-wrap: break-word;
+      color: var(--color-text);
+      background: var(--color-bg);
+      font-family: var(--font-main);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+    /* Тонкое «плёночное» зерно поверх всего сайта */
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: 130;
+      inset: 0;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    body.no-scroll { overflow: hidden; }
+    [hidden] { display: none !important; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { line-height: 1.16; text-wrap: balance; }
+    h2 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.005em; }
+    button, input, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { color: inherit; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    svg { display: block; }
+    ::selection { color: var(--color-bg); background: var(--color-gold); }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--color-bg); }
+    ::-webkit-scrollbar-thumb { background: var(--color-gold); border-radius: 8px; }
+    :focus-visible { outline: 2px solid var(--color-gold-light); outline-offset: 4px; }
+
+    .container { width: calc(100% - 48px); max-width: 1200px; margin-inline: auto; }
+    .icon { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .gold { color: var(--color-gold); }
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      color: var(--color-gold);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+    }
+    .section-kicker::before, .section-kicker::after { content: ""; width: 28px; height: 1px; background: currentColor; opacity: 0.55; }
+    .section-heading { text-align: center; }
+    .section-heading h2 { font-size: 2.6rem; line-height: 1.05; }
+    .section-subtitle { max-width: 640px; margin: 22px auto 0; color: var(--color-muted); font-size: 16px; font-weight: 300; }
+    .gold-line { width: 80px; height: 1px; margin: 28px auto 0; background: linear-gradient(90deg, transparent, var(--color-gold), transparent); transform: scaleX(0); transform-origin: center; }
+    .is-visible .gold-line, .section-heading.is-visible .gold-line { transform: scaleX(1); transition: transform 1.4s var(--ease-expo) 0.3s; }
+
+    .button {
+      position: relative;
+      z-index: 0;
+      display: inline-flex;
+      min-height: 56px;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 16px 40px;
+      border: 1px solid rgba(212, 175, 55, 0.85);
+      border-radius: 999px;
+      color: var(--color-text);
+      background: transparent;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      line-height: 1.2;
+      text-transform: uppercase;
+      transition: color 0.6s var(--ease-expo), border-color 0.6s, transform 0.6s var(--ease-expo), box-shadow 0.6s var(--ease-expo);
+    }
+    /* Заливка «поднимается» снизу при наведении */
+    .button::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: -1px;
+      border-radius: inherit;
+      background: var(--color-gold);
+      transform: translateY(101%);
+      transition: transform 0.7s var(--ease-expo);
+    }
+    .button:hover { color: var(--color-bg); transform: translateY(-2px); box-shadow: 0 18px 40px -14px rgba(212, 175, 55, 0.45); }
+    .button:hover::before { transform: translateY(0); }
+    .button:active { transform: translateY(0) scale(0.98); }
+    .button:disabled { cursor: wait; }
+    .button-gold { color: var(--color-bg); background: var(--color-gold); }
+    .button-gold::before { background: var(--color-gold-light); }
+    .button-gold:hover { color: var(--color-bg); }
+
+    /* ===== ВСТУПИТЕЛЬНАЯ АНИМАЦИЯ ===== */
+    .intro-screen { position: fixed; z-index: 100; inset: 0; background: var(--color-bg); transition: opacity 1.5s var(--ease-in-out); }
+    body.show-background .intro-screen { opacity: 0; }
+    .intro-stage { position: fixed; z-index: 110; inset: 0; display: grid; place-items: center; pointer-events: none; }
+    .intro-word {
+      position: relative;
+      display: inline-flex;
+      font-family: var(--font-display);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1.16;
+      white-space: nowrap;
+      font-kerning: none;
+      transform-origin: 50% 50%;
+      will-change: transform;
+    }
+    .intro-letter {
+      display: inline-block;
+      opacity: 0;
+      color: transparent;
+      background-image: linear-gradient(115deg, var(--color-text) 22%, var(--color-gold-light) 58%, var(--color-gold) 92%);
+      background-repeat: no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      will-change: transform, opacity, filter;
+    }
+    .intro-halo { position: absolute; z-index: -1; inset: 0; opacity: 0; color: var(--color-gold); -webkit-text-fill-color: var(--color-gold); }
+    body.intro-active .site-header { opacity: 0; transform: translateY(-100%); pointer-events: none; }
+    body.intro-active .hero-background,
+    body.intro-active .hero-actions,
+    body.intro-active .hero-description,
+    body.intro-active .hero-arrow,
+    body.intro-active .site-footer { opacity: 0; }
+    body.intro-active .hero-background { transform: scale(1.14); }
+    body.intro-active .hero-title { opacity: 0; pointer-events: none; }
+    body.intro-active.show-background .hero-background { opacity: 1; transform: scale(1); }
+    body.intro-active.show-header .site-header { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    body.intro-active.show-button .hero-actions,
+    body.intro-active.show-button .hero-description,
+    body.intro-active.show-arrow .hero-arrow { opacity: 1; transform: translateY(0); }
+    body.intro-active.title-landed .hero-title { opacity: 1; }
+    .site-header, .hero-actions, .hero-description, .hero-arrow, .site-footer {
+      transition: opacity 1.1s var(--ease-expo), transform 1.1s var(--ease-expo), background-color 0.5s, border-color 0.5s;
+    }
+    .hero-background { transition: opacity 1.8s var(--ease-in-out), transform 2.6s var(--ease-expo); }
+    body.intro-active .hero-actions { transform: translateY(24px); }
+    body.intro-active .hero-description { transform: translateY(18px); }
+    body.intro-active .hero-arrow { transform: translateY(16px); }
+
+    /* ===== ШАПКА ===== */
+    .site-header {
+      position: fixed;
+      z-index: 50;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: var(--header-height);
+      padding-top: env(safe-area-inset-top);
+      border-bottom: 1px solid transparent;
+      background: transparent;
+    }
+    .site-header.scrolled { border-color: rgba(212, 175, 55, 0.28); background: rgba(10, 22, 40, 0.88); backdrop-filter: blur(16px); }
+    .site-header.drawer-open { z-index: 80; }
+    .header-inner { display: flex; height: 100%; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; min-height: 44px; align-items: center; gap: 10px; color: var(--color-gold); }
+    .brand-mark { width: 36px; height: 36px; }
+    .brand-name { font-family: var(--font-display); font-size: 26px; font-weight: 600; letter-spacing: 0.06em; line-height: 1; }
+    .desktop-nav { display: none; position: relative; height: 100%; align-items: center; gap: 34px; }
+    .nav-link { position: relative; display: inline-flex; min-height: 44px; align-items: center; font-size: 11.5px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; transition: color 0.4s; white-space: nowrap; }
+    .nav-link:hover, .nav-link[aria-current="page"] { color: var(--color-gold); }
+    .nav-indicator { position: absolute; bottom: 9px; left: 0; width: 100px; height: 1px; background: var(--color-gold); transform-origin: left; transition: transform 0.7s var(--ease-expo); }
+    .menu-toggle {
+      position: relative;
+      z-index: 72;
+      display: grid;
+      width: 48px;
+      height: 48px;
+      padding: 12px 9px;
+      border: 0;
+      background: transparent;
+      place-content: center;
+      gap: 6px;
+    }
+    .menu-toggle span { display: block; width: 27px; height: 2px; background: var(--color-gold); transition: transform 0.3s var(--ease-main), opacity 0.2s; }
+    .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    .drawer { position: fixed; z-index: 70; inset: 0; visibility: hidden; pointer-events: none; transition: visibility 0.3s; }
+    .drawer.is-open { visibility: visible; pointer-events: auto; }
+    .drawer-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; background: rgba(10, 22, 40, 0.76); backdrop-filter: blur(5px); transition: opacity 0.3s; }
+    .drawer.is-open .drawer-backdrop { opacity: 1; }
+    .drawer-panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 80%;
+      height: 100dvh;
+      padding: calc(var(--header-height) + 40px + env(safe-area-inset-top)) 28px calc(32px + env(safe-area-inset-bottom));
+      border-left: 1px solid rgba(212, 175, 55, 0.25);
+      background: var(--color-card);
+      transform: translateX(100%);
+      transition: transform 0.35s var(--ease-main);
+    }
+    .drawer.is-open .drawer-panel { transform: translateX(0); }
+    .drawer-nav { display: flex; flex-direction: column; gap: 8px; }
+    .drawer-nav .nav-link { min-height: 56px; border-bottom: 1px solid rgba(168, 178, 193, 0.13); font-family: var(--font-display); font-size: 26px; font-weight: 500; letter-spacing: 0.01em; text-transform: none; opacity: 0; transform: translateY(-12px); transition: opacity 0.3s, transform 0.3s var(--ease-main), color 0.3s; }
+    .drawer.is-open .drawer-nav .nav-link { opacity: 1; transform: translateY(0); }
+    .drawer.is-open .drawer-nav .nav-link:nth-child(1) { transition-delay: 0.08s; }
+    .drawer.is-open .drawer-nav .nav-link:nth-child(2) { transition-delay: 0.13s; }
+    .drawer.is-open .drawer-nav .nav-link:nth-child(3) { transition-delay: 0.18s; }
+    .drawer.is-open .drawer-nav .nav-link:nth-child(4) { transition-delay: 0.23s; }
+    .drawer.is-open .drawer-nav .nav-link:nth-child(5) { transition-delay: 0.28s; }
+
+    /* ===== ГЛАВНАЯ ===== */
+    .tab-panel { min-height: calc(100dvh - var(--header-height)); }
+    .tab-panel:not(#home) { padding: calc(var(--header-height) + 56px) 0 64px; }
+    #home { position: relative; }
+    .hero { position: relative; display: grid; min-height: 100dvh; overflow: hidden; place-items: center; }
+    .hero-background { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(135deg, var(--color-bg), var(--color-hero-mid) 52%, var(--color-hero-deep)); }
+    .hero-gradient-shift { position: absolute; inset: -25%; background: radial-gradient(circle at 35% 45%, rgba(20, 41, 77, 0.95), transparent 48%), radial-gradient(circle at 70% 55%, rgba(15, 33, 64, 0.9), transparent 50%); animation: gradientMove 15s ease-in-out infinite alternate; }
+    .ambient-glow { position: absolute; width: 280px; height: 280px; border-radius: 50%; opacity: 0.14; background: var(--color-gold); filter: blur(90px); animation: ambientFloat 20s ease-in-out infinite alternate; }
+    .ambient-glow:nth-child(2) { top: 5%; left: -8%; }
+    .ambient-glow:nth-child(3) { right: -6%; bottom: 3%; width: 340px; height: 340px; animation-delay: -7s; animation-duration: 25s; }
+    .ambient-glow:nth-child(4) { top: 35%; left: 52%; width: 190px; height: 190px; opacity: 0.08; animation-delay: -12s; animation-duration: 22s; }
+    .particle-layer { position: absolute; inset: 0; will-change: transform; }
+    .particle { position: absolute; border-radius: 50%; background: var(--color-gold); animation: particleDrift var(--duration) ease-in-out infinite alternate; }
+    .hero-content { position: relative; display: flex; width: 100%; max-width: 960px; flex-direction: column; align-items: center; padding: calc(var(--header-height) + 24px) 24px calc(92px + env(safe-area-inset-bottom)); text-align: center; }
+    .hero-title {
+      position: relative;
+      width: max-content;
+      max-width: 100%;
+      color: var(--color-text);
+      font-family: var(--font-display);
+      font-size: 4.6rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      font-kerning: none;
+      isolation: isolate;
+      background: linear-gradient(115deg, var(--color-text) 22%, var(--color-gold-light) 58%, var(--color-gold) 92%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      transform-origin: center;
+    }
+    .hero-title::before { content: attr(data-text); position: absolute; z-index: -1; inset: 0; color: var(--color-gold); opacity: 0.16; filter: blur(18px); -webkit-text-fill-color: var(--color-gold); }
+    .hero-title::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      color: transparent;
+      opacity: 0;
+      background: linear-gradient(105deg, transparent 42%, rgba(244, 217, 139, 0.85) 48.5%, rgba(255, 255, 255, 0.95) 50%, rgba(244, 217, 139, 0.85) 51.5%, transparent 58%) no-repeat;
+      background-size: 250% 100%;
+      background-position: 110% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      pointer-events: none;
+    }
+    body.title-landed .hero-title::after,
+    body.hero-ready .hero-title::after { animation: titleShine 1.4s var(--ease-in-out) 0.25s 1, titleShinePeriodic 9s ease-in-out 5s infinite; }
+    .hero-slogan-wrap { min-height: 44px; margin-top: 18px; }
+    .hero-slogan { color: var(--color-muted); font-family: var(--font-display); font-size: 1.45rem; font-style: italic; font-weight: 400; letter-spacing: 0.01em; }
+    .slogan-word { display: inline-block; opacity: 0; white-space: pre; transform: translateY(0.55em); filter: blur(8px); }
+    .slogan-word.is-in { opacity: 1; transform: translateY(0); filter: blur(0); transition: opacity 1.1s var(--ease-expo), transform 1.1s var(--ease-expo), filter 1.1s var(--ease-expo); transition-delay: var(--word-delay, 0s); }
+    .hero-description { max-width: 560px; margin: 22px auto 0; color: var(--color-muted); font-size: 15px; font-weight: 300; line-height: 1.75; }
+    .hero-content .hero-actions { display: flex; margin-top: 36px; flex-wrap: wrap; justify-content: center; gap: 14px; }
+    .hero-arrow { position: absolute; z-index: 3; bottom: calc(14px + env(safe-area-inset-bottom)); left: 50%; display: grid; width: 48px; height: 76px; margin-left: -24px; padding: 0; border: 0; color: var(--color-gold); background: transparent; place-items: center; }
+    .scroll-line { position: relative; display: block; width: 1px; height: 56px; overflow: hidden; background: rgba(212, 175, 55, 0.22); }
+    .scroll-line::after { content: ""; position: absolute; top: 0; left: 0; width: 1px; height: 100%; background: linear-gradient(180deg, transparent, var(--color-gold-light)); animation: scrollCue 2.4s var(--ease-in-out) infinite; }
+
+    /* ===== ОБЩИЕ АНИМАЦИИ РАЗДЕЛОВ ===== */
+    .reveal { opacity: 0; filter: blur(8px); transform: translateY(36px); transition: opacity 1.2s var(--ease-expo), transform 1.2s var(--ease-expo), filter 1.2s var(--ease-expo); transition-delay: var(--reveal-delay, 0s); }
+    .reveal.is-visible { opacity: 1; filter: blur(0); transform: translateY(0); }
+    .reveal[data-delay="1"] { --reveal-delay: 0.12s; }
+    .reveal[data-delay="2"] { --reveal-delay: 0.24s; }
+    .reveal[data-delay="3"] { --reveal-delay: 0.36s; }
+
+    /* ===== О НАС ===== */
+    .about-copy { max-width: 750px; margin: 48px auto 0; text-align: center; }
+    .about-copy p { color: var(--color-muted); font-size: 17px; line-height: 1.7; }
+    .about-copy p + p { margin-top: 24px; }
+    .values-block { margin-top: 56px; }
+    .values-block h3 { text-align: center; font-family: var(--font-display); font-size: 2rem; font-weight: 500; }
+    .values-grid { display: grid; margin-top: 32px; gap: 24px; }
+    .value-card {
+      height: 100%;
+      padding: 32px;
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: 16px;
+      background: var(--color-card);
+      box-shadow: 0 16px 45px rgba(10, 22, 40, 0.24);
+      transform-style: preserve-3d;
+      transition: opacity 1.2s var(--ease-expo), filter 1.2s var(--ease-expo), transform 0.7s var(--ease-expo), border-color 0.5s, box-shadow 0.5s, background-color 0.5s;
+    }
+    .value-card:hover { border-color: var(--color-gold); background: var(--color-hover); box-shadow: 0 18px 46px rgba(212, 175, 55, 0.15); }
+    .value-icon { display: grid; width: 76px; height: 76px; margin-bottom: 24px; border-radius: 50%; color: var(--color-gold); background: rgba(212, 175, 55, 0.1); place-items: center; transition: transform 0.3s var(--ease-main); }
+    .value-icon .icon { width: 48px; height: 48px; }
+    .value-card:hover .value-icon { transform: rotate(-6deg) scale(1.08); }
+    .value-card h4 { margin: 0 0 12px; font-size: 1.15rem; font-weight: 600; letter-spacing: 0.01em; }
+    .value-card p { color: var(--color-muted); line-height: 1.7; }
+    .stats-band { display: grid; margin-top: 56px; padding: 12px 28px; border-radius: 16px; background: var(--color-card); }
+    .stat { position: relative; padding: 28px 16px; text-align: center; }
+    .stat + .stat { border-top: 1px solid rgba(212, 175, 55, 0.28); }
+    .stat-number { display: block; min-height: 58px; color: var(--color-gold); font-family: var(--font-display); font-size: 3.2rem; font-weight: 500; line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; }
+    .stat-label { color: var(--color-muted); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
+
+    /* ===== КАК РАБОТАЕМ ===== */
+    .process-steps { position: relative; display: flex; margin-top: 64px; flex-direction: column; gap: 48px; }
+    .process-line { position: absolute; z-index: 0; top: 32px; bottom: 32px; left: 31px; width: 2px; background: rgba(168, 178, 193, 0.2); }
+    .process-line-gold { position: absolute; inset: 0; background: var(--color-gold); transform: scaleY(0); transform-origin: top; }
+    .process-step { position: relative; z-index: 1; display: grid; grid-template-columns: 64px 1fr; column-gap: 24px; transition: transform 0.3s var(--ease-main), filter 0.3s; }
+    .process-step:hover { transform: scale(1.025); filter: drop-shadow(0 12px 16px rgba(212, 175, 55, 0.15)); }
+    .step-number { display: grid; width: 64px; height: 64px; border: 1px solid var(--color-gold); border-radius: 50%; color: var(--color-gold); background: var(--color-bg); font-family: var(--font-display); font-size: 26px; font-weight: 600; font-variant-numeric: lining-nums; place-items: center; transition: color 0.35s, background-color 0.35s, box-shadow 0.35s; }
+    .step-number.is-spring { animation: numberSpring 0.45s var(--ease-main); }
+    .process-step.is-lit .step-number { color: var(--color-bg); background: var(--color-gold); box-shadow: 0 0 28px rgba(212, 175, 55, 0.28); }
+    .step-content { grid-column: 2; opacity: 0.2; transform: translateY(12px); transition: opacity 0.5s, transform 0.5s var(--ease-main); }
+    .process-step.is-lit .step-content { opacity: 1; transform: translateY(0); }
+    .step-icon { margin: 2px 0 16px; color: var(--color-gold); }
+    .step-icon .icon { width: 42px; height: 42px; }
+    .step-content h3 { margin-bottom: 12px; font-size: 1.2rem; }
+    .step-content p { color: var(--color-muted); line-height: 1.7; }
+    .process-steps.is-complete .step-icon { animation: iconRelay 3.2s ease-in-out infinite; }
+    .process-steps.is-complete .process-step:nth-child(3) .step-icon { animation-delay: 0.4s; }
+    .process-steps.is-complete .process-step:nth-child(4) .step-icon { animation-delay: 0.8s; }
+    .process-steps.is-complete .process-step:nth-child(5) .step-icon { animation-delay: 1.2s; }
+
+    /* ===== КОМИССИЯ ===== */
+    .commission-scale { position: relative; margin-top: 72px; }
+    .tier-connector { position: relative; width: 100%; height: 2px; margin-bottom: 34px; background: rgba(212, 175, 55, 0.55); }
+    .tier-connector::after { content: ""; position: absolute; top: -4px; right: 0; width: 8px; height: 8px; border-top: 2px solid var(--color-gold); border-right: 2px solid var(--color-gold); transform: rotate(45deg); }
+    .tier-connector span { position: absolute; right: 0; bottom: 10px; left: 0; color: var(--color-muted); font-size: 12px; text-align: center; }
+    .tiers-grid { display: grid; gap: 24px; }
+    .tier { position: relative; height: 100%; padding: 32px 24px 28px; border: 1px solid rgba(212, 175, 55, 0.18); border-radius: 16px; background: var(--color-card); text-align: center; transition: opacity 0.4s, transform 0.4s var(--ease-main), border-color 0.4s, box-shadow 0.4s; }
+    .tier.is-active { z-index: 2; border-color: var(--color-gold); opacity: 1; transform: scale(1.05); box-shadow: 0 14px 42px rgba(212, 175, 55, 0.2); }
+    .tier.is-dim { opacity: 0.5; }
+    .tier-rate { display: block; color: var(--color-gold); font-family: var(--font-display); font-size: 3.2rem; font-weight: 500; line-height: 1.05; font-variant-numeric: lining-nums; }
+    .tier-range { min-height: 54px; margin-top: 16px; color: var(--color-muted); font-size: 14px; line-height: 1.55; }
+    .tier-track { height: 5px; margin-top: 28px; overflow: hidden; border-radius: 5px; background: rgba(168, 178, 193, 0.14); }
+    .tier-bar { width: var(--bar-width); height: 100%; border-radius: inherit; background: var(--color-gold); transform: scaleX(0); transform-origin: left; }
+
+    /* ===== КАЛЬКУЛЯТОР ===== */
+    /* Калькулятор на главной */
+    .home-calc { position: relative; padding: 80px 0 96px; border-top: 1px solid rgba(212, 175, 55, 0.12); background: linear-gradient(180deg, rgba(18, 35, 63, 0.35), transparent 40%); }
+    #calculator-section, #safety { scroll-margin-top: calc(var(--header-height) + 16px); }
+    .calc-location { display: flex; margin-bottom: 28px; align-items: center; justify-content: center; gap: 8px; color: var(--color-gold); font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-align: center; text-transform: uppercase; }
+    .calc-location .icon { width: 16px; height: 16px; }
+    .field-hint { margin-top: 8px; color: rgba(168, 178, 193, 0.75); font-size: 12px; }
+    .amount-chips { display: flex; margin-top: 18px; flex-wrap: wrap; gap: 8px; }
+    .amount-chip { min-height: 36px; padding: 6px 14px; border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 999px; color: var(--color-muted); background: transparent; font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; transition: color 0.3s, border-color 0.3s, background-color 0.3s; }
+    .amount-chip:hover { color: var(--color-text); border-color: var(--color-gold); }
+    .amount-chip.is-active { color: var(--color-bg); border-color: var(--color-gold); background: var(--color-gold); }
+    .tier-hint { min-height: 22px; margin-top: 16px; color: var(--color-muted); font-size: 13px; text-align: center; }
+    .tier-hint strong { color: var(--color-gold); font-weight: 600; }
+    .calc-footer { display: flex; margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(168, 178, 193, 0.13); flex-direction: column; align-items: stretch; gap: 18px; }
+    .calc-note { color: rgba(168, 178, 193, 0.8); font-size: 13px; line-height: 1.6; text-align: center; }
+
+    /* Формат работы: Москва, личная встреча */
+    .location-note { display: flex; max-width: 900px; margin: 48px auto 0; padding: 22px 22px; border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 16px; background: rgba(212, 175, 55, 0.06); align-items: flex-start; gap: 18px; }
+    .location-icon { display: grid; width: 48px; height: 48px; flex: 0 0 auto; border-radius: 50%; color: var(--color-bg); background: var(--color-gold); place-items: center; }
+    .location-icon .icon { width: 24px; height: 24px; }
+    .location-kicker { margin-bottom: 6px; color: var(--color-gold); font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+    .location-note p:not(.location-kicker) { color: var(--color-muted); line-height: 1.7; }
+
+    .calculator { max-width: 800px; margin: 48px auto 0; padding: 28px 20px; border: 1px solid rgba(212, 175, 55, 0.13); border-radius: 20px; background: var(--color-card); box-shadow: 0 22px 60px rgba(10, 22, 40, 0.28); }
+    .calculator h3 { margin-bottom: 32px; text-align: center; font-family: var(--font-display); font-size: 2rem; font-weight: 500; }
+    .field-label { display: block; margin-bottom: 10px; color: var(--color-muted); font-size: 14px; font-weight: 600; }
+    .amount-field { position: relative; }
+    .amount-input { width: 100%; height: 64px; padding: 12px 52px 12px 18px; border: 1px solid rgba(168, 178, 193, 0.35); border-radius: 12px; outline: 0; color: var(--color-text); background: var(--color-bg); font-size: 1.35rem; font-weight: 600; font-variant-numeric: tabular-nums; transition: border-color 0.3s, box-shadow 0.3s; }
+    .amount-input:focus { border-color: var(--color-gold); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12), 0 0 24px rgba(212, 175, 55, 0.12); }
+    .amount-currency { position: absolute; top: 50%; right: 20px; color: var(--color-gold); font-size: 1.4rem; transform: translateY(-50%); pointer-events: none; }
+    .slider-block { margin-top: 32px; }
+    .range-wrap { position: relative; height: 44px; }
+    .amount-range { position: absolute; z-index: 2; inset: 0; width: 100%; height: 44px; margin: 0; appearance: none; -webkit-appearance: none; cursor: pointer; background: transparent; }
+    .amount-range::-webkit-slider-runnable-track { height: 5px; border-radius: 5px; background: linear-gradient(to right, var(--color-gold) var(--range-progress), rgba(168, 178, 193, 0.2) var(--range-progress)); }
+    .amount-range::-moz-range-track { height: 5px; border-radius: 5px; background: rgba(168, 178, 193, 0.2); }
+    .amount-range::-moz-range-progress { height: 5px; border-radius: 5px; background: var(--color-gold); }
+    .amount-range::-webkit-slider-thumb { width: 24px; height: 24px; margin-top: -9.5px; border: 3px solid var(--color-gold-light); border-radius: 50%; appearance: none; -webkit-appearance: none; background: var(--color-gold); box-shadow: 0 0 18px rgba(212, 175, 55, 0.35); }
+    .amount-range::-moz-range-thumb { width: 20px; height: 20px; border: 3px solid var(--color-gold-light); border-radius: 50%; background: var(--color-gold); box-shadow: 0 0 18px rgba(212, 175, 55, 0.35); }
+    .range-marks { position: relative; height: 44px; margin-top: 8px; color: var(--color-muted); font-size: 12px; }
+    .range-mark { position: absolute; top: 0; white-space: nowrap; transform: translateX(-50%); }
+    .range-mark:first-child { left: 0; transform: none; }
+    .range-mark:nth-child(3) { top: 20px; }
+    .range-mark:last-child { right: 0; transform: none; }
+    .calc-results { display: grid; margin-top: 28px; gap: 12px; }
+    .result { padding: 20px 12px; border-radius: 12px; background: rgba(10, 22, 40, 0.55); text-align: center; }
+    .result-label { display: block; margin-bottom: 8px; color: var(--color-muted); font-size: 12px; }
+    .result-value { display: block; font-size: 1.2rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .result-total .result-value { color: var(--color-gold); font-size: 1.45rem; font-weight: 800; }
+    .rate-flash { animation: rateFlash 0.5s var(--ease-main); }
+    .calc-prompt { margin-top: 28px; padding: 28px 16px; border: 1px dashed rgba(212, 175, 55, 0.35); border-radius: 12px; color: var(--color-muted); text-align: center; }
+
+    /* ===== ПРИВАТНАЯ КОНСУЛЬТАЦИЯ ===== */
+    .private-band { display: flex; margin-top: 56px; padding: 28px 24px; border: 1px solid var(--color-gold); border-radius: 16px; background: linear-gradient(115deg, rgba(212, 175, 55, 0.13), var(--color-card) 65%); flex-direction: column; align-items: flex-start; gap: 24px; }
+    .private-copy { display: flex; align-items: flex-start; gap: 18px; }
+    .private-copy > .icon { width: 40px; height: 40px; flex: 0 0 auto; color: var(--color-gold); }
+    .private-copy h3 { margin-bottom: 10px; font-family: var(--font-display); font-size: 1.7rem; font-weight: 500; }
+    .private-copy p { color: var(--color-muted); line-height: 1.65; }
+    .private-band .button { width: 100%; flex: 0 0 auto; }
+
+    /* ===== НАШИ ПРОЕКТЫ ===== */
+    .projects-note { margin-top: 24px; color: var(--color-muted); text-align: center; font-family: var(--font-display); font-size: 1.5rem; font-style: italic; }
+    .shine-text { color: transparent; background: linear-gradient(105deg, var(--color-muted) 35%, var(--color-gold-light) 49%, var(--color-text) 52%, var(--color-muted) 66%); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; animation: textShine 3s ease-in-out infinite; }
+    .projects-grid { display: grid; margin-top: 48px; gap: 24px; }
+    .project-card { overflow: hidden; padding: 16px; border: 1px solid rgba(168, 178, 193, 0.12); border-radius: 16px; background: var(--color-card); }
+    .skeleton { position: relative; overflow: hidden; border-radius: 9px; background: rgba(168, 178, 193, 0.14); }
+    .skeleton::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.12) 48%, transparent 76%); transform: translateX(-110%); animation: skeletonWave 1.5s linear infinite; }
+    .skeleton-image { aspect-ratio: 16 / 9; }
+    .skeleton-title { width: 64%; height: 20px; margin-top: 22px; }
+    .skeleton-line { height: 12px; margin-top: 14px; }
+    .skeleton-line-short { width: 82%; margin-bottom: 8px; }
+
+    /* ===== ПОЧЕМУ ВЫБИРАЮТ КВАРТО ===== */
+    .benefits-block { margin-top: 72px; }
+    .benefits-title { font-family: var(--font-display); font-size: 2rem; font-weight: 500; }
+    .benefits-list { display: grid; margin-top: 36px; gap: 16px; }
+    .benefit {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 20px;
+      padding: 26px 22px;
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: 16px;
+      background: var(--color-card);
+      transition: opacity 1.2s var(--ease-expo), filter 1.2s var(--ease-expo), transform 1.2s var(--ease-expo), border-color 0.5s, background-color 0.5s;
+    }
+    .benefit:hover { border-color: rgba(212, 175, 55, 0.6); background: var(--color-hover); }
+    .benefit-icon { display: grid; width: 56px; height: 56px; border-radius: 14px; color: var(--color-gold); background: rgba(212, 175, 55, 0.1); place-items: center; }
+    .benefit-icon .icon { width: 28px; height: 28px; }
+    .benefit h4 { margin: 4px 0 8px; font-size: 1.08rem; font-weight: 600; line-height: 1.35; }
+    .benefit p { color: var(--color-muted); font-size: 15px; line-height: 1.65; }
+
+    /* ===== ЗАЩИТА ОТ МОШЕННИКОВ ===== */
+    .safety-note {
+      position: relative;
+      display: flex;
+      margin-top: 72px;
+      padding: 28px 24px 28px 26px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 16px;
+      background: linear-gradient(115deg, rgba(212, 175, 55, 0.1), var(--color-card) 60%);
+      flex-direction: column;
+      gap: 18px;
+    }
+    .safety-note::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 3px; background: var(--color-gold); }
+    .safety-icon { display: grid; width: 52px; height: 52px; flex: 0 0 auto; border-radius: 50%; color: var(--color-gold); background: rgba(212, 175, 55, 0.12); place-items: center; }
+    .safety-icon .icon { width: 28px; height: 28px; }
+    .safety-copy h3 { margin-bottom: 10px; font-family: var(--font-display); font-size: 1.7rem; font-weight: 500; }
+    .safety-copy p { max-width: 760px; color: var(--color-muted); line-height: 1.7; }
+    .safety-button { min-height: 48px; margin-top: 22px; padding: 12px 28px; font-size: 11px; }
+
+    /* ===== ЧАСТЫЕ ВОПРОСЫ ===== */
+    .faq-block { margin-top: 88px; }
+    .faq-list { display: flex; max-width: 860px; margin: 48px auto 0; flex-direction: column; gap: 12px; }
+    .faq-item { border: 1px solid rgba(212, 175, 55, 0.15); border-radius: 16px; background: var(--color-card); transition: opacity 1.2s var(--ease-expo), filter 1.2s var(--ease-expo), transform 1.2s var(--ease-expo), border-color 0.5s; }
+    .faq-item:hover, .faq-item.is-open { border-color: rgba(212, 175, 55, 0.55); }
+    .faq-item h3 { font-size: inherit; }
+    .faq-question {
+      display: flex;
+      width: 100%;
+      min-height: 64px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 20px 22px;
+      border: 0;
+      color: var(--color-text);
+      background: transparent;
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.4;
+      text-align: left;
+    }
+    .faq-plus { display: grid; width: 36px; height: 36px; flex: 0 0 auto; border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 50%; color: var(--color-gold); place-items: center; transition: transform 0.6s var(--ease-expo), background-color 0.4s, color 0.4s; }
+    .faq-plus .icon { width: 18px; height: 18px; }
+    .faq-item.is-open .faq-plus { color: var(--color-bg); background: var(--color-gold); transform: rotate(135deg); }
+    .faq-answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.6s var(--ease-expo); }
+    .faq-answer > div { overflow: hidden; }
+    .faq-answer p { padding: 0 22px 22px; color: var(--color-muted); line-height: 1.7; opacity: 0; transform: translateY(-6px); transition: opacity 0.4s, transform 0.6s var(--ease-expo); }
+    .faq-item.is-open .faq-answer { grid-template-rows: 1fr; }
+    .faq-item.is-open .faq-answer p { opacity: 1; transform: translateY(0); transition-delay: 0.08s; }
+
+    /* ===== НИЖНЯЯ ПАНЕЛЬ НА ТЕЛЕФОНАХ ===== */
+    .mobile-bar {
+      position: fixed;
+      z-index: 45;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      border-top: 1px solid rgba(212, 175, 55, 0.3);
+      background: rgba(18, 35, 63, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transform: translateY(110%);
+      transition: transform 0.8s var(--ease-expo);
+    }
+    body.site-ready .mobile-bar { transform: translateY(0); transition-delay: 0.6s; }
+    body.no-scroll .mobile-bar { transform: translateY(110%); transition-delay: 0s; }
+    .mobile-bar-info { display: flex; min-width: 0; flex-direction: column; line-height: 1.3; }
+    .mobile-bar-info strong { overflow: hidden; font-size: 14px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+    .mobile-bar-info span { color: var(--color-gold); font-size: 12px; font-weight: 500; }
+    .mobile-bar-button { min-height: 46px; flex: 0 0 auto; padding: 10px 20px; font-size: 10.5px; letter-spacing: 0.14em; }
+
+    /* ===== ПОДВАЛ И КНОПКА НАВЕРХ ===== */
+    .site-footer { padding-bottom: calc(84px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(212, 175, 55, 0.45); background: var(--color-bg); }
+    .footer-main { display: flex; padding: 36px 0 28px; flex-direction: column; align-items: center; gap: 28px; }
+    .footer-brand { text-align: center; }
+    .footer-brand .brand { justify-content: center; }
+    .footer-slogan { margin-top: 8px; color: var(--color-muted); font-family: var(--font-display); font-size: 16px; font-style: italic; }
+    .footer-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; }
+    .footer-nav .nav-link { min-height: 44px; color: var(--color-muted); font-size: 12px; }
+    .footer-legal { padding: 26px 0; border-top: 1px solid rgba(168, 178, 193, 0.13); }
+    .footer-disclaimer { max-width: 900px; color: rgba(168, 178, 193, 0.8); font-size: 12px; line-height: 1.7; }
+    .footer-disclaimer strong { color: var(--color-muted); font-weight: 600; }
+    .legal-links { display: flex; margin-top: 16px; flex-wrap: wrap; gap: 6px 24px; }
+    .legal-links a { display: inline-flex; min-height: 36px; align-items: center; color: var(--color-muted); font-size: 12px; text-decoration: underline; text-decoration-color: rgba(212, 175, 55, 0.4); text-underline-offset: 4px; transition: color 0.3s, text-decoration-color 0.3s; }
+    .legal-links a:hover { color: var(--color-gold); text-decoration-color: var(--color-gold); }
+    .copyright { padding: 0 0 26px; color: var(--color-muted); font-size: 12px; text-align: center; }
+    .back-to-top { position: fixed; z-index: 40; right: 20px; bottom: calc(92px + env(safe-area-inset-bottom)); display: grid; width: 52px; height: 52px; border: 0; border-radius: 50%; opacity: 0; color: var(--color-bg); background: var(--color-gold); box-shadow: 0 10px 30px rgba(212, 175, 55, 0.25); transform: translateY(18px) scale(0.9); pointer-events: none; place-items: center; transition: opacity 0.3s, transform 0.3s var(--ease-main), background-color 0.3s; }
+    .back-to-top.is-visible { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+    .back-to-top:hover { background: var(--color-gold-light); transform: translateY(-3px) scale(1.05); }
+
+    /* ===== ВСПЛЫВАЮЩЕЕ ОКНО ===== */
+    .modal { position: fixed; z-index: 90; inset: 0; display: grid; padding: 16px; overflow-y: auto; place-items: center; }
+    .modal-backdrop { position: fixed; inset: 0; opacity: 0; background: rgba(10, 22, 40, 0.82); backdrop-filter: blur(0); transition: opacity 0.3s, backdrop-filter 0.3s; }
+    .modal-card { position: relative; width: 100%; max-width: 520px; max-height: calc(100dvh - 32px); padding: 30px 22px; overflow-y: auto; border: 1px solid var(--color-gold); border-radius: 20px; opacity: 0; background: var(--color-card); box-shadow: 0 26px 80px rgba(10, 22, 40, 0.6); transform: scale(0.9); transition: opacity 0.3s, transform 0.3s var(--ease-main); }
+    .modal.is-open .modal-backdrop { opacity: 1; backdrop-filter: blur(8px); }
+    .modal.is-open .modal-card { opacity: 1; transform: scale(1); }
+    .modal-close { position: absolute; top: 12px; right: 12px; display: grid; width: 44px; height: 44px; border: 0; border-radius: 50%; color: var(--color-muted); background: transparent; place-items: center; transition: color 0.3s, background-color 0.3s, transform 0.3s; }
+    .modal-close:hover { color: var(--color-gold); background: var(--color-hover); transform: rotate(5deg); }
+    .modal-heading { padding-right: 38px; }
+    .modal-heading h2 { font-size: 2rem; }
+    .modal-heading p { margin-top: 8px; color: var(--color-muted); font-size: 14px; }
+    .consult-form { margin-top: 26px; }
+    .form-field + .form-field { margin-top: 18px; }
+    .form-field label { display: block; margin-bottom: 7px; color: var(--color-muted); font-size: 13px; font-weight: 600; }
+    .form-field input, .form-field textarea { width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid rgba(168, 178, 193, 0.35); border-radius: 10px; outline: none; color: var(--color-text); background: var(--color-bg); transition: border-color 0.25s, box-shadow 0.25s; }
+    .form-field textarea { min-height: 100px; resize: vertical; }
+    .form-field input:focus, .form-field textarea:focus { border-color: var(--color-gold); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1); }
+    .form-field.has-error input { border-color: var(--color-error); animation: fieldShake 0.35s ease-in-out; }
+    .field-error { min-height: 18px; margin-top: 4px; color: var(--color-error); font-size: 12px; }
+    .submit-button { position: relative; width: 100%; margin-top: 22px; overflow: hidden; transition: width 0.35s var(--ease-main), border-radius 0.35s, color 0.3s, background-color 0.3s, transform 0.3s; }
+    .submit-button.is-loading, .submit-button.is-success { width: 56px; padding: 0; border-radius: 50%; }
+    .submit-button.is-success { color: var(--color-bg); background: var(--color-gold); }
+    .submit-label { transition: opacity 0.2s; }
+    .is-loading .submit-label, .is-success .submit-label { opacity: 0; }
+    .submit-spinner { position: absolute; width: 24px; height: 24px; border: 2px solid rgba(255, 255, 255, 0.28); border-top-color: var(--color-text); border-radius: 50%; opacity: 0; animation: spinnerRotate 0.8s linear infinite; }
+    .is-loading .submit-spinner { opacity: 1; }
+    .submit-check { position: absolute; width: 28px; height: 28px; opacity: 0; }
+    .submit-check path { stroke-dasharray: 36; stroke-dashoffset: 36; }
+    .is-success .submit-check { opacity: 1; }
+    .is-success .submit-check path { animation: checkDraw 0.5s var(--ease-main) forwards; }
+    .submit-wrap { display: flex; justify-content: center; }
+    /* Пункт меню «Оставить отзыв» — кнопка, выглядит как ссылка меню */
+    button.nav-link { padding: 0; border: 0; background: transparent; cursor: pointer; }
+    .desktop-nav .nav-review { padding: 0 0 0 30px; border-left: 1px solid rgba(212, 175, 55, 0.3); color: var(--color-gold); }
+    .desktop-nav .nav-review:hover { color: var(--color-gold-light); }
+    .drawer-nav .nav-review { width: 100%; color: var(--color-gold); text-align: left; }
+    .footer-nav .nav-review { color: var(--color-gold); }
+    /* Звёзды оценки: от 5 к 1 в разметке, визуально — слева направо */
+    .rating-field { margin: 18px 0 0; padding: 0; border: 0; }
+    .rating-field legend { margin-bottom: 4px; padding: 0; color: var(--color-muted); font-size: 13px; font-weight: 600; }
+    .rating { display: inline-flex; flex-direction: row-reverse; gap: 4px; }
+    .rating input { position: absolute; opacity: 0; pointer-events: none; }
+    .rating label { display: grid; width: 44px; height: 44px; color: rgba(168, 178, 193, 0.35); font-size: 30px; line-height: 1; cursor: pointer; place-items: center; transition: color 0.2s, transform 0.3s var(--ease-expo); }
+    .rating label:hover, .rating label:hover ~ label, .rating input:checked ~ label { color: var(--color-gold); }
+    .rating label:hover { transform: scale(1.12); }
+    .rating input:focus-visible + label { outline: 2px solid var(--color-gold-light); outline-offset: 2px; border-radius: 8px; }
+    .rating-field.has-error .rating label { color: rgba(229, 72, 77, 0.55); }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .consent-note { margin-top: 18px; color: rgba(168, 178, 193, 0.8); font-size: 12px; line-height: 1.6; }
+    .consent-note a { color: var(--color-gold); text-decoration: underline; text-underline-offset: 3px; }
+    .form-success { padding: 36px 0 8px; text-align: center; }
+    .success-icon { display: grid; width: 72px; height: 72px; margin: 0 auto 24px; border-radius: 50%; color: var(--color-bg); background: var(--color-gold); place-items: center; }
+    .success-icon .icon { width: 40px; height: 40px; }
+    .form-success p { margin-bottom: 28px; font-size: 1.1rem; line-height: 1.6; }
+
+    /* ===== КЛЮЧЕВЫЕ КАДРЫ ===== */
+    @keyframes gradientMove { from { transform: translate3d(-2%, -2%, 0) rotate(-2deg) scale(1); } to { transform: translate3d(3%, 2%, 0) rotate(3deg) scale(1.08); } }
+    @keyframes ambientFloat { from { transform: translate3d(-16px, -12px, 0) scale(0.9); } to { transform: translate3d(36px, 28px, 0) scale(1.14); } }
+    @keyframes particleDrift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(var(--drift-x), var(--drift-y), 0); } }
+    @keyframes titleShine { 0% { opacity: 1; background-position: 110% 0; } 100% { opacity: 1; background-position: -10% 0; } }
+    @keyframes titleShinePeriodic { 0% { opacity: 1; background-position: 110% 0; } 16%, 100% { opacity: 1; background-position: -10% 0; } }
+    @keyframes scrollCue { 0% { transform: translateY(-100%); } 60%, 100% { transform: translateY(100%); } }
+    @keyframes numberSpring { 0% { transform: scale(1); } 55% { transform: scale(1.15); } 100% { transform: scale(1); } }
+    @keyframes iconRelay { 0%, 12%, 100% { transform: scale(1); opacity: 0.75; } 6% { transform: scale(1.16); opacity: 1; } }
+    @keyframes rateFlash { 0% { transform: translateY(5px); filter: brightness(1); } 45% { transform: translateY(0); filter: brightness(1.8); } 100% { filter: brightness(1); } }
+    @keyframes textShine { 0%, 18% { background-position: 100% 0; } 82%, 100% { background-position: 0 0; } }
+    @keyframes skeletonWave { to { transform: translateX(110%); } }
+    @keyframes fieldShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+    @keyframes spinnerRotate { to { transform: rotate(360deg); } }
+    @keyframes checkDraw { to { stroke-dashoffset: 0; } }
+
+    /* ===== ПЛАНШЕТ И КОМПЬЮТЕР ===== */
+    @media (min-width: 768px) {
+      :root { --header-height: 72px; }
+      .desktop-nav { display: flex; }
+      .menu-toggle, .drawer { display: none; }
+      .section-heading h2 { font-size: 4.2rem; }
+      .section-subtitle { font-size: 18px; }
+      .tab-panel:not(#home) { padding: calc(var(--header-height) + 80px) 0 96px; }
+      .hero-title { font-size: 9rem; }
+      .hero-slogan { font-size: 1.9rem; }
+      .hero-description { font-size: 16.5px; }
+      .hero-content { padding-bottom: 100px; }
+      .hero-arrow { bottom: 24px; }
+      .values-grid, .projects-grid, .tiers-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .values-block, .stats-band { margin-top: 88px; }
+      .about-copy { margin-top: 56px; }
+      .stats-band { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 18px 28px; }
+      .stat + .stat { border-top: 0; border-left: 1px solid rgba(212, 175, 55, 0.28); }
+      .stat-number { font-size: 4rem; }
+      .stat-label { font-size: 15px; }
+      .process-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 88px; gap: 28px; }
+      .process-line { top: 32px; right: 12.5%; bottom: auto; left: 12.5%; width: auto; height: 2px; }
+      .process-line-gold { transform: scaleX(0); transform-origin: left; }
+      .process-step { display: block; text-align: center; }
+      .step-number { position: relative; z-index: 2; margin: 0 auto 28px; }
+      .step-content { grid-column: auto; }
+      .step-icon { display: flex; justify-content: center; }
+      .step-content h3 { font-size: 1.15rem; }
+      .step-content p { font-size: 15px; }
+      .commission-scale { margin-top: 88px; }
+      .tier { padding: 38px 22px 30px; }
+      .tier-rate { font-size: 3.8rem; }
+      .calculator { margin-top: 64px; padding: 40px; }
+      .home-calc { padding: 120px 0 140px; }
+      .calc-footer { flex-direction: row; align-items: center; justify-content: space-between; gap: 32px; }
+      .calc-note { max-width: 420px; text-align: left; }
+      .location-note { margin-top: 56px; padding: 26px 32px; align-items: center; }
+      .calculator h3 { font-size: 2.4rem; }
+      .amount-input { font-size: 1.6rem; }
+      .range-marks { height: 28px; font-size: 12px; }
+      .range-mark:nth-child(3) { top: 0; }
+      .calc-results { grid-template-columns: 0.9fr 1.15fr 1.35fr; gap: 16px; }
+      .result { display: flex; min-height: 104px; flex-direction: column; justify-content: center; }
+      .result-total .result-value { font-size: 1.65rem; }
+      .private-band { margin-top: 80px; padding: 36px 40px; flex-direction: row; align-items: center; justify-content: space-between; }
+      .private-band .button { width: auto; }
+      .private-copy { max-width: 670px; }
+      .projects-grid { margin-top: 64px; }
+      .site-footer { padding-bottom: 0; }
+      .mobile-bar { display: none; }
+      .benefits-block { margin-top: 112px; }
+      .benefits-title { font-size: 3rem; }
+      .benefits-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 56px; }
+      .benefit { padding: 32px 30px; gap: 24px; }
+      .safety-note { margin-top: 96px; padding: 36px 40px; flex-direction: row; align-items: flex-start; gap: 28px; }
+      .faq-block { margin-top: 120px; }
+      .faq-question { padding: 24px 30px; font-size: 1.08rem; }
+      .faq-answer p { padding: 0 30px 26px; }
+      .footer-legal { display: flex; align-items: flex-start; justify-content: space-between; gap: 48px; }
+      .legal-links { margin-top: 0; flex: 0 0 auto; flex-direction: column; align-items: flex-end; gap: 0; }
+      .footer-main { padding: 38px 0; flex-direction: row; justify-content: space-between; }
+      .footer-brand { text-align: left; }
+      .footer-brand .brand { justify-content: flex-start; }
+      .footer-nav { justify-content: flex-end; }
+      .modal-card { padding: 36px; }
+      .back-to-top { right: 28px; bottom: calc(28px + env(safe-area-inset-bottom)); }
+    }
+
+    /* Планшеты: шесть пунктов меню не помещаются в строку — показываем бургер-меню */
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .desktop-nav { display: none; }
+      .menu-toggle { display: grid; }
+      .drawer { display: block; }
+      .drawer-panel { width: min(80%, 420px); }
+    }
+
+    @media (min-width: 1200px) {
+      .ambient-glow { width: 380px; height: 380px; }
+      .ambient-glow:nth-child(3) { width: 460px; height: 460px; }
+      .value-card { padding: 36px; }
+    }
+
+    @media (max-width: 374px) {
+      .container { width: calc(100% - 32px); }
+      .hero-title { font-size: 3.9rem; }
+      .hero-slogan { font-size: 1.25rem; }
+      .button { padding-inline: 28px; }
+      .result-value { font-size: 1.08rem; }
+      .result-total .result-value { font-size: 1.3rem; }
+      .range-marks { font-size: 12px; }
+      .private-copy { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.15s !important; scroll-behavior: auto !important; }
+      .particle-layer, .hero-gradient-shift, .ambient-glow { transform: none !important; }
+      .reveal, .slogan-word { filter: none !important; }
+    }
+  </style>
+</head>
+<body class="intro-active">
+  <!-- ===== ЛИНЕЙНЫЕ SVG-ИКОНКИ ===== -->
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="icon-logo" viewBox="0 0 40 40">
+      <rect x="1" y="1" width="38" height="38" rx="10" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M14 10v20M28 10 16 20l13 10" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-shield" viewBox="0 0 48 48"><path d="M24 5 40 11v11c0 10-6.4 17.3-16 21-9.6-3.7-16-11-16-21V11L24 5Z"/><path d="m16 24 5 5 11-12"/></symbol>
+    <symbol id="icon-bolt" viewBox="0 0 48 48"><path d="M27 4 10 27h13l-2 17 17-24H25l2-16Z"/></symbol>
+    <symbol id="icon-eye" viewBox="0 0 48 48"><path d="M3 24s7.5-13 21-13 21 13 21 13-7.5 13-21 13S3 24 3 24Z"/><circle cx="24" cy="24" r="6"/></symbol>
+    <symbol id="icon-document" viewBox="0 0 48 48"><path d="M12 4h16l9 9v31H12V4Z"/><path d="M28 4v10h9M18 23h13M18 30h13M18 37h8"/></symbol>
+    <symbol id="icon-calculator" viewBox="0 0 48 48"><rect x="8" y="4" width="32" height="40" rx="4"/><path d="M14 10h20v9H14zM16 26h2M23 26h2M30 26h2M16 33h2M23 33h2M30 33h2M16 39h2M23 39h2M30 39h2"/></symbol>
+    <symbol id="icon-send" viewBox="0 0 48 48"><path d="m4 5 40 19L4 43l7-19L4 5Z"/><path d="M11 24h33"/></symbol>
+    <symbol id="icon-check-circle" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></symbol>
+    <symbol id="icon-lock" viewBox="0 0 48 48"><rect x="8" y="21" width="32" height="23" rx="5"/><path d="M15 21v-7a9 9 0 0 1 18 0v7M24 29v7"/><circle cx="24" cy="29" r="1.5"/></symbol>
+    <symbol id="icon-arrow-down" viewBox="0 0 48 48"><path d="M24 7v32M12 27l12 12 12-12"/></symbol>
+    <symbol id="icon-arrow-up" viewBox="0 0 48 48"><path d="M24 41V9M12 21 24 9l12 12"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 48 48"><path d="m13 13 22 22M35 13 13 35"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 48 48"><path d="m11 25 9 9 18-20"/></symbol>
+    <symbol id="icon-percent" viewBox="0 0 48 48"><path d="M37 11 11 37"/><circle cx="14" cy="14" r="5"/><circle cx="34" cy="34" r="5"/></symbol>
+    <symbol id="icon-globe" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19"/><path d="M5 24h38M24 5c5.5 5.4 8 11.7 8 19s-2.5 13.6-8 19c-5.5-5.4-8-11.7-8-19s2.5-13.6 8-19Z"/></symbol>
+    <symbol id="icon-person" viewBox="0 0 48 48"><circle cx="24" cy="15" r="8"/><path d="M8 42c1.5-8.6 7.8-14 16-14s14.5 5.4 16 14"/></symbol>
+    <symbol id="icon-receipt" viewBox="0 0 48 48"><path d="M11 4h26v40l-5-3-4 3-4-3-4 3-4-3-5 3V4Z"/><path d="M17 15h14M17 22h14M17 29h8"/></symbol>
+    <symbol id="icon-alert" viewBox="0 0 48 48"><path d="M24 5 40 11v11c0 10-6.4 17.3-16 21-9.6-3.7-16-11-16-21V11L24 5Z"/><path d="M24 16v11M24 33v.5"/></symbol>
+    <symbol id="icon-pin" viewBox="0 0 48 48"><path d="M24 44s14-12.6 14-24a14 14 0 0 0-28 0c0 11.4 14 24 14 24Z"/><circle cx="24" cy="20" r="5"/></symbol>
+    <symbol id="icon-meeting" viewBox="0 0 48 48"><circle cx="15" cy="14" r="6"/><circle cx="33" cy="14" r="6"/><path d="M4 40c1-7.5 5.2-12 11-12s10 4.5 11 12M22 40c1-7.5 5.2-12 11-12s10 4.5 11 12"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 48 48"><path d="M24 10v28M10 24h28"/></symbol>
+  </svg>
+
+  <div class="intro-screen" id="intro-screen" aria-hidden="true"></div>
+  <div class="intro-stage" id="intro-stage" aria-hidden="true">
+    <div class="intro-word" id="intro-word"></div>
+  </div>
+
+  <!-- ===== ШАПКА ===== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" data-tab-link="home" aria-label="Кварто — на главную">
+        <svg class="brand-mark" aria-hidden="true"><use href="#icon-logo"></use></svg>
+        <span class="brand-name">Кварто</span>
+      </a>
+      <nav class="desktop-nav" id="desktop-nav" aria-label="Основная навигация">
+        <a class="nav-link" href="#home" data-tab-link="home" aria-current="page">Главная</a>
+        <a class="nav-link" href="#about" data-tab-link="about">О нас</a>
+        <a class="nav-link" href="#how" data-tab-link="how">Как работаем</a>
+        <a class="nav-link" href="#commission" data-tab-link="commission">Комиссия</a>
+        <a class="nav-link" href="#projects" data-tab-link="projects">Наши проекты</a>
+        <button class="nav-link nav-review" type="button" data-open-review>Оставить отзыв</button>
+        <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
+      </nav>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Открыть меню" aria-controls="drawer" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== МОБИЛЬНОЕ МЕНЮ ===== -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <button class="drawer-backdrop" id="drawer-backdrop" type="button" aria-label="Закрыть меню"></button>
+    <aside class="drawer-panel" aria-label="Мобильная навигация">
+      <nav class="drawer-nav">
+        <a class="nav-link" href="#home" data-tab-link="home" aria-current="page">Главная</a>
+        <a class="nav-link" href="#about" data-tab-link="about">О нас</a>
+        <a class="nav-link" href="#how" data-tab-link="how">Как работаем</a>
+        <a class="nav-link" href="#commission" data-tab-link="commission">Комиссия</a>
+        <a class="nav-link" href="#projects" data-tab-link="projects">Наши проекты</a>
+        <button class="nav-link nav-review" type="button" data-open-review>Оставить отзыв</button>
+      </nav>
+    </aside>
+  </div>
+
+  <main id="main-content">
+    <!-- ===== ВКЛАДКА «ГЛАВНАЯ» ===== -->
+    <section class="tab-panel" id="home" data-tab="home" aria-labelledby="hero-title">
+      <div class="hero" id="hero">
+      <div class="hero-background" aria-hidden="true">
+        <div class="hero-gradient-shift"></div>
+        <div class="ambient-glow"></div>
+        <div class="ambient-glow"></div>
+        <div class="ambient-glow"></div>
+        <div id="particles"></div>
+      </div>
+      <div class="hero-content">
+        <h1 class="hero-title" id="hero-title" data-text="Кварто">Кварто</h1>
+        <div class="hero-slogan-wrap">
+          <p class="hero-slogan" aria-label="Ваши переводы — наша забота"><span id="typed-slogan" aria-hidden="true">Ваши переводы — наша забота</span></p>
+        </div>
+        <!-- Короткое описание компании на главной -->
+        <p class="hero-description">Денежные переводы для частных клиентов и компаний более чем в 50 стран. Комиссия известна заранее — от 1,5%, а сам перевод оформляется лично, на встрече в Москве.</p>
+        <div class="hero-actions">
+          <a class="button button-gold" href="#calculator-section" data-scroll-calc>Рассчитать перевод</a>
+          <a class="button" href="#about" data-tab-link="about">Узнать больше</a>
+        </div>
+      </div>
+      <button class="hero-arrow" id="hero-arrow" type="button" aria-label="Перейти к калькулятору" data-scroll-calc>
+        <span class="scroll-line" aria-hidden="true"></span>
+      </button>
+      </div>
+
+      <!-- ===== КАЛЬКУЛЯТОР НА ГЛАВНОЙ ===== -->
+      <div class="home-calc" id="calculator-section">
+        <div class="container">
+          <header class="section-heading reveal">
+            <p class="section-kicker">Калькулятор</p>
+            <h2 id="calc-title">Рассчитайте перевод</h2>
+            <p class="section-subtitle">Введите сумму — ставка, комиссия и итог посчитаются сразу. Перевод оформляется при личной встрече в Москве.</p>
+            <div class="gold-line" aria-hidden="true"></div>
+          </header>
+
+          <div class="calculator reveal" id="calculator" aria-labelledby="calc-title">
+            <p class="calc-location"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg>Москва · оформление при личной встрече</p>
+            <label class="field-label" for="amount-input">Сумма перевода, €</label>
+            <div class="amount-field">
+              <input class="amount-input" id="amount-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="50 000" aria-describedby="amount-help">
+              <span class="amount-currency" aria-hidden="true">€</span>
+            </div>
+            <p class="field-hint" id="amount-help">Например: 25 000 или 25 000,50 · до 100 000 000 €</p>
+            <div class="amount-chips" role="group" aria-label="Быстрый выбор суммы">
+              <button class="amount-chip" type="button" data-amount="5000">5 000 €</button>
+              <button class="amount-chip" type="button" data-amount="10000">10 000 €</button>
+              <button class="amount-chip" type="button" data-amount="50000">50 000 €</button>
+              <button class="amount-chip" type="button" data-amount="100000">100 000 €</button>
+              <button class="amount-chip" type="button" data-amount="500000">500 000 €</button>
+            </div>
+            <div class="slider-block">
+              <div class="range-wrap">
+                <input class="amount-range" id="amount-range" type="range" min="0" max="1000000" step="1" value="500000" aria-label="Сумма перевода">
+              </div>
+              <div class="range-marks" aria-hidden="true">
+                <span class="range-mark">0 €</span>
+                <span class="range-mark" id="mark-10000">10 000 €</span>
+                <span class="range-mark" id="mark-100000">100 000 €</span>
+                <span class="range-mark">1 000 000 €</span>
+              </div>
+            </div>
+            <div class="calc-results" id="calc-results">
+              <div class="result">
+                <span class="result-label">Ставка комиссии</span>
+                <strong class="result-value" id="result-rate">2,15%</strong>
+              </div>
+              <div class="result">
+                <span class="result-label">Комиссия</span>
+                <strong class="result-value" id="result-fee">1 075,00 €</strong>
+              </div>
+              <div class="result result-total">
+                <span class="result-label">Итого с комиссией</span>
+                <strong class="result-value" id="result-total">51 075,00 €</strong>
+              </div>
+            </div>
+            <p class="tier-hint" id="tier-hint"></p>
+            <p class="calc-prompt" id="calc-prompt" hidden>Введите сумму перевода</p>
+            <div class="calc-footer">
+              <p class="calc-note">Расчёт предварительный: окончательные условия вы подтверждаете лично на встрече в Москве.</p>
+              <button class="button button-gold" type="button" data-open-consultation>Оформить перевод</button>
+            </div>
+            <span id="calc-announcement" aria-live="polite" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ВКЛАДКА «О НАС» ===== -->
+    <section class="tab-panel" id="about" data-tab="about" aria-labelledby="about-title" hidden>
+      <div class="container">
+        <header class="section-heading reveal">
+          <p class="section-kicker">Кто мы</p>
+          <h2 id="about-title">О нас</h2>
+          <div class="gold-line" aria-hidden="true"></div>
+        </header>
+        <div class="about-copy">
+          <p class="reveal">Кварто — это организация, которая помогает частным клиентам и компаниям быстро и надёжно переводить деньги. Мы делаем переводы простыми и понятными, чтобы каждый клиент чувствовал себя уверенно.</p>
+          <p class="reveal" data-delay="1">Мы работаем с переводами любого размера: от небольших личных сумм до крупных переводов для бизнеса. Чем больше сумма перевода, тем ниже процент нашей комиссии.</p>
+          <p class="reveal" data-delay="2">Для нас важны честность, скорость и внимание к каждому клиенту. Мы всегда открыто показываем, сколько стоит перевод, и готовы обсудить условия лично.</p>
+        </div>
+        <div class="values-block">
+          <h3 class="reveal">Наши ценности</h3>
+          <div class="values-grid">
+            <article class="value-card reveal">
+              <div class="value-icon"><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg></div>
+              <h4>Надёжность</h4>
+              <p>Каждый перевод проходит проверку, а ваши деньги доходят до получателя в целости.</p>
+            </article>
+            <article class="value-card reveal" data-delay="1">
+              <div class="value-icon"><svg class="icon" aria-hidden="true"><use href="#icon-bolt"></use></svg></div>
+              <h4>Скорость</h4>
+              <p>Мы ценим ваше время, поэтому переводы выполняются максимально быстро.</p>
+            </article>
+            <article class="value-card reveal" data-delay="2">
+              <div class="value-icon"><svg class="icon" aria-hidden="true"><use href="#icon-eye"></use></svg></div>
+              <h4>Прозрачность</h4>
+              <p>Никаких скрытых платежей: вы заранее знаете точный размер комиссии.</p>
+            </article>
+          </div>
+        </div>
+        <div class="stats-band" id="stats-band" aria-label="Кварто в цифрах">
+          <div class="stat">
+            <strong class="stat-number" id="clients-counter">1000+</strong>
+            <span class="stat-label">довольных клиентов</span>
+          </div>
+          <div class="stat">
+            <strong class="stat-number" id="countries-counter">50+</strong>
+            <span class="stat-label">стран для переводов</span>
+          </div>
+          <div class="stat">
+            <strong class="stat-number" id="support-counter">24/7</strong>
+            <span class="stat-label">поддержка клиентов</span>
+          </div>
+        </div>
+
+        <!-- ===== ПОЧЕМУ ВЫБИРАЮТ КВАРТО ===== -->
+        <div class="benefits-block">
+          <header class="section-heading reveal">
+            <h3 class="benefits-title">Почему клиенты выбирают Кварто</h3>
+            <p class="section-subtitle">Мы убрали из перевода всё непредсказуемое: условия известны заранее, а рядом всегда есть человек, который ответит на вопросы.</p>
+          </header>
+          <div class="benefits-list">
+            <article class="benefit reveal">
+              <div class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-receipt"></use></svg></div>
+              <div>
+                <h4>Итоговая сумма — до начала перевода</h4>
+                <p>Калькулятор сразу показывает ставку, комиссию и сумму к оплате. Никаких доплат после отправки.</p>
+              </div>
+            </article>
+            <article class="benefit reveal" data-delay="1">
+              <div class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-percent"></use></svg></div>
+              <div>
+                <h4>Чем крупнее перевод, тем ниже процент</h4>
+                <p>Ставка снижается автоматически: с 2,8% для небольших сумм до 1,5% для переводов свыше 100 000 €.</p>
+              </div>
+            </article>
+            <article class="benefit reveal" data-delay="2">
+              <div class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-globe"></use></svg></div>
+              <div>
+                <h4>Более 50 стран назначения</h4>
+                <p>Отправляйте деньги частным лицам и компаниям за рубежом — направление и детали уточним при оформлении.</p>
+              </div>
+            </article>
+            <article class="benefit reveal" data-delay="3">
+              <div class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-person"></use></svg></div>
+              <div>
+                <h4>Личный специалист для крупных сумм</h4>
+                <p>Условия большого перевода можно обсудить конфиденциально — специалист сопровождает операцию от заявки до подтверждения.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ВКЛАДКА «КАК РАБОТАЕМ» ===== -->
+    <section class="tab-panel" id="how" data-tab="how" aria-labelledby="how-title" hidden>
+      <div class="container">
+        <header class="section-heading reveal">
+          <p class="section-kicker">Процесс</p>
+          <h2 id="how-title">Как мы работаем</h2>
+          <p class="section-subtitle">Мы работаем только в Москве и только при личной встрече. Всего четыре шага — от заявки до подтверждения перевода.</p>
+          <div class="gold-line" aria-hidden="true"></div>
+        </header>
+        <!-- ===== ФОРМАТ РАБОТЫ: МОСКВА, ЛИЧНАЯ ВСТРЕЧА ===== -->
+        <div class="location-note reveal">
+          <div class="location-icon"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg></div>
+          <div>
+            <p class="location-kicker">Москва · только личная встреча</p>
+            <p>Мы не проводим переводы удалённо. Все условия — сумму, получателя и комиссию — вы подтверждаете лично на встрече в Москве. Время и место встречи специалист согласует с вами после заявки.</p>
+          </div>
+        </div>
+
+        <div class="process-steps" id="process-steps">
+          <div class="process-line" aria-hidden="true"><div class="process-line-gold" id="process-line-gold"></div></div>
+          <article class="process-step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#icon-document"></use></svg></div>
+              <h3>Заявка</h3>
+              <p>Вы оставляете заявку и указываете сумму и получателя перевода.</p>
+            </div>
+          </article>
+          <article class="process-step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#icon-calculator"></use></svg></div>
+              <h3>Расчёт и встреча</h3>
+              <p>Сообщаем комиссию заранее и согласуем с вами время и место встречи в Москве.</p>
+            </div>
+          </article>
+          <article class="process-step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#icon-meeting"></use></svg></div>
+              <h3>Личная встреча</h3>
+              <p>Встречаемся в Москве: вы лично проверяете и подтверждаете сумму, получателя и комиссию.</p>
+            </div>
+          </article>
+          <article class="process-step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#icon-check-circle"></use></svg></div>
+              <h3>Перевод и подтверждение</h3>
+              <p>После вашего подтверждения отправляем деньги получателю и сообщаем, что перевод выполнен.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- ===== ЗАЩИТА ОТ МОШЕННИКОВ =====
+             Проверьте, что текст соответствует вашим реальным правилам работы. -->
+        <aside class="safety-note reveal" id="safety" aria-labelledby="safety-title">
+          <div class="safety-icon"><svg class="icon" aria-hidden="true"><use href="#icon-alert"></use></svg></div>
+          <div class="safety-copy">
+            <h3 id="safety-title">Защита от поддельных контактов</h3>
+            <p>Мошенники могут представляться сотрудниками Кварто в мессенджерах. Мы никогда не пишем первыми с личных аккаунтов и не просим перевести деньги заранее, до согласования всех условий. Мы работаем только при личной встрече в Москве — если вам предлагают оформить перевод «удалённо» от имени Кварто, это мошенники. Если сомневаетесь — свяжитесь с нами через официальную форму на этом сайте.</p>
+            <button class="button safety-button" type="button" data-open-consultation>Связаться официально</button>
+          </div>
+        </aside>
+
+        <!-- ===== ЧАСТЫЕ ВОПРОСЫ =====
+             Чтобы добавить вопрос, скопируйте блок <div class="faq-item">…</div>. -->
+        <div class="faq-block" id="faq">
+          <header class="section-heading reveal">
+            <p class="section-kicker">Вопросы</p>
+            <h2 id="faq-title">Частые вопросы</h2>
+            <div class="gold-line" aria-hidden="true"></div>
+          </header>
+          <div class="faq-list" aria-labelledby="faq-title">
+            <div class="faq-item reveal">
+              <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">Как рассчитывается комиссия?<span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#icon-plus"></use></svg></span></button></h3>
+              <div class="faq-answer" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p>Ставка зависит от суммы перевода: 2,8% — до 10 000 € включительно, 2,15% — свыше 10 000 до 100 000 €, 1,5% — свыше 100 000 €. Точную комиссию и итог покажет калькулятор на главной странице.</p></div></div>
+            </div>
+            <div class="faq-item reveal" data-delay="1">
+              <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a6" id="faq-q6">Можно ли оформить перевод онлайн или в другом городе?<span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#icon-plus"></use></svg></span></button></h3>
+              <div class="faq-answer" id="faq-a6" role="region" aria-labelledby="faq-q6"><div><p>Нет. Мы работаем только в Москве и только при личной встрече — так вы лично видите и подтверждаете все условия перевода. Время и место встречи специалист согласует с вами после заявки.</p></div></div>
+            </div>
+            <div class="faq-item reveal" data-delay="1">
+              <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">Есть ли скрытые платежи?<span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#icon-plus"></use></svg></span></button></h3>
+              <div class="faq-answer" id="faq-a2" role="region" aria-labelledby="faq-q2"><div><p>Нет. Размер комиссии и итоговую сумму мы сообщаем заранее, до начала перевода. Если что-то в расчёте непонятно — специалист объяснит каждую цифру.</p></div></div>
+            </div>
+            <div class="faq-item reveal" data-delay="2">
+              <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">Нужно ли отправлять деньги заранее, до согласования условий?<span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#icon-plus"></use></svg></span></button></h3>
+              <div class="faq-answer" id="faq-a3" role="region" aria-labelledby="faq-q3"><div><p>Нет. Сначала мы согласовываем с вами сумму, получателя и комиссию — и только после вашего подтверждения начинается перевод. Если кто-то торопит вас с оплатой от имени Кварто, это повод насторожиться и написать нам через форму на сайте.</p></div></div>
+            </div>
+            <div class="faq-item reveal" data-delay="3">
+              <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">В какие страны можно отправить перевод?<span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#icon-plus"></use></svg></span></button></h3>
+              <div class="faq-answer" id="faq-a4" role="region" aria-labelledby="faq-q4"><div><p>Мы работаем более чем с 50 странами. Чтобы проверить нужное направление, оставьте заявку — специалист подтвердит возможность перевода и сроки.</p></div></div>
+            </div>
+            <div class="faq-item reveal" data-delay="3">
+              <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">Можно ли обсудить крупный перевод конфиденциально?<span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#icon-plus"></use></svg></span></button></h3>
+              <div class="faq-answer" id="faq-a5" role="region" aria-labelledby="faq-q5"><div><p>Да. Нажмите «Обсудить приватно» на вкладке «Комиссия» и оставьте контакты — специалист свяжется с вами, обсудит условия и согласует встречу в Москве.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ВКЛАДКА «КОМИССИЯ» ===== -->
+    <section class="tab-panel" id="commission" data-tab="commission" aria-labelledby="commission-title" hidden>
+      <div class="container">
+        <header class="section-heading reveal">
+          <p class="section-kicker">Стоимость</p>
+          <h2 id="commission-title">Комиссия</h2>
+          <p class="section-subtitle">Размер комиссии зависит от суммы перевода: чем больше сумма, тем ниже процент. Ставка определяется автоматически.</p>
+          <div class="gold-line" aria-hidden="true"></div>
+        </header>
+
+        <div class="commission-scale" aria-label="Шкала комиссии">
+          <div class="tier-connector" aria-hidden="true"><span>сумма перевода растёт → процент снижается</span></div>
+          <div class="tiers-grid">
+            <article class="tier reveal" data-tier="0">
+              <strong class="tier-rate">2,8%</strong>
+              <p class="tier-range">до 10 000 € включительно</p>
+              <div class="tier-track" aria-hidden="true"><div class="tier-bar" style="--bar-width:100%"></div></div>
+            </article>
+            <article class="tier reveal" data-tier="1" data-delay="1">
+              <strong class="tier-rate">2,15%</strong>
+              <p class="tier-range">свыше 10 000 до 100 000 €</p>
+              <div class="tier-track" aria-hidden="true"><div class="tier-bar" style="--bar-width:76.7857%"></div></div>
+            </article>
+            <article class="tier reveal" data-tier="2" data-delay="2">
+              <strong class="tier-rate">1,5%</strong>
+              <p class="tier-range">свыше 100 000 €</p>
+              <div class="tier-track" aria-hidden="true"><div class="tier-bar" style="--bar-width:53.5714%"></div></div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Калькулятор теперь на главной странице -->
+        <div class="private-band calc-cta reveal">
+          <div class="private-copy">
+            <svg class="icon" aria-hidden="true"><use href="#icon-calculator"></use></svg>
+            <div>
+              <h3>Рассчитайте точную сумму</h3>
+              <p>Калькулятор на главной странице сразу покажет ставку, комиссию и итоговую сумму для вашего перевода.</p>
+            </div>
+          </div>
+          <a class="button" href="#home" data-tab-link="home" data-scroll-to="calculator-section">Открыть калькулятор</a>
+        </div>
+
+        <div class="private-band reveal">
+          <div class="private-copy">
+            <svg class="icon" aria-hidden="true"><use href="#icon-lock"></use></svg>
+            <div>
+              <h3>Хотите обсудить условия лично?</h3>
+              <p>Мы готовы конфиденциально обсудить ваш перевод и ответить на все вопросы. Оставьте заявку, и наш специалист свяжется с вами.</p>
+            </div>
+          </div>
+          <button class="button button-gold" id="open-consultation" type="button">Обсудить приватно</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ВКЛАДКА «НАШИ ПРОЕКТЫ» ===== -->
+    <section class="tab-panel" id="projects" data-tab="projects" aria-labelledby="projects-title" hidden>
+      <div class="container">
+        <header class="section-heading reveal">
+          <p class="section-kicker">Портфолио</p>
+          <h2 id="projects-title">Наши проекты</h2>
+          <div class="gold-line" aria-hidden="true"></div>
+        </header>
+        <p class="projects-note shine-text reveal">Скоро здесь появятся наши проекты</p>
+        <div class="projects-grid">
+          <!-- ПРОЕКТ 1: замените текст и картинку здесь -->
+          <article class="project-card reveal" aria-label="Место для первого проекта">
+            <div class="skeleton skeleton-image"></div>
+            <div class="skeleton skeleton-title"></div>
+            <div class="skeleton skeleton-line"></div>
+            <div class="skeleton skeleton-line skeleton-line-short"></div>
+          </article>
+          <!-- ПРОЕКТ 2: замените текст и картинку здесь -->
+          <article class="project-card reveal" data-delay="1" aria-label="Место для второго проекта">
+            <div class="skeleton skeleton-image"></div>
+            <div class="skeleton skeleton-title"></div>
+            <div class="skeleton skeleton-line"></div>
+            <div class="skeleton skeleton-line skeleton-line-short"></div>
+          </article>
+          <!-- ПРОЕКТ 3: замените текст и картинку здесь -->
+          <article class="project-card reveal" data-delay="2" aria-label="Место для третьего проекта">
+            <div class="skeleton skeleton-image"></div>
+            <div class="skeleton skeleton-title"></div>
+            <div class="skeleton skeleton-line"></div>
+            <div class="skeleton skeleton-line skeleton-line-short"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== ПОДВАЛ ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand" href="#home" data-tab-link="home" aria-label="Кварто — на главную">
+            <svg class="brand-mark" aria-hidden="true"><use href="#icon-logo"></use></svg>
+            <span class="brand-name">Кварто</span>
+          </a>
+          <p class="footer-slogan">Ваши переводы — наша забота</p>
+        </div>
+        <nav class="footer-nav" aria-label="Навигация в подвале">
+          <a class="nav-link" href="#home" data-tab-link="home">Главная</a>
+          <a class="nav-link" href="#about" data-tab-link="about">О нас</a>
+          <a class="nav-link" href="#how" data-tab-link="how">Как работаем</a>
+          <a class="nav-link" href="#commission" data-tab-link="commission">Комиссия</a>
+          <a class="nav-link" href="#projects" data-tab-link="projects">Наши проекты</a>
+          <button class="nav-link nav-review" type="button" data-open-review>Оставить отзыв</button>
+        </nav>
+      </div>
+      <!-- Юридический блок. Документы лежат рядом: privacy.html, terms.html, security.html.
+           Перед публикацией заполните в них реквизиты и проверьте тексты с юристом. -->
+      <div class="footer-legal">
+        <p class="footer-disclaimer"><strong>Важная информация.</strong> Услуги оказываются только в Москве при личной встрече. Информация на сайте носит ознакомительный характер и не является публичной офертой. Точные условия перевода — сумма, комиссия, сроки и получатель — согласовываются с клиентом индивидуально до начала операции.</p>
+        <nav class="legal-links" aria-label="Документы">
+          <a href="privacy.html">Политика конфиденциальности</a>
+          <a href="terms.html">Правила обслуживания</a>
+          <a href="security.html">Безопасность</a>
+        </nav>
+      </div>
+      <p class="copyright">© Кварто, 2026. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <!-- ===== НИЖНЯЯ ПАНЕЛЬ (ТЕЛЕФОНЫ) ===== -->
+  <div class="mobile-bar" id="mobile-bar" aria-label="Быстрая связь">
+    <div class="mobile-bar-info">
+      <strong>Кварто · Москва</strong>
+      <span>Личная встреча · от 1,5%</span>
+    </div>
+    <button class="button button-gold mobile-bar-button" type="button" data-open-consultation>Оставить заявку</button>
+  </div>
+
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Наверх">
+    <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up"></use></svg>
+  </button>
+
+  <!-- ===== ОКНО ПРИВАТНОЙ КОНСУЛЬТАЦИИ ===== -->
+  <!-- ===== ОКНО «ОСТАВИТЬ ОТЗЫВ» =====
+       Сейчас форма, как и форма заявки, никуда не отправляет данные.
+       Для реальной отправки подключите её к почте/CRM (см. функцию sendReview в скрипте). -->
+  <div class="modal" id="review-modal" hidden>
+    <div class="modal-backdrop" data-review-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="review-title" aria-describedby="review-subtitle">
+      <button class="modal-close" type="button" aria-label="Закрыть окно" data-review-close>
+        <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+      </button>
+      <div class="modal-heading">
+        <h2 id="review-title">Оставить отзыв</h2>
+        <p id="review-subtitle">Расскажите, как прошёл ваш перевод — это помогает нам становиться лучше</p>
+      </div>
+      <form class="consult-form" id="review-form" novalidate>
+        <div class="form-field" id="review-name-field">
+          <label for="review-name">Имя</label>
+          <input id="review-name" name="name" type="text" autocomplete="name" required>
+          <p class="field-error" id="review-name-error" aria-live="polite"></p>
+        </div>
+        <fieldset class="form-field rating-field" id="review-rating-field">
+          <legend>Оценка</legend>
+          <div class="rating" role="radiogroup" aria-label="Оценка от 1 до 5">
+            <input type="radio" id="rate-5" name="rating" value="5"><label for="rate-5" title="Отлично"><span class="visually-hidden">5 из 5</span>★</label>
+            <input type="radio" id="rate-4" name="rating" value="4"><label for="rate-4" title="Хорошо"><span class="visually-hidden">4 из 5</span>★</label>
+            <input type="radio" id="rate-3" name="rating" value="3"><label for="rate-3" title="Нормально"><span class="visually-hidden">3 из 5</span>★</label>
+            <input type="radio" id="rate-2" name="rating" value="2"><label for="rate-2" title="Плохо"><span class="visually-hidden">2 из 5</span>★</label>
+            <input type="radio" id="rate-1" name="rating" value="1"><label for="rate-1" title="Очень плохо"><span class="visually-hidden">1 из 5</span>★</label>
+          </div>
+          <p class="field-error" id="review-rating-error" aria-live="polite"></p>
+        </fieldset>
+        <div class="form-field" id="review-text-field">
+          <label for="review-text">Отзыв</label>
+          <textarea id="review-text" name="review" maxlength="1500" required></textarea>
+          <p class="field-error" id="review-text-error" aria-live="polite"></p>
+        </div>
+        <p class="consent-note">Нажимая «Отправить отзыв», вы даёте согласие на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank" rel="noopener">Политикой конфиденциальности</a>.</p>
+        <div class="submit-wrap">
+          <button class="button submit-button" id="submit-review" type="submit" aria-label="Отправить отзыв">
+            <span class="submit-label">Отправить отзыв</span>
+            <span class="submit-spinner" aria-hidden="true"></span>
+            <svg class="icon submit-check" aria-hidden="true"><use href="#icon-check"></use></svg>
+          </button>
+        </div>
+      </form>
+      <div class="form-success" id="review-success" hidden>
+        <div class="success-icon"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></div>
+        <p>Спасибо за отзыв! Нам важно ваше мнение.</p>
+        <button class="button" type="button" data-review-close>Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="consultation-modal" hidden>
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-subtitle">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Закрыть окно">
+        <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+      </button>
+      <div class="modal-heading">
+        <h2 id="modal-title">Приватная консультация</h2>
+        <p id="modal-subtitle">Заполните форму — мы свяжемся с вами и согласуем встречу в Москве</p>
+      </div>
+      <form class="consult-form" id="consult-form" novalidate>
+        <div class="form-field" id="name-field">
+          <label for="client-name">Имя</label>
+          <input id="client-name" name="name" type="text" autocomplete="name" required>
+          <p class="field-error" id="name-error" aria-live="polite"></p>
+        </div>
+        <div class="form-field" id="email-field">
+          <label for="client-email">Email</label>
+          <input id="client-email" name="email" type="email" autocomplete="email" required>
+          <p class="field-error" id="email-error" aria-live="polite"></p>
+        </div>
+        <div class="form-field">
+          <label for="consult-amount">Сумма перевода, €</label>
+          <input id="consult-amount" name="amount" type="text" inputmode="decimal" autocomplete="off">
+          <p class="field-error" aria-hidden="true"></p>
+        </div>
+        <div class="form-field">
+          <label for="client-message">Сообщение</label>
+          <textarea id="client-message" name="message"></textarea>
+        </div>
+        <p class="consent-note">Нажимая «Отправить», вы даёте согласие на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank" rel="noopener">Политикой конфиденциальности</a>.</p>
+        <div class="submit-wrap">
+          <button class="button submit-button" id="submit-consultation" type="submit" aria-label="Отправить заявку">
+            <span class="submit-label">Отправить</span>
+            <span class="submit-spinner" aria-hidden="true"></span>
+            <svg class="icon submit-check" aria-hidden="true"><use href="#icon-check"></use></svg>
+          </button>
+        </div>
+      </form>
+      <div class="form-success" id="form-success" hidden>
+        <div class="success-icon"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></div>
+        <p>Спасибо! Мы свяжемся с вами в ближайшее время.</p>
+        <button class="button" id="success-close" type="button">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ===== СТРАХОВКА: если что-то пошло не так, сайт всё равно показывается ===== */
+    (() => {
+      let shown = false;
+      function revealSiteFallback() {
+        const body = document.body;
+        if (shown || !body.classList.contains("intro-active")) return;
+        shown = true;
+        ["intro-screen", "intro-stage"].forEach((id) => { const el = document.getElementById(id); if (el) el.remove(); });
+        body.classList.remove("intro-active", "no-scroll");
+        body.classList.add("title-landed", "site-ready", "hero-ready");
+        document.querySelectorAll(".slogan-word").forEach((word) => word.classList.add("is-in"));
+      }
+      window.addEventListener("error", () => setTimeout(revealSiteFallback, 300));
+      window.addEventListener("unhandledrejection", () => setTimeout(revealSiteFallback, 300));
+      setTimeout(revealSiteFallback, 8000);
+    })();
+
+    (() => {
+      "use strict";
+
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+      const validTabs = ["home", "about", "how", "commission", "projects"];
+      const initialHash = window.location.hash.slice(1);
+      let requestedTab = validTabs.includes(initialHash) ? initialHash : "home";
+      let currentTab = "home";
+      let tabBusy = false;
+      let introStarted = false;
+      let introDone = false;
+      let introSkipping = false;
+      let zoomAnimation = null;
+      let sloganRevealed = false;
+      let lastFocused = null;
+      const introTimers = [];
+      const processTimers = [];
+      const counterFrames = new Set();
+
+      const body = document.body;
+      const header = $("#site-header");
+      const heroTitle = $("#hero-title");
+      const introScreen = $("#intro-screen");
+      const typedSlogan = $("#typed-slogan");
+      const introStage = $("#intro-stage");
+      const introWord = $("#intro-word");
+      const SLOGAN = "Ваши переводы — наша забота";
+      const INTRO_WORD = heroTitle.dataset.text;
+      const drawer = $("#drawer");
+      const menuToggle = $("#menu-toggle");
+      const modal = $("#consultation-modal");
+      const backToTop = $("#back-to-top");
+
+      // В «песочницах» (просмотр файла в приложениях, iframe без адреса) работа с
+      // history запрещена и выбрасывает ошибку — поэтому все вызовы защищены.
+      function safeHistory(method, state, url) {
+        try { history[method](state, "", url); } catch (error) { /* просмотр без адреса — просто пропускаем */ }
+      }
+      try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (error) { /* пропускаем */ }
+      if (!validTabs.includes(initialHash)) safeHistory("replaceState", { tab: "home" }, "#home");
+      buildSlogan();
+
+      /* ===== ЧАСТИЦЫ И ЭФФЕКТ ГЛУБИНЫ ===== */
+      const particlesRoot = $("#particles");
+      const particleLayers = [0.7, 1.25, 1.9].map((depth) => {
+        const layer = document.createElement("div");
+        layer.className = "particle-layer";
+        layer.dataset.depth = depth;
+        particlesRoot.appendChild(layer);
+        return layer;
+      });
+      const particleCount = window.innerWidth < 768 ? 18 : 36;
+      for (let i = 0; i < particleCount; i += 1) {
+        const particle = document.createElement("span");
+        const size = 2 + Math.random() * 3;
+        particle.className = "particle";
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.top = `${Math.random() * 100}%`;
+        particle.style.opacity = String(0.2 + Math.random() * 0.4);
+        particle.style.setProperty("--duration", `${12 + Math.random() * 13}s`);
+        particle.style.setProperty("--drift-x", `${-35 + Math.random() * 70}px`);
+        particle.style.setProperty("--drift-y", `${-42 + Math.random() * 84}px`);
+        particle.style.animationDelay = `${-Math.random() * 12}s`;
+        particleLayers[i % 3].appendChild(particle);
+      }
+
+      let pointerTargetX = 0;
+      let pointerTargetY = 0;
+      let pointerX = 0;
+      let pointerY = 0;
+      let parallaxFrame = 0;
+      function renderParallax() {
+        pointerX += (pointerTargetX - pointerX) * 0.08;
+        pointerY += (pointerTargetY - pointerY) * 0.08;
+        particleLayers.forEach((layer) => {
+          const depth = Number(layer.dataset.depth);
+          layer.style.transform = `translate3d(${-pointerX * depth}px, ${-pointerY * depth}px, 0)`;
+        });
+        if (Math.abs(pointerTargetX - pointerX) > 0.02 || Math.abs(pointerTargetY - pointerY) > 0.02) {
+          parallaxFrame = requestAnimationFrame(renderParallax);
+        } else {
+          parallaxFrame = 0;
+        }
+      }
+      function queueParallax() {
+        if (!parallaxFrame && !reducedMotion.matches) parallaxFrame = requestAnimationFrame(renderParallax);
+      }
+      $("#home").addEventListener("pointermove", (event) => {
+        if (!finePointer.matches || reducedMotion.matches) return;
+        pointerTargetX = (event.clientX / window.innerWidth - 0.5) * 12;
+        pointerTargetY = (event.clientY / window.innerHeight - 0.5) * 12;
+        queueParallax();
+      });
+      $("#home").addEventListener("pointerleave", () => {
+        pointerTargetX = 0;
+        pointerTargetY = 0;
+        queueParallax();
+      });
+
+      /* ===== ПОЯВЛЕНИЕ ЭЛЕМЕНТОВ ПРИ ПРОКРУТКЕ ===== */
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
+
+      function prepareReveals(panel) {
+        $$(".reveal", panel).forEach((element) => {
+          revealObserver.unobserve(element);
+          element.classList.remove("is-visible");
+          revealObserver.observe(element);
+        });
+      }
+
+      /* ===== СЧЁТЧИКИ ===== */
+      const clientsCounter = $("#clients-counter");
+      const countriesCounter = $("#countries-counter");
+      const supportCounter = $("#support-counter");
+      let countersReady = false;
+
+      function animateCounter(element, target) {
+        const start = performance.now();
+        const duration = reducedMotion.matches ? 1 : 2000;
+        function tick(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const value = Math.round(target * eased);
+          element.textContent = progress === 1 ? `${target}+` : String(value);
+          if (progress < 1) {
+            const frame = requestAnimationFrame(tick);
+            counterFrames.add(frame);
+          }
+        }
+        const frame = requestAnimationFrame(tick);
+        counterFrames.add(frame);
+      }
+
+      function startCounters() {
+        if (countersReady) return;
+        countersReady = true;
+        animateCounter(clientsCounter, 1000);
+        animateCounter(countriesCounter, 50);
+        supportCounter.animate(
+          [{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "translateY(0)" }],
+          { duration: reducedMotion.matches ? 1 : 800, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" }
+        );
+      }
+
+      const statsObserver = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) startCounters();
+      }, { threshold: 0.35 });
+
+      function resetCounters() {
+        countersReady = false;
+        counterFrames.forEach((frame) => cancelAnimationFrame(frame));
+        counterFrames.clear();
+        clientsCounter.textContent = "0";
+        countriesCounter.textContent = "0";
+        supportCounter.textContent = "24/7";
+        supportCounter.getAnimations().forEach((animation) => animation.cancel());
+        supportCounter.style.opacity = "0";
+        statsObserver.unobserve($("#stats-band"));
+        statsObserver.observe($("#stats-band"));
+      }
+
+      /* ===== АНИМАЦИЯ ЧЕТЫРЁХ ШАГОВ ===== */
+      const processSteps = $("#process-steps");
+      const processTrack = $(".process-line", processSteps);
+      const processLine = $("#process-line-gold");
+      let processLineAnimation = null;
+
+      function alignProcessTrack() {
+        if (window.innerWidth < 768) {
+          const steps = $$(".process-step", processSteps);
+          const firstCenter = steps[0].offsetTop + 32;
+          const lastCenter = steps[steps.length - 1].offsetTop + 32;
+          Object.assign(processTrack.style, { top: `${firstCenter}px`, bottom: "auto", height: `${lastCenter - firstCenter}px` });
+        } else {
+          processTrack.removeAttribute("style");
+        }
+      }
+
+      function resetProcess() {
+        alignProcessTrack();
+        processTimers.splice(0).forEach((timer) => clearTimeout(timer));
+        if (processLineAnimation) processLineAnimation.cancel();
+        processSteps.classList.remove("is-complete");
+        $$(".process-step", processSteps).forEach((step) => {
+          step.classList.remove("is-lit");
+          $(".step-number", step).classList.remove("is-spring");
+        });
+
+        if (reducedMotion.matches) {
+          processLine.style.transform = window.innerWidth >= 768 ? "scaleX(1)" : "scaleY(1)";
+          $$(".process-step", processSteps).forEach((step) => step.classList.add("is-lit"));
+          return;
+        }
+
+        processLine.style.transform = "";
+        const vertical = window.innerWidth < 768;
+        processLineAnimation = processLine.animate(
+          [{ transform: vertical ? "scaleY(0)" : "scaleX(0)" }, { transform: vertical ? "scaleY(1)" : "scaleX(1)" }],
+          { duration: 2000, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
+        );
+        $$(".process-step", processSteps).forEach((step, index) => {
+          const timer = window.setTimeout(() => {
+            step.classList.add("is-lit");
+            const number = $(".step-number", step);
+            number.classList.remove("is-spring");
+            void number.offsetWidth;
+            number.classList.add("is-spring");
+          }, index * 666);
+          processTimers.push(timer);
+        });
+        processTimers.push(window.setTimeout(() => processSteps.classList.add("is-complete"), 2050));
+      }
+
+      /* ===== КАЛЬКУЛЯТОР КОМИССИИ =====
+         Тарифы: верхняя граница включительно — 10 000 € считаются по 2,8%,
+         100 000 € — по 2,15%, всё что выше 100 000 € (в том числе от 1 000 000 €) — по 1,5%. */
+      const TIERS = [
+        { limit: 10000, rate: 2.8 },
+        { limit: 100000, rate: 2.15 },
+        { limit: Infinity, rate: 1.5 }
+      ];
+      const MAX_AMOUNT = 100000000;          // максимум в поле ввода
+      const SLIDER_MAX_AMOUNT = 1000000;     // правый край ползунка
+      const SLIDER_STEPS = 1000000;
+      const LOG_MAX = Math.log1p(SLIDER_MAX_AMOUNT / 100);
+      const amountInput = $("#amount-input");
+      const amountRange = $("#amount-range");
+      const calcResults = $("#calc-results");
+      const calcPrompt = $("#calc-prompt");
+      const resultRate = $("#result-rate");
+      const resultFee = $("#result-fee");
+      const resultTotal = $("#result-total");
+      const tierHint = $("#tier-hint");
+      const amountChips = $$(".amount-chip");
+      const tiers = $$(".tier");
+      const moneyFormat = new Intl.NumberFormat("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const plainFormat = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 });
+      let previousRate = null;
+      let announcementTimer = null;
+
+      // Ползунок логарифмический: небольшие суммы занимают больше места
+      function amountToSlider(amount) {
+        if (!amount || amount <= 0) return 0;
+        const normalized = Math.log1p(Math.min(amount, SLIDER_MAX_AMOUNT) / 100) / LOG_MAX;
+        return Math.round(Math.max(0, Math.min(1, normalized)) * SLIDER_STEPS);
+      }
+      // «Круглые» суммы при перетаскивании: 1 230 €, 12 500 €, 254 000 €
+      function niceRound(amount) {
+        const step = amount < 1000 ? 10 : amount < 10000 ? 50 : amount < 100000 ? 500 : 1000;
+        return Math.round(amount / step) * step;
+      }
+      function sliderToAmount(position) {
+        if (position <= 0) return 0;
+        if (position >= SLIDER_STEPS) return SLIDER_MAX_AMOUNT;
+        return Math.min(SLIDER_MAX_AMOUNT, niceRound(Math.expm1((position / SLIDER_STEPS) * LOG_MAX) * 100));
+      }
+      // Шаг для стрелок клавиатуры на ползунке
+      function keyStep(amount) {
+        return amount < 1000 ? 100 : amount < 10000 ? 500 : amount < 100000 ? 5000 : 50000;
+      }
+
+      // Приводит вставленный текст к виду «12345,67»: понимает 50.000, 1,000,000, 1.000,50, 1 000 €
+      function normalizePasted(raw) {
+        let text = String(raw).replace(/[\s  '’]/g, "").replace(/[^\d.,]/g, "");
+        const separators = text.match(/[.,]/g) || [];
+        if (!separators.length) return text;
+        const last = Math.max(text.lastIndexOf("."), text.lastIndexOf(","));
+        const tail = text.slice(last + 1);
+        const mixed = new Set(separators).size > 1;
+        const isDecimal = (mixed || separators.length === 1) && tail.length > 0 && tail.length <= 2;
+        const integer = (isDecimal ? text.slice(0, last) : text).replace(/[.,]/g, "");
+        return isDecimal ? `${integer},${tail}` : integer;
+      }
+      // Форматирует ввод: пробелы между тысячами, запятая, максимум 2 знака после неё
+      function formatAmountField(raw) {
+        const cleaned = String(raw).replace(/[^\d.,]/g, "");
+        const separatorIndex = cleaned.search(/[.,]/);
+        let integer = separatorIndex === -1 ? cleaned : cleaned.slice(0, separatorIndex);
+        let decimal = separatorIndex === -1 ? "" : cleaned.slice(separatorIndex + 1).replace(/[^\d]/g, "").slice(0, 2);
+        integer = integer.replace(/^0+(?=\d)/, "");
+        if (!integer && separatorIndex !== -1) integer = "0";
+        if (Number(integer) >= MAX_AMOUNT) {
+          integer = String(MAX_AMOUNT);
+          decimal = "";
+        }
+        let formatted = integer.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+        if (separatorIndex !== -1 && Number(integer) < MAX_AMOUNT) formatted += `,${decimal}`;
+        return formatted;
+      }
+      function amountToField(amount) {
+        return amount ? formatAmountField(String(Math.round(amount * 100) / 100).replace(".", ",")) : "";
+      }
+      function readAmount() {
+        const amount = Number.parseFloat(amountInput.value.replace(/[\s  ]/g, "").replace(",", "."));
+        return Number.isFinite(amount) && amount > 0 ? Math.min(amount, MAX_AMOUNT) : 0;
+      }
+      function tierIndexFor(amount) {
+        return TIERS.findIndex((tier) => amount <= tier.limit);
+      }
+      function getRate(amount) {
+        return TIERS[tierIndexFor(amount)].rate;
+      }
+      function formatRate(rate) {
+        return `${String(rate).replace(".", ",")}%`;
+      }
+      function formatMoney(value) {
+        return `${moneyFormat.format(value)} €`;
+      }
+      function animateValue(element, target, immediate = false) {
+        if (element._animationFrame) cancelAnimationFrame(element._animationFrame);
+        const startValue = Number(element.dataset.value || target);
+        element.dataset.value = String(target);
+        if (immediate || reducedMotion.matches || startValue === target) {
+          element.textContent = formatMoney(target);
+          return;
+        }
+        const start = performance.now();
+        function tick(now) {
+          const progress = Math.min((now - start) / 450, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          element.textContent = formatMoney(progress === 1 ? target : startValue + (target - startValue) * eased);
+          element._animationFrame = progress < 1 ? requestAnimationFrame(tick) : null;
+        }
+        element._animationFrame = requestAnimationFrame(tick);
+      }
+      function highlightTier(index) {
+        tiers.forEach((tier, tierPosition) => {
+          tier.classList.toggle("is-active", tierPosition === index);
+          tier.classList.toggle("is-dim", index !== null && tierPosition !== index);
+        });
+      }
+      function updateTierHint(index) {
+        if (index < TIERS.length - 1) {
+          const next = TIERS[index + 1];
+          tierHint.innerHTML = `Для сумм свыше ${plainFormat.format(TIERS[index].limit)} € ставка — <strong>${formatRate(next.rate)}</strong>`;
+        } else {
+          tierHint.innerHTML = `Вы получаете <strong>минимальную ставку</strong> Кварто`;
+        }
+      }
+      function updateCalculator(immediate = false, fromSlider = false) {
+        const amount = readAmount();
+        if (!fromSlider) amountRange.value = String(amountToSlider(amount));
+        amountRange.style.setProperty("--range-progress", `${Number(amountRange.value) / (SLIDER_STEPS / 100)}%`);
+        amountRange.setAttribute("aria-valuetext", amount ? formatMoney(amount) : "0 €");
+        amountChips.forEach((chip) => chip.classList.toggle("is-active", Number(chip.dataset.amount) === amount));
+
+        if (!amount) {
+          calcResults.hidden = true;
+          calcPrompt.hidden = false;
+          tierHint.textContent = "";
+          highlightTier(null);
+          previousRate = null;
+          clearTimeout(announcementTimer);
+          $("#calc-announcement").textContent = "Введите сумму перевода";
+          return;
+        }
+
+        const index = tierIndexFor(amount);
+        const rate = TIERS[index].rate;
+        const fee = Math.round((amount * rate / 100 + Number.EPSILON) * 100) / 100;
+        const total = Math.round((amount + fee + Number.EPSILON) * 100) / 100;
+        calcResults.hidden = false;
+        calcPrompt.hidden = true;
+        highlightTier(index);
+        updateTierHint(index);
+        // Ставка меняется сразу (без «промежуточных» процентов), с короткой вспышкой
+        resultRate.textContent = formatRate(rate);
+        if (previousRate !== null && previousRate !== rate && !immediate) {
+          resultRate.classList.remove("rate-flash");
+          void resultRate.offsetWidth;
+          resultRate.classList.add("rate-flash");
+        }
+        animateValue(resultFee, fee, immediate);
+        animateValue(resultTotal, total, immediate);
+        previousRate = rate;
+        clearTimeout(announcementTimer);
+        announcementTimer = window.setTimeout(() => {
+          $("#calc-announcement").textContent = `Ставка ${formatRate(rate)}. Комиссия ${formatMoney(fee)}. Итого ${formatMoney(total)}.`;
+        }, 600);
+      }
+      function setAmount(amount) {
+        amountInput.value = amountToField(amount);
+        updateCalculator();
+      }
+
+      $("#mark-10000").style.left = `${amountToSlider(10000) / (SLIDER_STEPS / 100)}%`;
+      $("#mark-100000").style.left = `${amountToSlider(100000) / (SLIDER_STEPS / 100)}%`;
+
+      // Ввод с клавиатуры: курсор остаётся на своём месте, а не прыгает в конец
+      amountInput.addEventListener("input", (event) => {
+        const pasted = event.inputType === "insertFromPaste" || event.inputType === "insertFromDrop";
+        const raw = amountInput.value;
+        const caret = amountInput.selectionStart ?? raw.length;
+        const significantBefore = raw.slice(0, caret).replace(/[^\d.,]/g, "").length;
+        const formatted = formatAmountField(pasted ? normalizePasted(raw) : raw);
+        amountInput.value = formatted;
+        let position = formatted.length;
+        if (!pasted) {
+          let seen = 0;
+          position = 0;
+          while (position < formatted.length && seen < significantBefore) {
+            if (/[\d,]/.test(formatted[position])) seen += 1;
+            position += 1;
+          }
+        }
+        if (document.activeElement === amountInput) amountInput.setSelectionRange(position, position);
+        updateCalculator();
+      });
+      // После ухода из поля: «50 000,» → «50 000», «50 000,5» → «50 000,50»
+      amountInput.addEventListener("blur", () => {
+        const amount = readAmount();
+        if (!amount) { amountInput.value = ""; updateCalculator(); return; }
+        const [integer, decimal = ""] = amountInput.value.split(",");
+        amountInput.value = decimal.replace(/0+$/, "") ? `${integer},${decimal.padEnd(2, "0")}` : integer;
+      });
+      amountInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") amountInput.blur();
+      });
+
+      amountRange.addEventListener("input", () => {
+        amountInput.value = amountToField(sliderToAmount(Number(amountRange.value)));
+        updateCalculator(false, true);
+      });
+      amountRange.addEventListener("change", () => updateCalculator());
+      // Стрелки, PageUp/PageDown, Home/End — понятные шаги вместо долей процента
+      amountRange.addEventListener("keydown", (event) => {
+        const amount = readAmount();
+        let next = null;
+        if (event.key === "ArrowRight" || event.key === "ArrowUp") {
+          if (amount >= SLIDER_MAX_AMOUNT) return;
+          const step = keyStep(amount);
+          next = Math.floor(amount / step) * step + step;
+        } else if (event.key === "ArrowLeft" || event.key === "ArrowDown") {
+          const step = keyStep(Math.max(amount - 1, 0));
+          next = Math.ceil(Math.min(amount, SLIDER_MAX_AMOUNT) / step) * step - step;
+        } else if (event.key === "PageUp") {
+          next = niceRound(Math.max(amount, 500) * 2);
+        } else if (event.key === "PageDown") {
+          next = niceRound(amount / 2);
+        } else if (event.key === "Home") {
+          next = 0;
+        } else if (event.key === "End") {
+          next = SLIDER_MAX_AMOUNT;
+        }
+        if (next === null) return;
+        event.preventDefault();
+        setAmount(Math.max(0, Math.min(SLIDER_MAX_AMOUNT, next)));
+      });
+      amountChips.forEach((chip) => chip.addEventListener("click", () => setAmount(Number(chip.dataset.amount))));
+      updateCalculator(true);
+      function animateCommissionBars() {
+        $$(".tier-bar").forEach((bar, index) => {
+          bar.getAnimations().forEach((animation) => animation.cancel());
+          bar.animate(
+            [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+            { duration: reducedMotion.matches ? 1 : 800, delay: reducedMotion.matches ? 0 : 250 + index * 200, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" }
+          );
+        });
+      }
+
+      /* ===== ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК ===== */
+      const navIndicator = $("#nav-indicator");
+      const desktopNav = $("#desktop-nav");
+      function updateActiveLinks(tab) {
+        $$('[data-tab-link]').forEach((link) => {
+          if (link.dataset.tabLink === tab) link.setAttribute("aria-current", "page");
+          else link.removeAttribute("aria-current");
+        });
+        const activeDesktopLink = $(`.desktop-nav [data-tab-link="${tab}"]`);
+        if (activeDesktopLink) {
+          const navRect = desktopNav.getBoundingClientRect();
+          const linkRect = activeDesktopLink.getBoundingClientRect();
+          navIndicator.style.transform = `translateX(${linkRect.left - navRect.left}px) scaleX(${linkRect.width / 100})`;
+        }
+      }
+      function scrollPageTop() {
+        window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "auto" : "smooth" });
+      }
+      function preparePanel(panel, tab) {
+        prepareReveals(panel);
+        if (tab === "about") resetCounters();
+        if (tab === "how") resetProcess();
+        if (tab === "commission") {
+          animateCommissionBars();
+          updateCalculator(true);
+        }
+        if (tab === "home" && introDone) revealSlogan();
+      }
+      async function goToTab(tab, pushHistory = true) {
+        if (!validTabs.includes(tab) || !introDone) return;
+        closeDrawer(false);
+        if (tab === currentTab || tabBusy) {
+          if (tab === currentTab) scrollPageTop();
+          return;
+        }
+        tabBusy = true;
+        const oldPanel = $(`#${currentTab}`);
+        const newPanel = $(`#${tab}`);
+        if (pushHistory) safeHistory("pushState", { tab }, `#${tab}`);
+
+        if (!reducedMotion.matches) {
+          const exit = oldPanel.animate(
+            [{ opacity: 1, transform: "translateY(0)", filter: "blur(0px)" }, { opacity: 0, transform: "translateY(-14px)", filter: "blur(6px)" }],
+            { duration: 420, easing: "cubic-bezier(0.5, 0, 0.75, 0)", fill: "forwards" }
+          );
+          await exit.finished.catch(() => {});
+        }
+        oldPanel.hidden = true;
+        oldPanel.getAnimations().forEach((animation) => animation.cancel());
+        currentTab = tab;
+        newPanel.hidden = false;
+        updateActiveLinks(tab);
+        preparePanel(newPanel, tab);
+        scrollPageTop();
+        if (!reducedMotion.matches) {
+          const enter = newPanel.animate(
+            [{ opacity: 0, transform: "translateY(26px)", filter: "blur(6px)" }, { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" }],
+            { duration: 1000, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }
+          );
+          await enter.finished.catch(() => {});
+        }
+        newPanel.getAnimations().forEach((animation) => animation.cancel());
+        tabBusy = false;
+      }
+
+      $$('[data-tab-link]').forEach((link) => {
+        link.addEventListener("click", async (event) => {
+          event.preventDefault();
+          await goToTab(link.dataset.tabLink, true);
+          // Ссылка может вести к конкретному блоку внутри вкладки (например, «Безопасность»)
+          const target = link.dataset.scrollTo && document.getElementById(link.dataset.scrollTo);
+          if (target && currentTab === link.dataset.tabLink) {
+            scrollToSection(target);
+          }
+        });
+      });
+      // Кнопка «Рассчитать перевод» и стрелка на первом экране ведут к калькулятору
+      function scrollToSection(element) {
+        element.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
+      }
+      $$("[data-scroll-calc]").forEach((control) => {
+        control.addEventListener("click", (event) => {
+          event.preventDefault();
+          if (introDone) scrollToSection($("#calculator-section"));
+        });
+      });
+      window.addEventListener("popstate", () => {
+        const tab = window.location.hash.slice(1);
+        if (validTabs.includes(tab)) goToTab(tab, false);
+      });
+      window.addEventListener("hashchange", () => {
+        const tab = window.location.hash.slice(1);
+        if (validTabs.includes(tab) && tab !== currentTab) goToTab(tab, false);
+      });
+
+      /* ===== ПОЯВЛЕНИЕ СЛОГАНА ПО СЛОВАМ ===== */
+      function buildSlogan() {
+        typedSlogan.textContent = "";
+        const words = SLOGAN.split(" ");
+        words.forEach((word, index) => {
+          const span = document.createElement("span");
+          span.className = "slogan-word";
+          span.textContent = index < words.length - 1 ? `${word} ` : word;
+          span.style.setProperty("--word-delay", `${index * 0.075}s`);
+          typedSlogan.appendChild(span);
+        });
+      }
+      function revealSlogan() {
+        sloganRevealed = true;
+        const words = $$(".slogan-word", typedSlogan);
+        words.forEach((word) => word.classList.remove("is-in"));
+        void typedSlogan.offsetWidth;
+        words.forEach((word) => word.classList.add("is-in"));
+      }
+
+      /* ===== ВСТУПИТЕЛЬНАЯ СЦЕНА =====
+         Название появляется во весь экран и без паузы плавно «отъезжает»
+         на своё место. Масштаб меняется в логарифмической шкале, а точка
+         приближения неподвижна — так движение выглядит как работа камеры. */
+      function cubicBezier(x1, y1, x2, y2) {
+        const sample = (a1, a2, t) => ((1 - 3 * a2 + 3 * a1) * t * t * t) + ((3 * a2 - 6 * a1) * t * t) + (3 * a1 * t);
+        const slope = (a1, a2, t) => (3 * (1 - 3 * a2 + 3 * a1) * t * t) + (2 * (3 * a2 - 6 * a1) * t) + (3 * a1);
+        return (x) => {
+          if (x <= 0) return 0;
+          if (x >= 1) return 1;
+          let t = x;
+          for (let i = 0; i < 8; i += 1) {
+            const error = sample(x1, x2, t) - x;
+            const d = slope(x1, x2, t);
+            if (Math.abs(error) < 1e-6 || Math.abs(d) < 1e-6) break;
+            t -= error / d;
+          }
+          t = Math.min(1, Math.max(0, t));
+          return sample(y1, y2, t);
+        };
+      }
+      const INTRO = {
+        letterDuration: 1300,
+        letterStagger: 80,
+        zoomDelay: 420,
+        zoomDuration: 2250,
+        startScale: 1.06,
+        zoomEase: cubicBezier(0.66, 0, 0.18, 1)
+      };
+      function later(callback, delay) {
+        const timer = window.setTimeout(callback, delay);
+        introTimers.push(timer);
+      }
+      function buildIntroWord(fontSize, ratio) {
+        introWord.textContent = "";
+        introWord.style.fontSize = `${fontSize}px`;
+        const halo = document.createElement("span");
+        halo.className = "intro-halo";
+        halo.textContent = INTRO_WORD;
+        halo.style.filter = `blur(${18 * ratio}px)`;
+        introWord.appendChild(halo);
+        const letters = Array.from(INTRO_WORD).map((char) => {
+          const letter = document.createElement("span");
+          letter.className = "intro-letter";
+          letter.textContent = char;
+          introWord.appendChild(letter);
+          return letter;
+        });
+        // Один общий градиент на всё слово, как у настоящего заголовка
+        const width = introWord.offsetWidth;
+        const height = introWord.offsetHeight;
+        letters.forEach((letter) => {
+          letter.style.backgroundSize = `${width}px ${height}px`;
+          letter.style.backgroundPosition = `${-letter.offsetLeft}px ${-letter.offsetTop}px`;
+        });
+        return { halo, letters };
+      }
+      function landTitle() {
+        if (body.classList.contains("title-landed")) return;
+        body.classList.add("title-landed");
+        introStage.remove();
+      }
+      function completeIntro() {
+        if (introDone) return;
+        introDone = true;
+        landTitle();
+        introTimers.splice(0).forEach((timer) => clearTimeout(timer));
+        if (!sloganRevealed) revealSlogan();
+        body.classList.remove("intro-active", "show-background", "show-header", "show-button", "show-arrow");
+        body.classList.add("site-ready", "hero-ready");
+        introScreen.remove();
+        syncScrollLock();
+        updateActiveLinks(currentTab);
+        if (requestedTab !== "home") goToTab(requestedTab, false);
+        else scrollPageTop();
+      }
+      function revealHeroChrome(offset) {
+        later(() => body.classList.add("show-background"), offset);
+        later(() => body.classList.add("show-header"), offset + 600);
+        later(revealSlogan, offset + 850);
+        later(() => body.classList.add("show-button"), offset + 1050);
+        later(() => body.classList.add("show-arrow"), offset + 1300);
+      }
+      function startIntro() {
+        if (introStarted || introDone) return;
+        introStarted = true;
+        window.scrollTo(0, 0);
+
+        if (reducedMotion.matches) {
+          body.classList.add("show-background", "show-header", "show-button", "show-arrow");
+          landTitle();
+          revealSlogan();
+          later(completeIntro, 300);
+          return;
+        }
+
+        const viewportWidth = document.documentElement.clientWidth;
+        const viewportHeight = document.documentElement.clientHeight;
+        const target = heroTitle.getBoundingClientRect();
+        const baseSize = Number.parseFloat(getComputedStyle(heroTitle).fontSize);
+        const ratio = Math.max(1, Math.min((viewportWidth * 0.86) / target.width, (viewportHeight * 0.62) / target.height));
+        const { halo, letters } = buildIntroWord(baseSize * ratio, ratio);
+
+        const start = introWord.getBoundingClientRect();
+        const fromX = start.left + start.width / 2;
+        const fromY = start.top + start.height / 2;
+        const toX = target.left + target.width / 2;
+        const toY = target.top + target.height / 2;
+        const s0 = INTRO.startScale;
+        const s1 = target.width / start.width;
+        const frames = [];
+        const steps = 90;
+        for (let i = 0; i <= steps; i += 1) {
+          const t = i / steps;
+          const scale = Math.exp(Math.log(s0) + (Math.log(s1) - Math.log(s0)) * INTRO.zoomEase(t));
+          const k = (s0 - scale) / (s0 - s1);
+          frames.push({ offset: t, transform: `translate3d(${(toX - fromX) * k}px, ${(toY - fromY) * k}px, 0) scale(${scale})` });
+        }
+        frames[frames.length - 1].transform = `translate3d(${toX - fromX}px, ${toY - fromY}px, 0) scale(${s1})`;
+        introWord.style.transform = frames[0].transform;
+
+        letters.forEach((letter, index) => {
+          letter.animate(
+            [
+              { opacity: 0, transform: "translate3d(0, 0.42em, 0)", filter: "blur(0.1em)" },
+              { opacity: 1, transform: "translate3d(0, 0, 0)", filter: "blur(0)" }
+            ],
+            { duration: INTRO.letterDuration, delay: index * INTRO.letterStagger, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" }
+          );
+        });
+        halo.animate(
+          [{ opacity: 0 }, { opacity: 0.42, offset: 0.35 }, { opacity: 0.16 }],
+          { duration: INTRO.zoomDelay + INTRO.zoomDuration, easing: "ease-in-out", fill: "forwards" }
+        );
+        zoomAnimation = introWord.animate(frames, { duration: INTRO.zoomDuration, delay: INTRO.zoomDelay, easing: "linear", fill: "both" });
+        zoomAnimation.finished.then(() => {
+          if (introSkipping) return;
+          landTitle();
+          later(completeIntro, 650);
+        }).catch(() => {});
+
+        revealHeroChrome(INTRO.zoomDelay + 700);
+      }
+      function skipIntro(instant = false) {
+        if (introDone || introSkipping) return;
+        if (!introStarted) startIntro();
+        if (introDone) return;
+        introSkipping = true;
+        introTimers.splice(0).forEach((timer) => clearTimeout(timer));
+        body.classList.add("show-background", "show-header", "show-button", "show-arrow");
+        if (!sloganRevealed) revealSlogan();
+        $$(".intro-letter, .intro-halo", introWord).forEach((element) => element.getAnimations().forEach((animation) => animation.finish()));
+        if (instant || !zoomAnimation || !document.contains(introStage)) {
+          if (zoomAnimation) zoomAnimation.cancel();
+          completeIntro();
+          return;
+        }
+        const currentTransform = getComputedStyle(introWord).transform;
+        const finalFrame = zoomAnimation.effect.getKeyframes().pop().transform;
+        zoomAnimation.cancel();
+        introWord.animate(
+          [{ transform: currentTransform }, { transform: finalFrame }],
+          { duration: 600, easing: "cubic-bezier(0.65, 0, 0.35, 1)", fill: "forwards" }
+        ).finished.then(() => {
+          landTitle();
+          completeIntro();
+        }).catch(() => completeIntro());
+      }
+      introScreen.addEventListener("pointerdown", () => skipIntro());
+      // Во время заставки страница не прокручивается, но полоса прокрутки не исчезает —
+      // поэтому после заставки ничего не сдвигается.
+      const blockIntroScroll = (event) => { if (!introDone) event.preventDefault(); };
+      window.addEventListener("wheel", blockIntroScroll, { passive: false });
+      window.addEventListener("touchmove", blockIntroScroll, { passive: false });
+      window.addEventListener("scroll", () => { if (!introDone && window.scrollY !== 0) window.scrollTo(0, 0); });
+      document.addEventListener("keydown", (event) => {
+        if (!introDone) {
+          event.preventDefault();
+          skipIntro();
+        }
+      }, true);
+
+      /* ===== МОБИЛЬНОЕ МЕНЮ ===== */
+      function syncScrollLock() {
+        body.classList.toggle("no-scroll", drawer.classList.contains("is-open") || !modal.hidden || !$("#review-modal").hidden);
+      }
+      function openDrawer() {
+        drawer.classList.add("is-open");
+        header.classList.add("drawer-open");
+        drawer.setAttribute("aria-hidden", "false");
+        menuToggle.setAttribute("aria-expanded", "true");
+        menuToggle.setAttribute("aria-label", "Закрыть меню");
+        syncScrollLock();
+        window.setTimeout(() => $(".drawer-nav .nav-link", drawer).focus(), reducedMotion.matches ? 0 : 300);
+      }
+      function closeDrawer(returnFocus = true) {
+        if (!drawer.classList.contains("is-open")) return;
+        drawer.classList.remove("is-open");
+        header.classList.remove("drawer-open");
+        drawer.setAttribute("aria-hidden", "true");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Открыть меню");
+        syncScrollLock();
+        if (returnFocus) menuToggle.focus();
+      }
+      menuToggle.addEventListener("click", () => drawer.classList.contains("is-open") ? closeDrawer() : openDrawer());
+      $("#drawer-backdrop").addEventListener("click", () => closeDrawer());
+
+      /* ===== ОКНО И ФОРМА ===== */
+      const form = $("#consult-form");
+      const submitButton = $("#submit-consultation");
+      const successBlock = $("#form-success");
+      const submissionTimers = [];
+      function clearFieldError(inputId, fieldId, errorId) {
+        const input = $(`#${inputId}`);
+        input.removeAttribute("aria-invalid");
+        $(`#${fieldId}`).classList.remove("has-error");
+        $(`#${errorId}`).textContent = "";
+      }
+      function setFieldError(inputId, fieldId, errorId, message) {
+        const input = $(`#${inputId}`);
+        const field = $(`#${fieldId}`);
+        input.setAttribute("aria-invalid", "true");
+        field.classList.remove("has-error");
+        void field.offsetWidth;
+        field.classList.add("has-error");
+        $(`#${errorId}`).textContent = message;
+      }
+      function openModal() {
+        lastFocused = document.activeElement;
+        submissionTimers.splice(0).forEach((timer) => clearTimeout(timer));
+        form.reset();
+        clearFieldError("client-name", "name-field", "name-error");
+        clearFieldError("client-email", "email-field", "email-error");
+        form.hidden = false;
+        successBlock.hidden = true;
+        submitButton.disabled = false;
+        submitButton.classList.remove("is-loading", "is-success");
+        const amount = readAmount();
+        $("#consult-amount").value = amountToField(amount);
+        modal.hidden = false;
+        modal.classList.remove("is-open");
+        syncScrollLock();
+        requestAnimationFrame(() => requestAnimationFrame(() => modal.classList.add("is-open")));
+        window.setTimeout(() => $("#client-name").focus(), reducedMotion.matches ? 0 : 320);
+      }
+      function closeModal() {
+        if (modal.hidden) return;
+        submissionTimers.splice(0).forEach((timer) => clearTimeout(timer));
+        modal.classList.remove("is-open");
+        window.setTimeout(() => {
+          modal.hidden = true;
+          syncScrollLock();
+          if (lastFocused && document.contains(lastFocused)) lastFocused.focus();
+        }, reducedMotion.matches ? 0 : 300);
+      }
+      $("#open-consultation").addEventListener("click", openModal);
+      $$("[data-open-consultation]").forEach((button) => button.addEventListener("click", openModal));
+
+      /* ===== ЧАСТЫЕ ВОПРОСЫ (АККОРДЕОН) ===== */
+      $$(".faq-question").forEach((question) => {
+        question.addEventListener("click", () => {
+          const item = question.closest(".faq-item");
+          const open = !item.classList.contains("is-open");
+          item.classList.toggle("is-open", open);
+          question.setAttribute("aria-expanded", String(open));
+        });
+      });
+      $("#modal-close").addEventListener("click", closeModal);
+      $("#success-close").addEventListener("click", closeModal);
+      $("#modal-backdrop").addEventListener("click", closeModal);
+      $("#client-name").addEventListener("input", () => clearFieldError("client-name", "name-field", "name-error"));
+      $("#client-email").addEventListener("input", () => clearFieldError("client-email", "email-field", "email-error"));
+      $("#consult-amount").addEventListener("input", (event) => {
+        event.target.value = formatAmountField(event.target.value);
+      });
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const name = $("#client-name").value.trim();
+        const email = $("#client-email").value.trim();
+        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        clearFieldError("client-name", "name-field", "name-error");
+        clearFieldError("client-email", "email-field", "email-error");
+        let valid = true;
+        if (!name) {
+          setFieldError("client-name", "name-field", "name-error", "Пожалуйста, укажите имя");
+          valid = false;
+        }
+        if (!emailValid) {
+          setFieldError("client-email", "email-field", "email-error", "Пожалуйста, укажите корректный email");
+          valid = false;
+        }
+        if (!valid) {
+          (!name ? $("#client-name") : $("#client-email")).focus();
+          return;
+        }
+
+        submitButton.disabled = true;
+        submitButton.classList.add("is-loading");
+        submissionTimers.push(window.setTimeout(() => {
+          submitButton.classList.remove("is-loading");
+          submitButton.classList.add("is-success");
+        }, reducedMotion.matches ? 50 : 1000));
+        submissionTimers.push(window.setTimeout(async () => {
+          if (!reducedMotion.matches) {
+            const hiding = form.animate([{ opacity: 1, transform: "translateY(0)" }, { opacity: 0, transform: "translateY(-10px)" }], { duration: 250, fill: "forwards" });
+            await hiding.finished.catch(() => {});
+          }
+          form.hidden = true;
+          form.getAnimations().forEach((animation) => animation.cancel());
+          successBlock.hidden = false;
+          successBlock.animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: reducedMotion.matches ? 1 : 350, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+          $("#success-close").focus();
+        }, reducedMotion.matches ? 100 : 1450));
+      });
+
+      /* ===== ОТЗЫВЫ ===== */
+      const reviewModal = $("#review-modal");
+      const reviewForm = $("#review-form");
+      const reviewSubmit = $("#submit-review");
+      const reviewSuccess = $("#review-success");
+      const reviewTimers = [];
+      let reviewLastFocused = null;
+      // Здесь подключается реальная отправка (например, fetch на ваш сервер или сервис форм)
+      function sendReview(data) {
+        return new Promise((resolve) => setTimeout(resolve, reducedMotion.matches ? 50 : 1000, data));
+      }
+      function openReview() {
+        closeDrawer(false);
+        reviewLastFocused = document.activeElement;
+        reviewTimers.splice(0).forEach((timer) => clearTimeout(timer));
+        reviewForm.reset();
+        ["review-name", "review-text"].forEach((id) => clearFieldError(id, `${id}-field`, `${id}-error`));
+        $("#review-rating-field").classList.remove("has-error");
+        $("#review-rating-error").textContent = "";
+        reviewForm.hidden = false;
+        reviewSuccess.hidden = true;
+        reviewSubmit.disabled = false;
+        reviewSubmit.classList.remove("is-loading", "is-success");
+        reviewModal.hidden = false;
+        reviewModal.classList.remove("is-open");
+        syncScrollLock();
+        requestAnimationFrame(() => requestAnimationFrame(() => reviewModal.classList.add("is-open")));
+        window.setTimeout(() => $("#review-name").focus(), reducedMotion.matches ? 0 : 320);
+      }
+      function closeReview() {
+        if (reviewModal.hidden) return;
+        reviewTimers.splice(0).forEach((timer) => clearTimeout(timer));
+        reviewModal.classList.remove("is-open");
+        window.setTimeout(() => {
+          reviewModal.hidden = true;
+          syncScrollLock();
+          if (reviewLastFocused && document.contains(reviewLastFocused)) reviewLastFocused.focus();
+        }, reducedMotion.matches ? 0 : 300);
+      }
+      $$("[data-open-review]").forEach((button) => button.addEventListener("click", (event) => {
+        event.preventDefault();
+        if (introDone) openReview();
+      }));
+      $$("[data-review-close]").forEach((button) => button.addEventListener("click", closeReview));
+      $("#review-name").addEventListener("input", () => clearFieldError("review-name", "review-name-field", "review-name-error"));
+      $("#review-text").addEventListener("input", () => clearFieldError("review-text", "review-text-field", "review-text-error"));
+      $$('input[name="rating"]').forEach((radio) => radio.addEventListener("change", () => {
+        $("#review-rating-field").classList.remove("has-error");
+        $("#review-rating-error").textContent = "";
+      }));
+      reviewForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const name = $("#review-name").value.trim();
+        const text = $("#review-text").value.trim();
+        const rating = $('input[name="rating"]:checked');
+        let firstInvalid = null;
+        if (!name) {
+          setFieldError("review-name", "review-name-field", "review-name-error", "Пожалуйста, укажите имя");
+          firstInvalid = firstInvalid || $("#review-name");
+        }
+        if (!rating) {
+          $("#review-rating-field").classList.add("has-error");
+          $("#review-rating-error").textContent = "Пожалуйста, поставьте оценку";
+          firstInvalid = firstInvalid || $("#rate-5");
+        }
+        if (text.length < 10) {
+          setFieldError("review-text", "review-text-field", "review-text-error", "Напишите, пожалуйста, хотя бы пару слов (от 10 символов)");
+          firstInvalid = firstInvalid || $("#review-text");
+        }
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return;
+        }
+        reviewSubmit.disabled = true;
+        reviewSubmit.classList.add("is-loading");
+        await sendReview({ name, rating: Number(rating.value), text });
+        if (reviewModal.hidden) return;
+        reviewSubmit.classList.remove("is-loading");
+        reviewSubmit.classList.add("is-success");
+        reviewTimers.push(window.setTimeout(async () => {
+          if (!reducedMotion.matches) {
+            await reviewForm.animate([{ opacity: 1, transform: "translateY(0)" }, { opacity: 0, transform: "translateY(-10px)" }], { duration: 250, fill: "forwards" }).finished.catch(() => {});
+          }
+          reviewForm.hidden = true;
+          reviewForm.getAnimations().forEach((animation) => animation.cancel());
+          reviewSuccess.hidden = false;
+          reviewSuccess.animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: reducedMotion.matches ? 1 : 350, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+          $("button[data-review-close]", reviewSuccess).focus();
+        }, reducedMotion.matches ? 50 : 450));
+      });
+
+      function trapFocus(container, event) {
+        if (event.key !== "Tab") return;
+        const focusable = $$('a[href], button:not([disabled]), input, textarea, [tabindex]:not([tabindex="-1"])', container)
+          .filter((element) => !element.hidden && element.offsetParent !== null);
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+      document.addEventListener("keydown", (event) => {
+        if (!introDone) return;
+        if (event.key === "Escape") {
+          if (!reviewModal.hidden) closeReview();
+          else if (!modal.hidden) closeModal();
+          else if (drawer.classList.contains("is-open")) closeDrawer();
+        }
+        if (!reviewModal.hidden) trapFocus($(".modal-card", reviewModal), event);
+        else if (!modal.hidden) trapFocus($(".modal-card", modal), event);
+        else if (drawer.classList.contains("is-open")) trapFocus(drawer, event);
+      });
+
+      /* ===== НАКЛОН КАРТОЧЕК ===== */
+      $$(".value-card").forEach((card) => {
+        card.addEventListener("pointermove", (event) => {
+          if (!finePointer.matches || reducedMotion.matches) return;
+          const rect = card.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width - 0.5;
+          const y = (event.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(850px) translateY(-8px) rotateX(${-y * 12}deg) rotateY(${x * 16}deg)`;
+        });
+        card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+      });
+
+      /* ===== ПРОКРУТКА, РАЗМЕР ОКНА И ЗАПУСК ===== */
+      function onScroll() {
+        header.classList.toggle("scrolled", window.scrollY > 12);
+        backToTop.classList.toggle("is-visible", window.scrollY > 400);
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      backToTop.addEventListener("click", scrollPageTop);
+      let lastViewportWidth = window.innerWidth;
+      window.addEventListener("resize", () => {
+        const widthChanged = window.innerWidth !== lastViewportWidth;
+        lastViewportWidth = window.innerWidth;
+        updateActiveLinks(currentTab);
+        if (window.innerWidth >= 1024) closeDrawer(false);
+        if (currentTab === "how" && introDone) resetProcess();
+        if (introStarted && !introDone && widthChanged) skipIntro(true);
+      });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => updateActiveLinks(currentTab));
+      onScroll();
+      prepareReveals($("#home"));
+
+      // Ждём шрифты, чтобы размеры заголовка были точными (но не дольше 1,5 с)
+      const fontsReady = document.fonts
+        ? Promise.all([
+            document.fonts.load(`600 1em "Cormorant Garamond"`, INTRO_WORD),
+            document.fonts.ready
+          ])
+        : Promise.resolve();
+      Promise.race([fontsReady, new Promise((resolve) => setTimeout(resolve, 1500))])
+        .catch(() => {})
+        .then(() => requestAnimationFrame(() => requestAnimationFrame(startIntro)));
+    })();
+  </script>
+</body>
+</html>
