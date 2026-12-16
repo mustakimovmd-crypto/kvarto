@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0A1628">
-  <meta name="description" content="Кварто — простые и понятные денежные переводы для частных клиентов и компаний. Москва, оформление при личной встрече.">
+  <meta name="description" content="Кварто — денежные переводы для частных клиентов и компаний. Принимаем наличные, самые лучшие курсы, комиссия от 1,5%. Москва, оформление при личной встрече.">
   <title>Кварто — денежные переводы</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230A1628'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%23D4AF37' stroke-width='2'/%3E%3Cpath d='M22 16v32M43 16 25 32l19 16' fill='none' stroke='%23D4AF37' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,7 +27,9 @@
       --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
       --ease-land: cubic-bezier(0.65, 0, 0.35, 1);
-      --header-height: 64px;
+      --bar-height: 64px;
+      --ticker-height: 34px;
+      --header-height: calc(var(--bar-height) + var(--ticker-height));
       --font-main: "Manrope", "Segoe UI", Arial, sans-serif;
       --font-display: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
     }
@@ -190,14 +192,40 @@
       top: 0;
       right: 0;
       left: 0;
-      height: var(--header-height);
+      height: calc(var(--header-height) + env(safe-area-inset-top));
       padding-top: env(safe-area-inset-top);
       border-bottom: 1px solid transparent;
       background: transparent;
     }
     .site-header.scrolled { border-color: rgba(212, 175, 55, 0.28); background: rgba(10, 22, 40, 0.88); backdrop-filter: blur(16px); }
     .site-header.drawer-open { z-index: 80; }
-    .header-inner { display: flex; height: 100%; align-items: center; justify-content: space-between; }
+    .header-inner { display: flex; height: var(--bar-height); align-items: center; justify-content: space-between; }
+    /* ===== БЕГУЩАЯ СТРОКА С КУРСАМИ ===== */
+    .rate-ticker {
+      position: relative;
+      height: var(--ticker-height);
+      overflow: hidden;
+      border-top: 1px solid rgba(212, 175, 55, 0.18);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+      background: rgba(7, 16, 31, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    }
+    .rate-track { display: flex; width: max-content; height: 100%; align-items: center; animation: tickerMove var(--ticker-duration, 60s) linear infinite; }
+    .rate-ticker:hover .rate-track { animation-play-state: paused; }
+    .rate-group { display: flex; flex: none; align-items: center; }
+    .rate-item { display: inline-flex; align-items: center; gap: 7px; padding: 0 22px; color: var(--color-muted); font-size: 12px; font-weight: 500; letter-spacing: 0.02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .rate-item + .rate-item::before { position: relative; left: -22px; width: 4px; height: 4px; margin-right: -4px; border-radius: 50%; background: rgba(212, 175, 55, 0.55); content: ""; }
+    .rate-item b { color: var(--color-gold); font-weight: 700; letter-spacing: 0.08em; }
+    .rate-item .rate-value { color: var(--color-text); font-weight: 600; }
+    .rate-item.rate-label { color: var(--color-gold-light); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; font-size: 10.5px; }
+    .rate-item.rate-highlight { color: var(--color-text); font-weight: 600; }
+    .rate-up { color: #7fd1a0; font-size: 9px; }
+    .rate-down { color: #ef8f8f; font-size: 9px; }
+    @keyframes tickerMove { to { transform: translateX(-50%); } }
+
     .brand { display: inline-flex; min-height: 44px; align-items: center; gap: 10px; color: var(--color-gold); }
     .brand-mark { width: 36px; height: 36px; }
     .brand-name { font-family: var(--font-display); font-size: 26px; font-weight: 600; letter-spacing: 0.06em; line-height: 1; }
@@ -638,7 +666,7 @@
 
     /* ===== ПЛАНШЕТ И КОМПЬЮТЕР ===== */
     @media (min-width: 768px) {
-      :root { --header-height: 72px; }
+      :root { --bar-height: 72px; --ticker-height: 38px; }
       .desktop-nav { display: flex; }
       .menu-toggle, .drawer { display: none; }
       .section-heading h2 { font-size: 4.2rem; }
@@ -727,6 +755,9 @@
       .result-value { font-size: 1.08rem; }
       .result-total .result-value { font-size: 1.3rem; }
       .range-marks { font-size: 12px; }
+      .mobile-bar { gap: 8px; padding-inline: 12px; }
+      .mobile-bar-info strong { font-size: 13px; }
+      .mobile-bar-button { padding-inline: 14px; letter-spacing: 0.08em; }
       .private-copy { flex-direction: column; }
     }
 
@@ -735,6 +766,9 @@
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.15s !important; scroll-behavior: auto !important; }
       .particle-layer, .hero-gradient-shift, .ambient-glow { transform: none !important; }
       .reveal, .slogan-word { filter: none !important; }
+      .rate-ticker { overflow-x: auto; scrollbar-width: none; -webkit-mask-image: none; mask-image: none; }
+      .rate-ticker::-webkit-scrollbar { display: none; }
+      .rate-track { animation: none !important; }
     }
   </style>
 </head>
@@ -764,6 +798,8 @@
     <symbol id="icon-alert" viewBox="0 0 48 48"><path d="M24 5 40 11v11c0 10-6.4 17.3-16 21-9.6-3.7-16-11-16-21V11L24 5Z"/><path d="M24 16v11M24 33v.5"/></symbol>
     <symbol id="icon-pin" viewBox="0 0 48 48"><path d="M24 44s14-12.6 14-24a14 14 0 0 0-28 0c0 11.4 14 24 14 24Z"/><circle cx="24" cy="20" r="5"/></symbol>
     <symbol id="icon-meeting" viewBox="0 0 48 48"><circle cx="15" cy="14" r="6"/><circle cx="33" cy="14" r="6"/><path d="M4 40c1-7.5 5.2-12 11-12s10 4.5 11 12M22 40c1-7.5 5.2-12 11-12s10 4.5 11 12"/></symbol>
+    <symbol id="icon-cash" viewBox="0 0 48 48"><rect x="4" y="12" width="40" height="24" rx="3"/><circle cx="24" cy="24" r="5.5"/><path d="M10 18v.5M38 29.5v.5"/></symbol>
+    <symbol id="icon-trend" viewBox="0 0 48 48"><path d="M5 36 18 23l8 8 16-17"/><path d="M32 14h10v10"/></symbol>
     <symbol id="icon-plus" viewBox="0 0 48 48"><path d="M24 10v28M10 24h28"/></symbol>
   </svg>
 
@@ -791,6 +827,16 @@
       <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Открыть меню" aria-controls="drawer" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
+    </div>
+    <!-- Бегущая строка: курсы ЦБ РФ + наценка. Настройки — в скрипте «КУРСЫ ВАЛЮТ» внизу страницы. -->
+    <div class="rate-ticker" id="rate-ticker" role="region" aria-label="Курсы валют Кварто">
+      <div class="rate-track" id="rate-track">
+        <div class="rate-group">
+          <span class="rate-item rate-highlight">Принимаем наличные</span>
+          <span class="rate-item rate-highlight">Самые лучшие курсы</span>
+          <span class="rate-item">Курсы обновляются ежедневно по данным ЦБ РФ</span>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -826,7 +872,7 @@
           <p class="hero-slogan" aria-label="Ваши переводы — наша забота"><span id="typed-slogan" aria-hidden="true">Ваши переводы — наша забота</span></p>
         </div>
         <!-- Короткое описание компании на главной -->
-        <p class="hero-description">Денежные переводы для частных клиентов и компаний более чем в 50 стран. Комиссия известна заранее — от 1,5%, а сам перевод оформляется лично, на встрече в Москве.</p>
+        <p class="hero-description">Денежные переводы для частных клиентов и компаний более чем в 50 стран. Принимаем наличные и предлагаем самые лучшие курсы, комиссия известна заранее — от 1,5%. Перевод оформляется лично, на встрече в Москве.</p>
         <div class="hero-actions">
           <a class="button button-gold" href="#calculator-section" data-scroll-calc>Рассчитать перевод</a>
           <a class="button" href="#about" data-tab-link="about">Узнать больше</a>
@@ -848,7 +894,7 @@
           </header>
 
           <div class="calculator reveal" id="calculator" aria-labelledby="calc-title">
-            <p class="calc-location"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg>Москва · оформление при личной встрече</p>
+            <p class="calc-location"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg>Москва · личная встреча · принимаем наличные</p>
             <label class="field-label" for="amount-input">Сумма перевода, €</label>
             <div class="amount-field">
               <input class="amount-input" id="amount-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="50 000" aria-describedby="amount-help">
@@ -890,7 +936,7 @@
             <p class="tier-hint" id="tier-hint"></p>
             <p class="calc-prompt" id="calc-prompt" hidden>Введите сумму перевода</p>
             <div class="calc-footer">
-              <p class="calc-note">Расчёт предварительный: окончательные условия вы подтверждаете лично на встрече в Москве.</p>
+              <p class="calc-note">Расчёт предварительный: окончательные условия вы подтверждаете лично на встрече в Москве. Принимаем наличные.</p>
               <button class="button button-gold" type="button" data-open-consultation>Оформить перевод</button>
             </div>
             <span id="calc-announcement" aria-live="polite" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"></span>
@@ -955,6 +1001,20 @@
           </header>
           <div class="benefits-list">
             <article class="benefit reveal">
+              <div class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-cash"></use></svg></div>
+              <div>
+                <h4>Принимаем наличные</h4>
+                <p>Оплатить перевод можно наличными прямо на личной встрече в Москве — сумму пересчитаем при вас.</p>
+              </div>
+            </article>
+            <article class="benefit reveal" data-delay="1">
+              <div class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-trend"></use></svg></div>
+              <div>
+                <h4>Самые лучшие курсы</h4>
+                <p>Курс рассчитывается от официального курса ЦБ РФ и обновляется каждый день — актуальные значения в бегущей строке вверху сайта.</p>
+              </div>
+            </article>
+            <article class="benefit reveal">
               <div class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-receipt"></use></svg></div>
               <div>
                 <h4>Итоговая сумма — до начала перевода</h4>
@@ -993,15 +1053,15 @@
         <header class="section-heading reveal">
           <p class="section-kicker">Процесс</p>
           <h2 id="how-title">Как мы работаем</h2>
-          <p class="section-subtitle">Мы работаем только в Москве и только при личной встрече. Всего четыре шага — от заявки до подтверждения перевода.</p>
+          <p class="section-subtitle">Мы работаем только в Москве и только при личной встрече, принимаем наличные. Всего четыре шага — от заявки до подтверждения перевода.</p>
           <div class="gold-line" aria-hidden="true"></div>
         </header>
         <!-- ===== ФОРМАТ РАБОТЫ: МОСКВА, ЛИЧНАЯ ВСТРЕЧА ===== -->
         <div class="location-note reveal">
           <div class="location-icon"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg></div>
           <div>
-            <p class="location-kicker">Москва · только личная встреча</p>
-            <p>Мы не проводим переводы удалённо. Все условия — сумму, получателя и комиссию — вы подтверждаете лично на встрече в Москве. Время и место встречи специалист согласует с вами после заявки.</p>
+            <p class="location-kicker">Москва · личная встреча · наличные</p>
+            <p>Мы не проводим переводы удалённо. Все условия — сумму, получателя и комиссию — вы подтверждаете лично на встрече в Москве. Время и место встречи специалист согласует с вами после заявки. Принимаем наличные — оплатить перевод можно прямо на встрече.</p>
           </div>
         </div>
 
@@ -1028,7 +1088,7 @@
             <div class="step-content">
               <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#icon-meeting"></use></svg></div>
               <h3>Личная встреча</h3>
-              <p>Встречаемся в Москве: вы лично проверяете и подтверждаете сумму, получателя и комиссию.</p>
+              <p>Встречаемся в Москве: вы лично подтверждаете сумму, получателя и комиссию и можете оплатить перевод наличными.</p>
             </div>
           </article>
           <article class="process-step">
@@ -1066,6 +1126,14 @@
               <div class="faq-answer" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p>Ставка зависит от суммы перевода: 2,8% — до 10 000 € включительно, 2,15% — свыше 10 000 до 100 000 €, 1,5% — свыше 100 000 €. Точную комиссию и итог покажет калькулятор на главной странице.</p></div></div>
             </div>
             <div class="faq-item reveal" data-delay="1">
+              <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a7" id="faq-q7">Можно ли оплатить перевод наличными?<span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#icon-plus"></use></svg></span></button></h3>
+              <div class="faq-answer" id="faq-a7" role="region" aria-labelledby="faq-q7"><div><p>Да, мы принимаем наличные. Оплатить перевод можно прямо на личной встрече в Москве — сумму пересчитаем при вас, после чего вы подтверждаете условия и начинается перевод.</p></div></div>
+            </div>
+            <div class="faq-item reveal" data-delay="1">
+              <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a8" id="faq-q8">По какому курсу проводится обмен?<span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#icon-plus"></use></svg></span></button></h3>
+              <div class="faq-answer" id="faq-a8" role="region" aria-labelledby="faq-q8"><div><p>Мы предлагаем самые лучшие курсы. Курс рассчитывается от официального курса ЦБ РФ на день перевода, актуальные значения показаны в бегущей строке вверху сайта. Окончательный курс фиксируется на встрече до начала перевода.</p></div></div>
+            </div>
+            <div class="faq-item reveal" data-delay="1">
               <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a6" id="faq-q6">Можно ли оформить перевод онлайн или в другом городе?<span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#icon-plus"></use></svg></span></button></h3>
               <div class="faq-answer" id="faq-a6" role="region" aria-labelledby="faq-q6"><div><p>Нет. Мы работаем только в Москве и только при личной встрече — так вы лично видите и подтверждаете все условия перевода. Время и место встречи специалист согласует с вами после заявки.</p></div></div>
             </div>
@@ -1096,7 +1164,7 @@
         <header class="section-heading reveal">
           <p class="section-kicker">Стоимость</p>
           <h2 id="commission-title">Комиссия</h2>
-          <p class="section-subtitle">Размер комиссии зависит от суммы перевода: чем больше сумма, тем ниже процент. Ставка определяется автоматически.</p>
+          <p class="section-subtitle">Размер комиссии зависит от суммы перевода: чем больше сумма, тем ниже процент. Ставка определяется автоматически. Принимаем наличные и предлагаем самые лучшие курсы.</p>
           <div class="gold-line" aria-hidden="true"></div>
         </header>
 
@@ -1205,7 +1273,7 @@
       <!-- Юридический блок. Документы лежат рядом: privacy.html, terms.html, security.html.
            Перед публикацией заполните в них реквизиты и проверьте тексты с юристом. -->
       <div class="footer-legal">
-        <p class="footer-disclaimer"><strong>Важная информация.</strong> Услуги оказываются только в Москве при личной встрече. Информация на сайте носит ознакомительный характер и не является публичной офертой. Точные условия перевода — сумма, комиссия, сроки и получатель — согласовываются с клиентом индивидуально до начала операции.</p>
+        <p class="footer-disclaimer"><strong>Важная информация.</strong> Услуги оказываются только в Москве при личной встрече; принимаем наличные. Курсы в бегущей строке рассчитаны от официального курса ЦБ РФ, носят справочный характер, окончательный курс фиксируется на встрече. Информация на сайте носит ознакомительный характер и не является публичной офертой. Точные условия перевода — сумма, комиссия, сроки и получатель — согласовываются с клиентом индивидуально до начала операции.</p>
         <nav class="legal-links" aria-label="Документы">
           <a href="privacy.html">Политика конфиденциальности</a>
           <a href="terms.html">Правила обслуживания</a>
@@ -1219,8 +1287,8 @@
   <!-- ===== НИЖНЯЯ ПАНЕЛЬ (ТЕЛЕФОНЫ) ===== -->
   <div class="mobile-bar" id="mobile-bar" aria-label="Быстрая связь">
     <div class="mobile-bar-info">
-      <strong>Кварто · Москва</strong>
-      <span>Личная встреча · от 1,5%</span>
+      <strong>Принимаем наличные</strong>
+      <span>Лучшие курсы · от 1,5%</span>
     </div>
     <button class="button button-gold mobile-bar-button" type="button" data-open-consultation>Оставить заявку</button>
   </div>
@@ -1290,7 +1358,7 @@
       </button>
       <div class="modal-heading">
         <h2 id="modal-title">Приватная консультация</h2>
-        <p id="modal-subtitle">Заполните форму — мы свяжемся с вами и согласуем встречу в Москве</p>
+        <p id="modal-subtitle">Заполните форму — мы свяжемся с вами и согласуем встречу в Москве. Принимаем наличные.</p>
       </div>
       <form class="consult-form" id="consult-form" novalidate>
         <div class="form-field" id="name-field">
@@ -2411,6 +2479,124 @@
       Promise.race([fontsReady, new Promise((resolve) => setTimeout(resolve, 1500))])
         .catch(() => {})
         .then(() => requestAnimationFrame(() => requestAnimationFrame(startIntro)));
+    })();
+  </script>
+
+  <!-- ===== КУРСЫ ВАЛЮТ (бегущая строка в шапке) =====
+       Курс Кварто = официальный курс ЦБ РФ × (1 + MARKUP).
+       Чтобы изменить наценку, поменяйте MARKUP (0.02 = 2%).
+       Список валют — в CURRENCIES. -->
+  <script>
+    (() => {
+      "use strict";
+      const SOURCE = "https://www.cbr-xml-daily.ru/daily_json.js"; // открытое зеркало официальных курсов ЦБ РФ
+      const MARKUP = 0.02;
+      const CURRENCIES = ["USD", "EUR", "CNY", "GBP", "CHF", "AED", "TRY"];
+      const CACHE_KEY = "kvarto-rates-v1";
+      const REFRESH_MS = 60 * 60 * 1000;
+      const SPEED = 45; // пикселей в секунду
+
+      const ticker = document.getElementById("rate-ticker");
+      const track = document.getElementById("rate-track");
+      if (!ticker || !track) return;
+
+      const fallbackItems = (track.querySelector(".rate-group") || track).innerHTML;
+      const money = new Intl.NumberFormat("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const markupLabel = `${String(Math.round(MARKUP * 10000) / 100).replace(".", ",")}%`;
+      let current = null;
+      let lastWidth = 0;
+
+      const escapeHtml = (text) => String(text).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+
+      // Оставляем только нужные валюты и проверяем числа
+      function pick(data) {
+        if (!data || typeof data.Date !== "string" || !data.Valute) return null;
+        const rows = [];
+        for (const code of CURRENCIES) {
+          const row = data.Valute[code];
+          if (!row) continue;
+          const nominal = Number(row.Nominal) || 1;
+          const value = Number(row.Value) / nominal;
+          const previous = Number(row.Previous) / nominal;
+          if (!Number.isFinite(value) || value <= 0) continue;
+          rows.push({ code, value, previous: Number.isFinite(previous) ? previous : value });
+        }
+        return rows.length ? { date: data.Date.slice(0, 10), rows } : null;
+      }
+
+      function itemsHtml(rates) {
+        if (!rates) return fallbackItems;
+        const [y, m, d] = rates.date.split("-");
+        const parts = [`<span class="rate-item rate-label">Курс Кварто · ЦБ РФ на ${escapeHtml(`${d}.${m}.${y}`)} + ${markupLabel}</span>`];
+        for (const row of rates.rows) {
+          const ours = row.value * (1 + MARKUP);
+          const diff = row.value - row.previous;
+          const arrow = Math.abs(diff) < 0.00005 ? "" : diff > 0
+            ? '<span class="rate-up" aria-hidden="true">▲</span>'
+            : '<span class="rate-down" aria-hidden="true">▼</span>';
+          parts.push(`<span class="rate-item"><b>${escapeHtml(row.code)}</b><span class="rate-value">${money.format(ours)} ₽</span>${arrow}</span>`);
+        }
+        parts.push('<span class="rate-item rate-highlight">Принимаем наличные</span>');
+        parts.push('<span class="rate-item rate-highlight">Самые лучшие курсы</span>');
+        return parts.join("");
+      }
+
+      // Повторяем набор, чтобы строка была шире экрана, и дублируем для бесшовной прокрутки
+      function render() {
+        const items = itemsHtml(current);
+        track.innerHTML = `<div class="rate-group">${items}</div>`;
+        const setWidth = track.firstElementChild.scrollWidth || 1;
+        const repeat = Math.max(1, Math.ceil(ticker.clientWidth / setWidth));
+        const group = items.repeat(repeat);
+        track.innerHTML = `<div class="rate-group">${group}</div><div class="rate-group" aria-hidden="true">${group}</div>`;
+        const groupWidth = track.firstElementChild.scrollWidth;
+        track.style.setProperty("--ticker-duration", `${Math.max(20, groupWidth / SPEED).toFixed(1)}s`);
+        lastWidth = window.innerWidth;
+      }
+
+      function readCache() {
+        try { return pick(JSON.parse(localStorage.getItem(CACHE_KEY))); } catch (error) { return null; }
+      }
+
+      function writeCache(data) {
+        try {
+          const slim = { Date: data.Date, Valute: {} };
+          CURRENCIES.forEach((code) => { if (data.Valute[code]) slim.Valute[code] = data.Valute[code]; });
+          localStorage.setItem(CACHE_KEY, JSON.stringify(slim));
+        } catch (error) { /* хранилище недоступно — не страшно */ }
+      }
+
+      async function load() {
+        const controller = typeof AbortController === "function" ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), 8000) : 0;
+        try {
+          const response = await fetch(SOURCE, { cache: "no-cache", signal: controller ? controller.signal : undefined });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const data = await response.json();
+          const rates = pick(data);
+          if (!rates) throw new Error("Неожиданный формат данных");
+          current = rates;
+          writeCache(data);
+          render();
+        } catch (error) {
+          // Нет связи с источником: остаются последние сохранённые курсы или текст без цифр
+          if (!current) render();
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      current = readCache();
+      render();
+      load();
+      setInterval(load, REFRESH_MS);
+
+      let resizeTimer = 0;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => { if (window.innerWidth !== lastWidth) render(); }, 200);
+      });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(render).catch(() => {});
     })();
   </script>
 </body>
