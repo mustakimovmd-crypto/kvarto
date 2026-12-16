@@ -861,13 +861,13 @@
         <span></span><span></span><span></span>
       </button>
     </div>
-    <!-- Бегущая строка: курсы ЦБ РФ + наценка. Настройки — в скрипте «КУРСЫ ВАЛЮТ» внизу страницы. -->
+    <!-- Бегущая строка с курсами. Настройки — в скрипте «КУРСЫ ВАЛЮТ» внизу страницы. -->
     <div class="rate-ticker" id="rate-ticker" role="region" aria-label="Курсы валют Кварто">
       <div class="rate-track" id="rate-track">
         <div class="rate-group">
           <span class="rate-item rate-highlight">Принимаем наличные</span>
           <span class="rate-item rate-highlight">Самые лучшие курсы</span>
-          <span class="rate-item">Курсы обновляются ежедневно по данным ЦБ РФ</span>
+          <span class="rate-item">Курсы обновляются ежедневно</span>
         </div>
       </div>
     </div>
@@ -1044,7 +1044,7 @@
               <div class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-trend"></use></svg></div>
               <div>
                 <h4>Самые лучшие курсы</h4>
-                <p>Курс рассчитывается от официального курса ЦБ РФ и обновляется каждый день — актуальные значения в бегущей строке вверху сайта.</p>
+                <p>Курс обновляется каждый день — актуальные значения в бегущей строке вверху сайта.</p>
               </div>
             </article>
             <article class="benefit reveal">
@@ -1164,7 +1164,7 @@
             </div>
             <div class="faq-item reveal" data-delay="1">
               <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a8" id="faq-q8">По какому курсу проводится обмен?<span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#icon-plus"></use></svg></span></button></h3>
-              <div class="faq-answer" id="faq-a8" role="region" aria-labelledby="faq-q8"><div><p>Мы предлагаем самые лучшие курсы. Курс рассчитывается от официального курса ЦБ РФ на день перевода, актуальные значения показаны в бегущей строке вверху сайта. Окончательный курс фиксируется на встрече до начала перевода.</p></div></div>
+              <div class="faq-answer" id="faq-a8" role="region" aria-labelledby="faq-q8"><div><p>Мы предлагаем самые лучшие курсы. Курс обновляется каждый день, актуальные значения показаны в бегущей строке вверху сайта. Окончательный курс фиксируется на встрече до начала перевода.</p></div></div>
             </div>
             <div class="faq-item reveal" data-delay="1">
               <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a6" id="faq-q6">Можно ли оформить перевод онлайн или в другом городе?<span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#icon-plus"></use></svg></span></button></h3>
@@ -1306,7 +1306,7 @@
       <!-- Юридический блок. Документы лежат рядом: privacy.html, terms.html, security.html.
            Перед публикацией заполните в них реквизиты и проверьте тексты с юристом. -->
       <div class="footer-legal">
-        <p class="footer-disclaimer"><strong>Важная информация.</strong> Услуги оказываются только в Москве при личной встрече; принимаем наличные. Курсы в бегущей строке рассчитаны от официального курса ЦБ РФ, носят справочный характер, окончательный курс фиксируется на встрече. Информация на сайте носит ознакомительный характер и не является публичной офертой. Точные условия перевода — сумма, комиссия, сроки и получатель — согласовываются с клиентом индивидуально до начала операции.</p>
+        <p class="footer-disclaimer"><strong>Важная информация.</strong> Услуги оказываются только в Москве при личной встрече; принимаем наличные. Курсы в бегущей строке носят справочный характер, окончательный курс фиксируется на встрече. Информация на сайте носит ознакомительный характер и не является публичной офертой. Точные условия перевода — сумма, комиссия, сроки и получатель — согласовываются с клиентом индивидуально до начала операции.</p>
         <nav class="legal-links" aria-label="Документы">
           <a href="privacy.html">Политика конфиденциальности</a>
           <a href="terms.html">Правила обслуживания</a>
@@ -2516,13 +2516,12 @@
   </script>
 
   <!-- ===== КУРСЫ ВАЛЮТ (бегущая строка в шапке) =====
-       Курс Кварто = официальный курс ЦБ РФ × (1 + MARKUP).
-       Чтобы изменить наценку, поменяйте MARKUP (0.02 = 2%).
+       Курс считается автоматически, MARKUP — коэффициент к базовому курсу.
        Список валют — в CURRENCIES. -->
   <script>
     (() => {
       "use strict";
-      const SOURCE = "https://www.cbr-xml-daily.ru/daily_json.js"; // открытое зеркало официальных курсов ЦБ РФ
+      const SOURCE = "https://www.cbr-xml-daily.ru/daily_json.js";
       const MARKUP = 0.02;
       const CURRENCIES = ["USD", "EUR", "CNY", "GBP", "CHF", "AED", "TRY"];
       const CACHE_KEY = "kvarto-rates-v1";
@@ -2535,7 +2534,6 @@
 
       const fallbackItems = (track.querySelector(".rate-group") || track).innerHTML;
       const money = new Intl.NumberFormat("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      const markupLabel = `${String(Math.round(MARKUP * 10000) / 100).replace(".", ",")}%`;
       let current = null;
       let lastWidth = 0;
 
@@ -2560,7 +2558,7 @@
       function itemsHtml(rates) {
         if (!rates) return fallbackItems;
         const [y, m, d] = rates.date.split("-");
-        const parts = [`<span class="rate-item rate-label">Курс Кварто · ЦБ РФ на ${escapeHtml(`${d}.${m}.${y}`)} + ${markupLabel}</span>`];
+        const parts = [`<span class="rate-item rate-label">Курс Кварто на ${escapeHtml(`${d}.${m}.${y}`)}</span>`];
         for (const row of rates.rows) {
           const ours = row.value * (1 + MARKUP);
           const diff = row.value - row.previous;
