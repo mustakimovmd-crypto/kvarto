@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0A1628">
-  <meta name="description" content="Кварто — принимаем только наличные: евро, рубли, доллары и дирхамы ОАЭ, конвертируем в USDT по самым лучшим курсам. Денежные переводы, комиссия от 1,5%. Москва, личная встреча.">
+  <meta name="description" content="Кварто — принимаем только наличные: евро, рубли, доллары и дирхамы ОАЭ, конвертируем в USDT по самым лучшим курсам. Денежные переводы, комиссия от 1,8%. Москва, личная встреча.">
   <title>Кварто — денежные переводы</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230A1628'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%23D4AF37' stroke-width='2'/%3E%3Cpath d='M22 16v32M43 16 25 32l19 16' fill='none' stroke='%23D4AF37' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -402,8 +402,7 @@
     .tier-connector::after { content: ""; position: absolute; top: -4px; right: 0; width: 8px; height: 8px; border-top: 2px solid var(--color-gold); border-right: 2px solid var(--color-gold); transform: rotate(45deg); }
     .tier-connector span { position: absolute; right: 0; bottom: 10px; left: 0; color: var(--color-muted); font-size: 12px; text-align: center; }
     .tiers-grid { display: grid; gap: 24px; }
-    @media (min-width: 640px) { .tiers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (min-width: 1024px) { .tiers-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; } }
+    @media (min-width: 768px) { .tiers-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     .tier { position: relative; height: 100%; padding: 32px 24px 28px; border: 1px solid rgba(212, 175, 55, 0.18); border-radius: 16px; background: var(--color-card); text-align: center; transition: opacity 0.4s, transform 0.4s var(--ease-main), border-color 0.4s, box-shadow 0.4s; }
     .tier.is-active { z-index: 2; border-color: var(--color-gold); opacity: 1; transform: scale(1.05); box-shadow: 0 14px 42px rgba(212, 175, 55, 0.2); }
     .tier.is-dim { opacity: 0.5; }
@@ -1190,7 +1189,7 @@
               <div class="service-body">
                 <p class="service-kicker">Крупные суммы</p>
                 <h3>Конфиденциальные крупные переводы</h3>
-                <p>Свыше 100 000 $ — ставка 1,8%, свыше 1 000 000 $ — минимальная 1,5%. Личный специалист, который сопровождает операцию от заявки до подтверждения.</p>
+                <p>Свыше 100 000 $ — минимальная ставка 1,8% и личный специалист, который сопровождает операцию от заявки до подтверждения.</p>
                 <button class="service-link" type="button" data-open-consultation>Обсудить приватно <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></button>
               </div>
             </article>
@@ -1266,7 +1265,7 @@
         <div class="container home-stats-grid">
           <div class="home-stat reveal"><strong class="home-stat-value" data-count="1000" data-suffix="+">1000+</strong><span class="home-stat-label">довольных клиентов</span></div>
           <div class="home-stat reveal" data-delay="1"><strong class="home-stat-value" data-count="50" data-suffix="+">50+</strong><span class="home-stat-label">стран для переводов</span></div>
-          <div class="home-stat reveal" data-delay="2"><strong class="home-stat-value">от 1,5%</strong><span class="home-stat-label">комиссия на крупные суммы</span></div>
+          <div class="home-stat reveal" data-delay="2"><strong class="home-stat-value">от 1,8%</strong><span class="home-stat-label">комиссия на крупные суммы</span></div>
           <div class="home-stat reveal" data-delay="3"><strong class="home-stat-value">Москва</strong><span class="home-stat-label">личная встреча, только наличные</span></div>
         </div>
       </div>
@@ -1344,8 +1343,8 @@
           <div class="contact-panel reveal">
             <header>
               <p class="section-kicker">Заявка</p>
-              <h2 id="contact-title">Свяжитесь с нами</h2>
-              <p class="contact-lead">Оставьте контакты — специалист свяжется с вами, рассчитает перевод и согласует встречу в Москве.</p>
+              <h2 id="contact-title">Напишите нам</h2>
+              <p class="contact-lead">Оставьте Telegram или email — специалист напишет вам, рассчитает перевод и согласует встречу в Москве.</p>
             </header>
             <form class="consult-form home-form" id="home-form" aria-labelledby="contact-title" novalidate>
               <div class="home-form-grid">
@@ -1354,24 +1353,29 @@
                   <input id="home-name" name="name" type="text" autocomplete="name" required>
                   <p class="field-error" id="home-name-error" aria-live="polite"></p>
                 </div>
-                <div class="form-field" id="home-contact-field">
-                  <label for="home-contact">Телефон или Telegram</label>
-                  <input id="home-contact" name="contact" type="text" autocomplete="tel" placeholder="+7 900 000-00-00 или @username" required>
-                  <p class="field-error" id="home-contact-error" aria-live="polite"></p>
-                </div>
                 <div class="form-field">
                   <label for="home-amount">Сумма перевода, $</label>
                   <input id="home-amount" name="amount" type="text" inputmode="decimal" autocomplete="off">
                   <p class="field-error" aria-hidden="true"></p>
                 </div>
-                <div class="form-field">
+                <div class="form-field" id="home-telegram-field">
+                  <label for="home-telegram">Telegram</label>
+                  <input id="home-telegram" name="telegram" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@username">
+                  <p class="field-error" id="home-telegram-error" aria-live="polite"></p>
+                </div>
+                <div class="form-field" id="home-email-field">
+                  <label for="home-email">Email</label>
+                  <input id="home-email" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@mail.ru">
+                  <p class="field-error" id="home-email-error" aria-live="polite"></p>
+                </div>
+                <div class="form-field is-wide">
                   <label for="home-country">Страна получателя</label>
                   <input id="home-country" name="country" type="text" autocomplete="off">
                   <p class="field-error" aria-hidden="true"></p>
                 </div>
                 <div class="form-field is-wide">
                   <label for="home-message">Комментарий</label>
-                  <textarea id="home-message" name="message" placeholder="Удобное время для звонка, вопросы по переводу"></textarea>
+                  <textarea id="home-message" name="message" placeholder="Удобное время для связи, вопросы по переводу"></textarea>
                 </div>
               </div>
               <p class="consent-note">Нажимая «Отправить заявку», вы даёте согласие на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank" rel="noopener">Политикой конфиденциальности</a>.</p>
@@ -1402,7 +1406,7 @@
             <ul class="contact-facts">
               <li><span class="contact-fact-icon"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg></span><div><strong>Москва</strong><span>Личная встреча — время и место согласуем после заявки</span></div></li>
               <li><span class="contact-fact-icon"><svg class="icon" aria-hidden="true"><use href="#icon-cash"></use></svg></span><div><strong>Только наличные</strong><span>Оплата прямо на встрече, без безналичных переводов</span></div></li>
-              <li><span class="contact-fact-icon"><svg class="icon" aria-hidden="true"><use href="#icon-percent"></use></svg></span><div><strong>от 1,5%</strong><span>Комиссия известна до начала перевода</span></div></li>
+              <li><span class="contact-fact-icon"><svg class="icon" aria-hidden="true"><use href="#icon-percent"></use></svg></span><div><strong>от 1,8%</strong><span>Комиссия известна до начала перевода</span></div></li>
               <li><span class="contact-fact-icon"><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg></span><div><strong>Без предоплаты</strong><span>Мы не просим переводить деньги заранее</span></div></li>
             </ul>
             <!-- Появляется сам, когда в KVARTO_CONTACTS указан Telegram или email -->
@@ -1498,7 +1502,7 @@
               <div class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-percent"></use></svg></div>
               <div>
                 <h4>Чем крупнее перевод, тем ниже процент</h4>
-                <p>Ставка снижается автоматически: с 2,8% для небольших сумм до 1,5% для переводов свыше 1 000 000 $.</p>
+                <p>Ставка снижается автоматически: с 2,8% для небольших сумм до 1,8% для переводов свыше 100 000 $.</p>
               </div>
             </article>
             <article class="benefit reveal" data-delay="2">
@@ -1596,7 +1600,7 @@
           <div class="faq-list" aria-labelledby="faq-title">
             <div class="faq-item reveal">
               <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">Как рассчитывается комиссия?<span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#icon-plus"></use></svg></span></button></h3>
-              <div class="faq-answer" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p>Ставка зависит от суммы перевода: 2,8% — до 10 000 $ включительно, 2,15% — свыше 10 000 до 100 000 $, 1,8% — свыше 100 000 до 1 000 000 $, 1,5% — свыше 1 000 000 $. Точную комиссию и итог покажет калькулятор на главной странице.</p></div></div>
+              <div class="faq-answer" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p>Ставка зависит от суммы перевода: 2,8% — до 10 000 $ включительно, 2,15% — свыше 10 000 до 100 000 $, 1,8% — свыше 100 000 $. Точную комиссию и итог покажет калькулятор на главной странице.</p></div></div>
             </div>
             <div class="faq-item reveal" data-delay="1">
               <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a7" id="faq-q7">Можно ли оплатить перевод наличными?<span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#icon-plus"></use></svg></span></button></h3>
@@ -1656,13 +1660,8 @@
             </article>
             <article class="tier reveal" data-tier="2" data-delay="2">
               <strong class="tier-rate">1,8%</strong>
-              <p class="tier-range">свыше 100 000 до 1 000 000 $</p>
+              <p class="tier-range">свыше 100 000 $</p>
               <div class="tier-track" aria-hidden="true"><div class="tier-bar" style="--bar-width:64.2857%"></div></div>
-            </article>
-            <article class="tier reveal" data-tier="3" data-delay="3">
-              <strong class="tier-rate">1,5%</strong>
-              <p class="tier-range">свыше 1 000 000 $</p>
-              <div class="tier-track" aria-hidden="true"><div class="tier-bar" style="--bar-width:53.5714%"></div></div>
             </article>
           </div>
         </div>
@@ -1715,7 +1714,7 @@
   <div class="mobile-bar" id="mobile-bar" aria-label="Быстрая связь">
     <div class="mobile-bar-info">
       <strong>Только наличные</strong>
-      <span>Лучшие курсы · от 1,5%</span>
+      <span>Лучшие курсы · от 1,8%</span>
     </div>
     <button class="button button-gold mobile-bar-button" type="button" data-open-consultation>Оставить заявку</button>
   </div>
@@ -1741,9 +1740,14 @@
           <input id="client-name" name="name" type="text" autocomplete="name" required>
           <p class="field-error" id="name-error" aria-live="polite"></p>
         </div>
+        <div class="form-field" id="telegram-field">
+          <label for="client-telegram">Telegram</label>
+          <input id="client-telegram" name="telegram" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@username">
+          <p class="field-error" id="telegram-error" aria-live="polite"></p>
+        </div>
         <div class="form-field" id="email-field">
           <label for="client-email">Email</label>
-          <input id="client-email" name="email" type="email" autocomplete="email" required>
+          <input id="client-email" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@mail.ru">
           <p class="field-error" id="email-error" aria-live="polite"></p>
         </div>
         <div class="form-field">
@@ -2037,12 +2041,11 @@
 
       /* ===== КАЛЬКУЛЯТОР КОМИССИИ =====
          Тарифы: верхняя граница включительно — 10 000 $ считаются по 2,8%,
-         100 000 $ — по 2,15%, 1 000 000 $ — по 1,8%, всё что выше 1 000 000 $ — по 1,5%. */
+         100 000 $ — по 2,15%, всё что выше 100 000 $ — по 1,8% (минимальная ставка). */
       const TIERS = [
         { limit: 10000, rate: 2.8 },
         { limit: 100000, rate: 2.15 },
-        { limit: 1000000, rate: 1.8 },
-        { limit: Infinity, rate: 1.5 }
+        { limit: Infinity, rate: 1.8 }
       ];
       const MAX_AMOUNT = 100000000;          // максимум в поле ввода
       const SLIDER_MAX_AMOUNT = 1000000;     // правый край ползунка
@@ -2639,6 +2642,45 @@
       const contactDirect = $("#contact-direct");
       if (contactDirect) contactDirect.hidden = !(telegramUrl || leadEmail);
 
+      // Telegram: принимаем @username, username или ссылку t.me/username
+      function normalizeTelegram(value) {
+        return String(value || "").trim().replace(/^https?:\/\/(www\.)?(t|telegram)\.me\//i, "").replace(/^@/, "").replace(/\/+$/, "");
+      }
+      const telegramValid = (value) => /^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(normalizeTelegram(value));
+      const emailValid = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value || "").trim());
+      // Проверяет пару полей «Telegram / Email»: нужно хотя бы одно, и заполненные — без ошибок
+      function checkContacts(ids) {
+        const tgInput = $(`#${ids.telegram}`);
+        const mailInput = $(`#${ids.email}`);
+        const tg = tgInput.value.trim();
+        const mail = mailInput.value.trim();
+        clearFieldError(ids.telegram, ids.telegramField, ids.telegramError);
+        clearFieldError(ids.email, ids.emailField, ids.emailError);
+        if (!tg && !mail) {
+          setFieldError(ids.telegram, ids.telegramField, ids.telegramError, "Укажите Telegram или email");
+          setFieldError(ids.email, ids.emailField, ids.emailError, "Достаточно одного из двух");
+          return { ok: false, focus: tgInput };
+        }
+        let focus = null;
+        if (tg && !telegramValid(tg)) {
+          setFieldError(ids.telegram, ids.telegramField, ids.telegramError, "Username: от 5 символов, латиница, цифры и _");
+          focus = tgInput;
+        }
+        if (mail && !emailValid(mail)) {
+          setFieldError(ids.email, ids.emailField, ids.emailError, "Проверьте адрес почты");
+          focus = focus || mailInput;
+        }
+        return { ok: !focus, focus, telegram: tg ? `@${normalizeTelegram(tg)}` : "", email: mail };
+      }
+      function watchContacts(ids) {
+        [[ids.telegram, ids.telegramField, ids.telegramError], [ids.email, ids.emailField, ids.emailError]].forEach(([input]) => {
+          $(`#${input}`).addEventListener("input", () => {
+            clearFieldError(ids.telegram, ids.telegramField, ids.telegramError);
+            clearFieldError(ids.email, ids.emailField, ids.emailError);
+          });
+        });
+      }
+
       const wait = (ms) => new Promise((resolve) => window.setTimeout(resolve, reducedMotion.matches ? 0 : ms));
       async function sendApplication(data) {
         if (!leadEmail) {
@@ -2651,7 +2693,8 @@
           _captcha: "false",
           "Форма": data.form,
           "Имя": data.name,
-          "Контакт": data.contact,
+          "Telegram": data.telegram ? `${data.telegram} (https://t.me/${data.telegram.slice(1)})` : "—",
+          "Email": data.email || "—",
           "Сумма, $": data.amount || "—",
           "Страна получателя": data.country || "—",
           "Комментарий": data.message || "—"
@@ -2707,6 +2750,7 @@
         submissionTimers.splice(0).forEach((timer) => clearTimeout(timer));
         form.reset();
         clearFieldError("client-name", "name-field", "name-error");
+        clearFieldError("client-telegram", "telegram-field", "telegram-error");
         clearFieldError("client-email", "email-field", "email-error");
         $("#consult-send-error").hidden = true;
         form.hidden = false;
@@ -2746,7 +2790,8 @@
       $("#success-close").addEventListener("click", closeModal);
       $("#modal-backdrop").addEventListener("click", closeModal);
       $("#client-name").addEventListener("input", () => clearFieldError("client-name", "name-field", "name-error"));
-      $("#client-email").addEventListener("input", () => clearFieldError("client-email", "email-field", "email-error"));
+      const modalContactIds = { telegram: "client-telegram", telegramField: "telegram-field", telegramError: "telegram-error", email: "client-email", emailField: "email-field", emailError: "email-error" };
+      watchContacts(modalContactIds);
       $("#consult-amount").addEventListener("input", (event) => {
         event.target.value = formatAmountField(event.target.value);
       });
@@ -2754,21 +2799,11 @@
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
         const name = $("#client-name").value.trim();
-        const email = $("#client-email").value.trim();
-        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
         clearFieldError("client-name", "name-field", "name-error");
-        clearFieldError("client-email", "email-field", "email-error");
-        let valid = true;
-        if (!name) {
-          setFieldError("client-name", "name-field", "name-error", "Пожалуйста, укажите имя");
-          valid = false;
-        }
-        if (!emailValid) {
-          setFieldError("client-email", "email-field", "email-error", "Пожалуйста, укажите корректный email");
-          valid = false;
-        }
-        if (!valid) {
-          (!name ? $("#client-name") : $("#client-email")).focus();
+        if (!name) setFieldError("client-name", "name-field", "name-error", "Пожалуйста, укажите имя");
+        const contacts = checkContacts(modalContactIds);
+        if (!name || !contacts.ok) {
+          (!name ? $("#client-name") : contacts.focus).focus();
           return;
         }
 
@@ -2780,7 +2815,8 @@
           await sendApplication({
             form: "Окно «Приватная консультация»",
             name,
-            contact: email,
+            telegram: contacts.telegram,
+            email: contacts.email,
             amount: $("#consult-amount").value.trim(),
             country: "",
             message: $("#client-message").value.trim()
@@ -2848,12 +2884,8 @@
         const homeSubmit = $("#home-submit");
         const homeSuccess = $("#home-success");
         const homeAmount = $("#home-amount");
-        const contactLooksValid = (value) => {
-          const text = value.trim();
-          if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text)) return true;
-          if (/^@?[A-Za-z0-9_]{5,32}$/.test(text) && /[A-Za-z_]/.test(text)) return true;
-          return (text.match(/\d/g) || []).length >= 10;
-        };
+        const homeContactIds = { telegram: "home-telegram", telegramField: "home-telegram-field", telegramError: "home-telegram-error", email: "home-email", emailField: "home-email-field", emailError: "home-email-error" };
+        watchContacts(homeContactIds);
         homeAmount.addEventListener("focus", () => {
           if (!homeAmount.value.trim() && readAmount() > 0) {
             homeAmount.value = amountToField(readAmount());
@@ -2863,23 +2895,18 @@
         });
         homeAmount.addEventListener("input", (event) => { event.target.value = formatAmountField(event.target.value); });
         $("#home-name").addEventListener("input", () => clearFieldError("home-name", "home-name-field", "home-name-error"));
-        $("#home-contact").addEventListener("input", () => clearFieldError("home-contact", "home-contact-field", "home-contact-error"));
 
         homeForm.addEventListener("submit", async (event) => {
           event.preventDefault();
           const name = $("#home-name").value.trim();
-          const contact = $("#home-contact").value.trim();
           clearFieldError("home-name", "home-name-field", "home-name-error");
-          clearFieldError("home-contact", "home-contact-field", "home-contact-error");
           let firstInvalid = null;
           if (!name) {
             setFieldError("home-name", "home-name-field", "home-name-error", "Пожалуйста, укажите имя");
             firstInvalid = $("#home-name");
           }
-          if (!contactLooksValid(contact)) {
-            setFieldError("home-contact", "home-contact-field", "home-contact-error", "Укажите телефон (10+ цифр), Telegram (@username) или email");
-            firstInvalid = firstInvalid || $("#home-contact");
-          }
+          const contacts = checkContacts(homeContactIds);
+          if (!contacts.ok) firstInvalid = firstInvalid || contacts.focus;
           if (firstInvalid) {
             firstInvalid.focus();
             return;
@@ -2892,7 +2919,8 @@
             await sendApplication({
               form: "Заявка на главной",
               name,
-              contact,
+              telegram: contacts.telegram,
+              email: contacts.email,
               amount: homeAmount.value.trim(),
               country: $("#home-country").value.trim(),
               message: $("#home-message").value.trim()
