@@ -473,16 +473,7 @@
     .private-band .button { width: 100%; flex: 0 0 auto; }
 
     /* ===== НАШИ ПРОЕКТЫ ===== */
-    .projects-note { margin-top: 24px; color: var(--color-muted); text-align: center; font-family: var(--font-display); font-size: 1.5rem; font-style: italic; }
     .shine-text { color: transparent; background: linear-gradient(105deg, var(--color-muted) 35%, var(--color-gold-light) 49%, var(--color-text) 52%, var(--color-muted) 66%); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; animation: textShine 3s ease-in-out infinite; }
-    .projects-grid { display: grid; margin-top: 48px; gap: 24px; }
-    .project-card { overflow: hidden; padding: 16px; border: 1px solid rgba(168, 178, 193, 0.12); border-radius: 16px; background: var(--color-card); }
-    .skeleton { position: relative; overflow: hidden; border-radius: 9px; background: rgba(168, 178, 193, 0.14); }
-    .skeleton::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.12) 48%, transparent 76%); transform: translateX(-110%); animation: skeletonWave 1.5s linear infinite; }
-    .skeleton-image { aspect-ratio: 16 / 9; }
-    .skeleton-title { width: 64%; height: 20px; margin-top: 22px; }
-    .skeleton-line { height: 12px; margin-top: 14px; }
-    .skeleton-line-short { width: 82%; margin-bottom: 8px; }
 
     /* ===== ПОЧЕМУ ВЫБИРАЮТ КВАРТО ===== */
     .benefits-block { margin-top: 72px; }
@@ -631,22 +622,8 @@
     .is-success .submit-check { opacity: 1; }
     .is-success .submit-check path { animation: checkDraw 0.5s var(--ease-main) forwards; }
     .submit-wrap { display: flex; justify-content: center; }
-    /* Пункт меню «Оставить отзыв» — кнопка, выглядит как ссылка меню */
     button.nav-link { padding: 0; border: 0; background: transparent; cursor: pointer; }
-    .desktop-nav .nav-review { padding: 0 0 0 30px; border-left: 1px solid rgba(212, 175, 55, 0.3); color: var(--color-gold); }
-    .desktop-nav .nav-review:hover { color: var(--color-gold-light); }
-    .drawer-nav .nav-review { width: 100%; color: var(--color-gold); text-align: left; }
-    .footer-nav .nav-review { color: var(--color-gold); }
     /* Звёзды оценки: от 5 к 1 в разметке, визуально — слева направо */
-    .rating-field { margin: 18px 0 0; padding: 0; border: 0; }
-    .rating-field legend { margin-bottom: 4px; padding: 0; color: var(--color-muted); font-size: 13px; font-weight: 600; }
-    .rating { display: inline-flex; flex-direction: row-reverse; gap: 4px; }
-    .rating input { position: absolute; opacity: 0; pointer-events: none; }
-    .rating label { display: grid; width: 44px; height: 44px; color: rgba(168, 178, 193, 0.35); font-size: 30px; line-height: 1; cursor: pointer; place-items: center; transition: color 0.2s, transform 0.3s var(--ease-expo); }
-    .rating label:hover, .rating label:hover ~ label, .rating input:checked ~ label { color: var(--color-gold); }
-    .rating label:hover { transform: scale(1.12); }
-    .rating input:focus-visible + label { outline: 2px solid var(--color-gold-light); outline-offset: 2px; border-radius: 8px; }
-    .rating-field.has-error .rating label { color: rgba(229, 72, 77, 0.55); }
     .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .consent-note { margin-top: 18px; color: rgba(168, 178, 193, 0.8); font-size: 12px; line-height: 1.6; }
     .consent-note a { color: var(--color-gold); text-decoration: underline; text-underline-offset: 3px; }
@@ -666,7 +643,6 @@
     @keyframes iconRelay { 0%, 12%, 100% { transform: scale(1); opacity: 0.75; } 6% { transform: scale(1.16); opacity: 1; } }
     @keyframes rateFlash { 0% { transform: translateY(5px); filter: brightness(1); } 45% { transform: translateY(0); filter: brightness(1.8); } 100% { filter: brightness(1); } }
     @keyframes textShine { 0%, 18% { background-position: 100% 0; } 82%, 100% { background-position: 0 0; } }
-    @keyframes skeletonWave { to { transform: translateX(110%); } }
     @keyframes fieldShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
     @keyframes spinnerRotate { to { transform: rotate(360deg); } }
     @keyframes checkDraw { to { stroke-dashoffset: 0; } }
@@ -684,7 +660,7 @@
       .hero-description { font-size: 16.5px; }
       .hero-content { padding-bottom: 100px; }
       .hero-arrow { bottom: 24px; }
-      .values-grid, .projects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .values-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .values-block, .stats-band { margin-top: 88px; }
       .about-copy { margin-top: 56px; }
       .stats-band { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 18px 28px; }
@@ -719,7 +695,6 @@
       .private-band { margin-top: 80px; padding: 36px 40px; flex-direction: row; align-items: center; justify-content: space-between; }
       .private-band .button { width: auto; }
       .private-copy { max-width: 670px; }
-      .projects-grid { margin-top: 64px; }
       .site-footer { padding-bottom: 0; }
       .mobile-bar { display: none; }
       .benefits-block { margin-top: 112px; }
@@ -1040,8 +1015,6 @@
         <a class="nav-link" href="#about" data-tab-link="about">О нас</a>
         <a class="nav-link" href="#how" data-tab-link="how">Как работаем</a>
         <a class="nav-link" href="#commission" data-tab-link="commission">Комиссия</a>
-        <a class="nav-link" href="#projects" data-tab-link="projects">Наши проекты</a>
-        <button class="nav-link nav-review" type="button" data-open-review>Оставить отзыв</button>
         <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
       </nav>
       <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Открыть меню" aria-controls="drawer" aria-expanded="false">
@@ -1070,8 +1043,6 @@
         <a class="nav-link" href="#about" data-tab-link="about">О нас</a>
         <a class="nav-link" href="#how" data-tab-link="how">Как работаем</a>
         <a class="nav-link" href="#commission" data-tab-link="commission">Комиссия</a>
-        <a class="nav-link" href="#projects" data-tab-link="projects">Наши проекты</a>
-        <button class="nav-link nav-review" type="button" data-open-review>Оставить отзыв</button>
       </nav>
     </aside>
   </div>
@@ -1701,40 +1672,6 @@
       </div>
     </section>
 
-    <!-- ===== ВКЛАДКА «НАШИ ПРОЕКТЫ» ===== -->
-    <section class="tab-panel" id="projects" data-tab="projects" aria-labelledby="projects-title" hidden>
-      <div class="container">
-        <header class="section-heading reveal">
-          <p class="section-kicker">Портфолио</p>
-          <h2 id="projects-title">Наши проекты</h2>
-          <div class="gold-line" aria-hidden="true"></div>
-        </header>
-        <p class="projects-note shine-text reveal">Скоро здесь появятся наши проекты</p>
-        <div class="projects-grid">
-          <!-- ПРОЕКТ 1: замените текст и картинку здесь -->
-          <article class="project-card reveal" aria-label="Место для первого проекта">
-            <div class="skeleton skeleton-image"></div>
-            <div class="skeleton skeleton-title"></div>
-            <div class="skeleton skeleton-line"></div>
-            <div class="skeleton skeleton-line skeleton-line-short"></div>
-          </article>
-          <!-- ПРОЕКТ 2: замените текст и картинку здесь -->
-          <article class="project-card reveal" data-delay="1" aria-label="Место для второго проекта">
-            <div class="skeleton skeleton-image"></div>
-            <div class="skeleton skeleton-title"></div>
-            <div class="skeleton skeleton-line"></div>
-            <div class="skeleton skeleton-line skeleton-line-short"></div>
-          </article>
-          <!-- ПРОЕКТ 3: замените текст и картинку здесь -->
-          <article class="project-card reveal" data-delay="2" aria-label="Место для третьего проекта">
-            <div class="skeleton skeleton-image"></div>
-            <div class="skeleton skeleton-title"></div>
-            <div class="skeleton skeleton-line"></div>
-            <div class="skeleton skeleton-line skeleton-line-short"></div>
-          </article>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- ===== ПОДВАЛ ===== -->
@@ -1753,8 +1690,6 @@
         <a class="nav-link" href="#about" data-tab-link="about">О нас</a>
           <a class="nav-link" href="#how" data-tab-link="how">Как работаем</a>
           <a class="nav-link" href="#commission" data-tab-link="commission">Комиссия</a>
-          <a class="nav-link" href="#projects" data-tab-link="projects">Наши проекты</a>
-          <button class="nav-link nav-review" type="button" data-open-review>Оставить отзыв</button>
         </nav>
       </div>
       <!-- Юридический блок. Документы лежат рядом: privacy.html, terms.html, security.html.
@@ -1785,58 +1720,6 @@
   </button>
 
   <!-- ===== ОКНО ПРИВАТНОЙ КОНСУЛЬТАЦИИ ===== -->
-  <!-- ===== ОКНО «ОСТАВИТЬ ОТЗЫВ» =====
-       Сейчас форма, как и форма заявки, никуда не отправляет данные.
-       Для реальной отправки подключите её к почте/CRM (см. функцию sendReview в скрипте). -->
-  <div class="modal" id="review-modal" hidden>
-    <div class="modal-backdrop" data-review-close></div>
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="review-title" aria-describedby="review-subtitle">
-      <button class="modal-close" type="button" aria-label="Закрыть окно" data-review-close>
-        <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
-      </button>
-      <div class="modal-heading">
-        <h2 id="review-title">Оставить отзыв</h2>
-        <p id="review-subtitle">Расскажите, как прошёл ваш перевод — это помогает нам становиться лучше</p>
-      </div>
-      <form class="consult-form" id="review-form" novalidate>
-        <div class="form-field" id="review-name-field">
-          <label for="review-name">Имя</label>
-          <input id="review-name" name="name" type="text" autocomplete="name" required>
-          <p class="field-error" id="review-name-error" aria-live="polite"></p>
-        </div>
-        <fieldset class="form-field rating-field" id="review-rating-field">
-          <legend>Оценка</legend>
-          <div class="rating" role="radiogroup" aria-label="Оценка от 1 до 5">
-            <input type="radio" id="rate-5" name="rating" value="5"><label for="rate-5" title="Отлично"><span class="visually-hidden">5 из 5</span>★</label>
-            <input type="radio" id="rate-4" name="rating" value="4"><label for="rate-4" title="Хорошо"><span class="visually-hidden">4 из 5</span>★</label>
-            <input type="radio" id="rate-3" name="rating" value="3"><label for="rate-3" title="Нормально"><span class="visually-hidden">3 из 5</span>★</label>
-            <input type="radio" id="rate-2" name="rating" value="2"><label for="rate-2" title="Плохо"><span class="visually-hidden">2 из 5</span>★</label>
-            <input type="radio" id="rate-1" name="rating" value="1"><label for="rate-1" title="Очень плохо"><span class="visually-hidden">1 из 5</span>★</label>
-          </div>
-          <p class="field-error" id="review-rating-error" aria-live="polite"></p>
-        </fieldset>
-        <div class="form-field" id="review-text-field">
-          <label for="review-text">Отзыв</label>
-          <textarea id="review-text" name="review" maxlength="1500" required></textarea>
-          <p class="field-error" id="review-text-error" aria-live="polite"></p>
-        </div>
-        <p class="consent-note">Нажимая «Отправить отзыв», вы даёте согласие на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank" rel="noopener">Политикой конфиденциальности</a>.</p>
-        <div class="submit-wrap">
-          <button class="button submit-button" id="submit-review" type="submit" aria-label="Отправить отзыв">
-            <span class="submit-label">Отправить отзыв</span>
-            <span class="submit-spinner" aria-hidden="true"></span>
-            <svg class="icon submit-check" aria-hidden="true"><use href="#icon-check"></use></svg>
-          </button>
-        </div>
-      </form>
-      <div class="form-success" id="review-success" hidden>
-        <div class="success-icon"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></div>
-        <p>Спасибо за отзыв! Нам важно ваше мнение.</p>
-        <button class="button" type="button" data-review-close>Закрыть</button>
-      </div>
-    </div>
-  </div>
-
   <div class="modal" id="consultation-modal" hidden>
     <div class="modal-backdrop" id="modal-backdrop"></div>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-subtitle">
@@ -1909,7 +1792,7 @@
       const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
       const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-      const validTabs = ["home", "about", "how", "commission", "projects"];
+      const validTabs = ["home", "about", "how", "commission"];
       const initialHash = window.location.hash.slice(1);
       let requestedTab = validTabs.includes(initialHash) ? initialHash : "home";
       let currentTab = "home";
@@ -2680,7 +2563,7 @@
 
       /* ===== МОБИЛЬНОЕ МЕНЮ ===== */
       function syncScrollLock() {
-        body.classList.toggle("no-scroll", drawer.classList.contains("is-open") || !modal.hidden || !$("#review-modal").hidden);
+        body.classList.toggle("no-scroll", drawer.classList.contains("is-open") || !modal.hidden);
       }
       function openDrawer() {
         drawer.classList.add("is-open");
@@ -2917,97 +2800,6 @@
         });
       }
 
-      /* ===== ОТЗЫВЫ ===== */
-      const reviewModal = $("#review-modal");
-      const reviewForm = $("#review-form");
-      const reviewSubmit = $("#submit-review");
-      const reviewSuccess = $("#review-success");
-      const reviewTimers = [];
-      let reviewLastFocused = null;
-      // Здесь подключается реальная отправка (например, fetch на ваш сервер или сервис форм)
-      function sendReview(data) {
-        return new Promise((resolve) => setTimeout(resolve, reducedMotion.matches ? 50 : 1000, data));
-      }
-      function openReview() {
-        closeDrawer(false);
-        reviewLastFocused = document.activeElement;
-        reviewTimers.splice(0).forEach((timer) => clearTimeout(timer));
-        reviewForm.reset();
-        ["review-name", "review-text"].forEach((id) => clearFieldError(id, `${id}-field`, `${id}-error`));
-        $("#review-rating-field").classList.remove("has-error");
-        $("#review-rating-error").textContent = "";
-        reviewForm.hidden = false;
-        reviewSuccess.hidden = true;
-        reviewSubmit.disabled = false;
-        reviewSubmit.classList.remove("is-loading", "is-success");
-        reviewModal.hidden = false;
-        reviewModal.classList.remove("is-open");
-        syncScrollLock();
-        requestAnimationFrame(() => requestAnimationFrame(() => reviewModal.classList.add("is-open")));
-        window.setTimeout(() => $("#review-name").focus(), reducedMotion.matches ? 0 : 320);
-      }
-      function closeReview() {
-        if (reviewModal.hidden) return;
-        reviewTimers.splice(0).forEach((timer) => clearTimeout(timer));
-        reviewModal.classList.remove("is-open");
-        window.setTimeout(() => {
-          reviewModal.hidden = true;
-          syncScrollLock();
-          if (reviewLastFocused && document.contains(reviewLastFocused)) reviewLastFocused.focus();
-        }, reducedMotion.matches ? 0 : 300);
-      }
-      $$("[data-open-review]").forEach((button) => button.addEventListener("click", (event) => {
-        event.preventDefault();
-        if (introDone) openReview();
-      }));
-      $$("[data-review-close]").forEach((button) => button.addEventListener("click", closeReview));
-      $("#review-name").addEventListener("input", () => clearFieldError("review-name", "review-name-field", "review-name-error"));
-      $("#review-text").addEventListener("input", () => clearFieldError("review-text", "review-text-field", "review-text-error"));
-      $$('input[name="rating"]').forEach((radio) => radio.addEventListener("change", () => {
-        $("#review-rating-field").classList.remove("has-error");
-        $("#review-rating-error").textContent = "";
-      }));
-      reviewForm.addEventListener("submit", async (event) => {
-        event.preventDefault();
-        const name = $("#review-name").value.trim();
-        const text = $("#review-text").value.trim();
-        const rating = $('input[name="rating"]:checked');
-        let firstInvalid = null;
-        if (!name) {
-          setFieldError("review-name", "review-name-field", "review-name-error", "Пожалуйста, укажите имя");
-          firstInvalid = firstInvalid || $("#review-name");
-        }
-        if (!rating) {
-          $("#review-rating-field").classList.add("has-error");
-          $("#review-rating-error").textContent = "Пожалуйста, поставьте оценку";
-          firstInvalid = firstInvalid || $("#rate-5");
-        }
-        if (text.length < 10) {
-          setFieldError("review-text", "review-text-field", "review-text-error", "Напишите, пожалуйста, хотя бы пару слов (от 10 символов)");
-          firstInvalid = firstInvalid || $("#review-text");
-        }
-        if (firstInvalid) {
-          firstInvalid.focus();
-          return;
-        }
-        reviewSubmit.disabled = true;
-        reviewSubmit.classList.add("is-loading");
-        await sendReview({ name, rating: Number(rating.value), text });
-        if (reviewModal.hidden) return;
-        reviewSubmit.classList.remove("is-loading");
-        reviewSubmit.classList.add("is-success");
-        reviewTimers.push(window.setTimeout(async () => {
-          if (!reducedMotion.matches) {
-            await reviewForm.animate([{ opacity: 1, transform: "translateY(0)" }, { opacity: 0, transform: "translateY(-10px)" }], { duration: 250, fill: "forwards" }).finished.catch(() => {});
-          }
-          reviewForm.hidden = true;
-          reviewForm.getAnimations().forEach((animation) => animation.cancel());
-          reviewSuccess.hidden = false;
-          reviewSuccess.animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: reducedMotion.matches ? 1 : 350, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
-          $("button[data-review-close]", reviewSuccess).focus();
-        }, reducedMotion.matches ? 50 : 450));
-      });
-
       function trapFocus(container, event) {
         if (event.key !== "Tab") return;
         const focusable = $$('a[href], button:not([disabled]), input, textarea, [tabindex]:not([tabindex="-1"])', container)
@@ -3026,12 +2818,10 @@
       document.addEventListener("keydown", (event) => {
         if (!introDone) return;
         if (event.key === "Escape") {
-          if (!reviewModal.hidden) closeReview();
-          else if (!modal.hidden) closeModal();
+          if (!modal.hidden) closeModal();
           else if (drawer.classList.contains("is-open")) closeDrawer();
         }
-        if (!reviewModal.hidden) trapFocus($(".modal-card", reviewModal), event);
-        else if (!modal.hidden) trapFocus($(".modal-card", modal), event);
+        if (!modal.hidden) trapFocus($(".modal-card", modal), event);
         else if (drawer.classList.contains("is-open")) trapFocus(drawer, event);
       });
 
