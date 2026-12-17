@@ -278,6 +278,8 @@
     .drawer.is-open .drawer-nav .nav-link:nth-child(3) { transition-delay: 0.18s; }
     .drawer.is-open .drawer-nav .nav-link:nth-child(4) { transition-delay: 0.23s; }
     .drawer.is-open .drawer-nav .nav-link:nth-child(5) { transition-delay: 0.28s; }
+    .drawer.is-open .drawer-nav .nav-link:nth-child(6) { transition-delay: 0.33s; }
+    .drawer.is-open .drawer-nav .nav-link:nth-child(7) { transition-delay: 0.38s; }
 
     /* ===== ГЛАВНАЯ ===== */
     .tab-panel { min-height: calc(100dvh - var(--header-height)); }
@@ -410,7 +412,7 @@
 
     /* ===== КАЛЬКУЛЯТОР ===== */
     /* Калькулятор на главной */
-    .home-calc { position: relative; padding: calc(var(--header-height) + 56px) 0 96px; background: radial-gradient(ellipse at 50% 0%, rgba(20, 41, 77, 0.9), transparent 62%); }
+    .home-calc { position: relative; padding: 80px 0 96px; border-top: 1px solid rgba(212, 175, 55, 0.12); background: linear-gradient(180deg, rgba(18, 35, 63, 0.35), transparent 40%); }
     #calculator-section, #safety { scroll-margin-top: calc(var(--header-height) + 16px); }
     .calc-location { display: flex; margin-bottom: 28px; align-items: center; justify-content: center; gap: 8px; color: var(--color-gold); font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-align: center; text-transform: uppercase; }
     .calc-location .icon { width: 16px; height: 16px; }
@@ -700,7 +702,7 @@
       .tier { padding: 38px 22px 30px; }
       .tier-rate { font-size: 3.8rem; }
       .calculator { margin-top: 64px; padding: 40px; }
-      .home-calc { padding: calc(var(--header-height) + 80px) 0 140px; }
+      .home-calc { padding: 120px 0 140px; }
       .calc-footer { flex-direction: row; align-items: center; justify-content: space-between; gap: 32px; }
       .calc-note { max-width: 420px; text-align: left; }
       .location-note { margin-top: 56px; padding: 26px 32px; align-items: center; }
@@ -766,6 +768,8 @@
 
     /* ===== ГЛАВНАЯ: НОВЫЕ БЛОКИ ===== */
     #contact-section { scroll-margin-top: calc(var(--header-height) + 16px); }
+    /* Услуги — первый блок главной: отступ под шапку */
+    .home-section.home-services { padding-top: calc(var(--header-height) + 56px); background: radial-gradient(ellipse at 50% 0%, rgba(20, 41, 77, 0.9), transparent 62%); }
     .home-section { position: relative; padding: 84px 0; }
     .home-section .section-heading { margin-bottom: 0; }
 
@@ -866,6 +870,7 @@
     }
     @media (min-width: 768px) {
       .home-section { padding: 120px 0; }
+      .home-section.home-services { padding-top: calc(var(--header-height) + 80px); }
       .home-stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .home-stat { padding: 40px 16px; }
       .home-stat:nth-child(odd) { border-right: 0; }
@@ -919,6 +924,12 @@
       .section-subtitle { font-size: 1.5rem; }
       .benefit h4 { font-size: 1.6rem; }
       .faq-question { font-size: 1.45rem; }
+    }
+
+    /* Пунктов меню стало больше: на небольших ноутбуках чуть сжимаем расстояния */
+    @media (min-width: 1024px) and (max-width: 1199px) {
+      .desktop-nav { gap: 22px; }
+      .desktop-nav .nav-review { padding-left: 22px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -978,6 +989,7 @@
       </a>
       <nav class="desktop-nav" id="desktop-nav" aria-label="Основная навигация">
         <a class="nav-link" href="#home" data-tab-link="home" aria-current="page">Главная</a>
+        <a class="nav-link" href="#services-section" data-tab-link="home" data-scroll-to="services-section" data-nav-sub>Услуги</a>
         <a class="nav-link" href="#about" data-tab-link="about">О нас</a>
         <a class="nav-link" href="#how" data-tab-link="how">Как работаем</a>
         <a class="nav-link" href="#commission" data-tab-link="commission">Комиссия</a>
@@ -1007,6 +1019,7 @@
     <aside class="drawer-panel" aria-label="Мобильная навигация">
       <nav class="drawer-nav">
         <a class="nav-link" href="#home" data-tab-link="home" aria-current="page">Главная</a>
+        <a class="nav-link" href="#services-section" data-tab-link="home" data-scroll-to="services-section" data-nav-sub>Услуги</a>
         <a class="nav-link" href="#about" data-tab-link="about">О нас</a>
         <a class="nav-link" href="#how" data-tab-link="how">Как работаем</a>
         <a class="nav-link" href="#commission" data-tab-link="commission">Комиссия</a>
@@ -1020,77 +1033,6 @@
     <!-- ===== ВКЛАДКА «ГЛАВНАЯ» ===== -->
     <section class="tab-panel" id="home" data-tab="home" aria-labelledby="home-title">
       <h1 class="visually-hidden" id="home-title">Кварто — денежные переводы в Москве: наличные, лучшие курсы, комиссия от 1,5%</h1>
-
-      <!-- ===== КАЛЬКУЛЯТОР НА ГЛАВНОЙ ===== -->
-      <div class="home-calc" id="calculator-section">
-        <div class="container">
-          <header class="section-heading reveal">
-            <p class="section-kicker">Калькулятор</p>
-            <h2 id="calc-title">Рассчитайте перевод</h2>
-            <p class="section-subtitle">Введите сумму — ставка, комиссия и итог посчитаются сразу. Перевод оформляется при личной встрече в Москве.</p>
-            <div class="gold-line" aria-hidden="true"></div>
-          </header>
-
-          <div class="calculator reveal" id="calculator" aria-labelledby="calc-title">
-            <p class="calc-location"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg>Москва · личная встреча · принимаем наличные</p>
-            <label class="field-label" for="amount-input">Сумма перевода, $</label>
-            <div class="amount-field">
-              <input class="amount-input" id="amount-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="50 000" aria-describedby="amount-help">
-              <span class="amount-currency" aria-hidden="true">$</span>
-            </div>
-            <p class="field-hint" id="amount-help">Например: 25 000 или 25 000,50 · до 100 000 000 $</p>
-            <div class="amount-chips" role="group" aria-label="Быстрый выбор суммы">
-              <button class="amount-chip" type="button" data-amount="5000">5 000 $</button>
-              <button class="amount-chip" type="button" data-amount="10000">10 000 $</button>
-              <button class="amount-chip" type="button" data-amount="50000">50 000 $</button>
-              <button class="amount-chip" type="button" data-amount="100000">100 000 $</button>
-              <button class="amount-chip" type="button" data-amount="500000">500 000 $</button>
-            </div>
-            <div class="slider-block">
-              <div class="range-wrap">
-                <input class="amount-range" id="amount-range" type="range" min="0" max="1000000" step="1" value="500000" aria-label="Сумма перевода">
-              </div>
-              <div class="range-marks" aria-hidden="true">
-                <span class="range-mark"><span class="mark-full">0 $</span><span class="mark-short">0</span></span>
-                <span class="range-mark" id="mark-10000"><span class="mark-full">10 000 $</span><span class="mark-short">10 тыс.</span></span>
-                <span class="range-mark" id="mark-100000"><span class="mark-full">100 000 $</span><span class="mark-short">100 тыс.</span></span>
-                <span class="range-mark"><span class="mark-full">1 000 000 $</span><span class="mark-short">1 млн</span></span>
-              </div>
-            </div>
-            <div class="calc-results" id="calc-results">
-              <div class="result">
-                <span class="result-label">Ставка комиссии</span>
-                <strong class="result-value" id="result-rate">2,15%</strong>
-              </div>
-              <div class="result">
-                <span class="result-label">Комиссия</span>
-                <strong class="result-value" id="result-fee">1 075,00 $</strong>
-              </div>
-              <div class="result result-total">
-                <span class="result-label">Итого с комиссией</span>
-                <strong class="result-value" id="result-total">51 075,00 $</strong>
-              </div>
-            </div>
-            <p class="tier-hint" id="tier-hint"></p>
-            <p class="calc-prompt" id="calc-prompt" hidden>Введите сумму перевода</p>
-            <div class="calc-footer">
-              <p class="calc-note">Расчёт предварительный: окончательные условия вы подтверждаете лично на встрече в Москве. Принимаем наличные.</p>
-              <button class="button button-gold" type="button" data-open-consultation>Оформить перевод</button>
-            </div>
-            <span id="calc-announcement" aria-live="polite" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"></span>
-          </div>
-        </div>
-      </div>
-
-      <!-- ===== ЦИФРЫ ===== -->
-      <div class="home-stats" aria-label="Кварто в цифрах">
-        <div class="container home-stats-grid">
-          <div class="home-stat reveal"><strong class="home-stat-value" data-count="1000" data-suffix="+">1000+</strong><span class="home-stat-label">довольных клиентов</span></div>
-          <div class="home-stat reveal" data-delay="1"><strong class="home-stat-value" data-count="50" data-suffix="+">50+</strong><span class="home-stat-label">стран для переводов</span></div>
-          <div class="home-stat reveal" data-delay="2"><strong class="home-stat-value">от 1,5%</strong><span class="home-stat-label">комиссия на крупные суммы</span></div>
-          <div class="home-stat reveal" data-delay="3"><strong class="home-stat-value">Москва</strong><span class="home-stat-label">личная встреча и наличные</span></div>
-        </div>
-      </div>
 
       <!-- ===== УСЛУГИ ===== -->
       <div class="home-section home-services" id="services-section">
@@ -1186,6 +1128,78 @@
         </div>
       </div>
 
+
+
+      <!-- ===== КАЛЬКУЛЯТОР НА ГЛАВНОЙ ===== -->
+      <div class="home-calc" id="calculator-section">
+        <div class="container">
+          <header class="section-heading reveal">
+            <p class="section-kicker">Калькулятор</p>
+            <h2 id="calc-title">Рассчитайте перевод</h2>
+            <p class="section-subtitle">Введите сумму — ставка, комиссия и итог посчитаются сразу. Перевод оформляется при личной встрече в Москве.</p>
+            <div class="gold-line" aria-hidden="true"></div>
+          </header>
+
+          <div class="calculator reveal" id="calculator" aria-labelledby="calc-title">
+            <p class="calc-location"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg>Москва · личная встреча · принимаем наличные</p>
+            <label class="field-label" for="amount-input">Сумма перевода, $</label>
+            <div class="amount-field">
+              <input class="amount-input" id="amount-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="50 000" aria-describedby="amount-help">
+              <span class="amount-currency" aria-hidden="true">$</span>
+            </div>
+            <p class="field-hint" id="amount-help">Например: 25 000 или 25 000,50 · до 100 000 000 $</p>
+            <div class="amount-chips" role="group" aria-label="Быстрый выбор суммы">
+              <button class="amount-chip" type="button" data-amount="5000">5 000 $</button>
+              <button class="amount-chip" type="button" data-amount="10000">10 000 $</button>
+              <button class="amount-chip" type="button" data-amount="50000">50 000 $</button>
+              <button class="amount-chip" type="button" data-amount="100000">100 000 $</button>
+              <button class="amount-chip" type="button" data-amount="500000">500 000 $</button>
+            </div>
+            <div class="slider-block">
+              <div class="range-wrap">
+                <input class="amount-range" id="amount-range" type="range" min="0" max="1000000" step="1" value="500000" aria-label="Сумма перевода">
+              </div>
+              <div class="range-marks" aria-hidden="true">
+                <span class="range-mark"><span class="mark-full">0 $</span><span class="mark-short">0</span></span>
+                <span class="range-mark" id="mark-10000"><span class="mark-full">10 000 $</span><span class="mark-short">10 тыс.</span></span>
+                <span class="range-mark" id="mark-100000"><span class="mark-full">100 000 $</span><span class="mark-short">100 тыс.</span></span>
+                <span class="range-mark"><span class="mark-full">1 000 000 $</span><span class="mark-short">1 млн</span></span>
+              </div>
+            </div>
+            <div class="calc-results" id="calc-results">
+              <div class="result">
+                <span class="result-label">Ставка комиссии</span>
+                <strong class="result-value" id="result-rate">2,15%</strong>
+              </div>
+              <div class="result">
+                <span class="result-label">Комиссия</span>
+                <strong class="result-value" id="result-fee">1 075,00 $</strong>
+              </div>
+              <div class="result result-total">
+                <span class="result-label">Итого с комиссией</span>
+                <strong class="result-value" id="result-total">51 075,00 $</strong>
+              </div>
+            </div>
+            <p class="tier-hint" id="tier-hint"></p>
+            <p class="calc-prompt" id="calc-prompt" hidden>Введите сумму перевода</p>
+            <div class="calc-footer">
+              <p class="calc-note">Расчёт предварительный: окончательные условия вы подтверждаете лично на встрече в Москве. Принимаем наличные.</p>
+              <button class="button button-gold" type="button" data-open-consultation>Оформить перевод</button>
+            </div>
+            <span id="calc-announcement" aria-live="polite" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== ЦИФРЫ ===== -->
+      <div class="home-stats" aria-label="Кварто в цифрах">
+        <div class="container home-stats-grid">
+          <div class="home-stat reveal"><strong class="home-stat-value" data-count="1000" data-suffix="+">1000+</strong><span class="home-stat-label">довольных клиентов</span></div>
+          <div class="home-stat reveal" data-delay="1"><strong class="home-stat-value" data-count="50" data-suffix="+">50+</strong><span class="home-stat-label">стран для переводов</span></div>
+          <div class="home-stat reveal" data-delay="2"><strong class="home-stat-value">от 1,5%</strong><span class="home-stat-label">комиссия на крупные суммы</span></div>
+          <div class="home-stat reveal" data-delay="3"><strong class="home-stat-value">Москва</strong><span class="home-stat-label">личная встреча и наличные</span></div>
+        </div>
+      </div>
 
       <!-- ===== О НАС (КРАТКО) ===== -->
       <div class="home-section home-about">
@@ -1641,7 +1655,8 @@
         </div>
         <nav class="footer-nav" aria-label="Навигация в подвале">
           <a class="nav-link" href="#home" data-tab-link="home">Главная</a>
-          <a class="nav-link" href="#about" data-tab-link="about">О нас</a>
+          <a class="nav-link" href="#services-section" data-tab-link="home" data-scroll-to="services-section" data-nav-sub>Услуги</a>
+        <a class="nav-link" href="#about" data-tab-link="about">О нас</a>
           <a class="nav-link" href="#how" data-tab-link="how">Как работаем</a>
           <a class="nav-link" href="#commission" data-tab-link="commission">Комиссия</a>
           <a class="nav-link" href="#projects" data-tab-link="projects">Наши проекты</a>
@@ -2270,10 +2285,10 @@
       const desktopNav = $("#desktop-nav");
       function updateActiveLinks(tab) {
         $$('[data-tab-link]').forEach((link) => {
-          if (link.dataset.tabLink === tab) link.setAttribute("aria-current", "page");
+          if (link.dataset.tabLink === tab && !link.hasAttribute("data-nav-sub")) link.setAttribute("aria-current", "page");
           else link.removeAttribute("aria-current");
         });
-        const activeDesktopLink = $(`.desktop-nav [data-tab-link="${tab}"]`);
+        const activeDesktopLink = $(`.desktop-nav [data-tab-link="${tab}"]:not([data-nav-sub])`);
         if (activeDesktopLink) {
           const navRect = desktopNav.getBoundingClientRect();
           const linkRect = activeDesktopLink.getBoundingClientRect();
