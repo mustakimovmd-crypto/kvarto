@@ -172,6 +172,8 @@
     body.intro-active .site-footer { opacity: 0; }
     body.intro-active .hero-background { transform: scale(1.14); }
     body.intro-active .hero-title { opacity: 0; pointer-events: none; }
+    /* Надпись из заставки «приземляется» в логотип шапки */
+    body.intro-active:not(.title-landed) .site-header .brand-name { opacity: 0; }
     body.intro-active.show-background .hero-background { opacity: 1; transform: scale(1); }
     body.intro-active.show-header .site-header { opacity: 1; transform: translateY(0); pointer-events: auto; }
     body.intro-active.show-button .hero-actions,
@@ -408,7 +410,7 @@
 
     /* ===== КАЛЬКУЛЯТОР ===== */
     /* Калькулятор на главной */
-    .home-calc { position: relative; padding: 80px 0 96px; border-top: 1px solid rgba(212, 175, 55, 0.12); background: linear-gradient(180deg, rgba(18, 35, 63, 0.35), transparent 40%); }
+    .home-calc { position: relative; padding: calc(var(--header-height) + 56px) 0 96px; background: radial-gradient(ellipse at 50% 0%, rgba(20, 41, 77, 0.9), transparent 62%); }
     #calculator-section, #safety { scroll-margin-top: calc(var(--header-height) + 16px); }
     .calc-location { display: flex; margin-bottom: 28px; align-items: center; justify-content: center; gap: 8px; color: var(--color-gold); font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-align: center; text-transform: uppercase; }
     .calc-location .icon { width: 16px; height: 16px; }
@@ -698,7 +700,7 @@
       .tier { padding: 38px 22px 30px; }
       .tier-rate { font-size: 3.8rem; }
       .calculator { margin-top: 64px; padding: 40px; }
-      .home-calc { padding: 120px 0 140px; }
+      .home-calc { padding: calc(var(--header-height) + 80px) 0 140px; }
       .calc-footer { flex-direction: row; align-items: center; justify-content: space-between; gap: 32px; }
       .calc-note { max-width: 420px; text-align: left; }
       .location-note { margin-top: 56px; padding: 26px 32px; align-items: center; }
@@ -1016,30 +1018,68 @@
 
   <main id="main-content">
     <!-- ===== ВКЛАДКА «ГЛАВНАЯ» ===== -->
-    <section class="tab-panel" id="home" data-tab="home" aria-labelledby="hero-title">
-      <div class="hero" id="hero">
-      <div class="hero-background" aria-hidden="true">
-        <div class="hero-gradient-shift"></div>
-        <div class="ambient-glow"></div>
-        <div class="ambient-glow"></div>
-        <div class="ambient-glow"></div>
-        <div id="particles"></div>
-      </div>
-      <div class="hero-content">
-        <h1 class="hero-title" id="hero-title" data-text="Кварто">Кварто</h1>
-        <div class="hero-slogan-wrap">
-          <p class="hero-slogan" aria-label="Ваши переводы — наша забота"><span id="typed-slogan" aria-hidden="true">Ваши переводы — наша забота</span></p>
+    <section class="tab-panel" id="home" data-tab="home" aria-labelledby="home-title">
+      <h1 class="visually-hidden" id="home-title">Кварто — денежные переводы в Москве: наличные, лучшие курсы, комиссия от 1,5%</h1>
+
+      <!-- ===== КАЛЬКУЛЯТОР НА ГЛАВНОЙ ===== -->
+      <div class="home-calc" id="calculator-section">
+        <div class="container">
+          <header class="section-heading reveal">
+            <p class="section-kicker">Калькулятор</p>
+            <h2 id="calc-title">Рассчитайте перевод</h2>
+            <p class="section-subtitle">Введите сумму — ставка, комиссия и итог посчитаются сразу. Перевод оформляется при личной встрече в Москве.</p>
+            <div class="gold-line" aria-hidden="true"></div>
+          </header>
+
+          <div class="calculator reveal" id="calculator" aria-labelledby="calc-title">
+            <p class="calc-location"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg>Москва · личная встреча · принимаем наличные</p>
+            <label class="field-label" for="amount-input">Сумма перевода, $</label>
+            <div class="amount-field">
+              <input class="amount-input" id="amount-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="50 000" aria-describedby="amount-help">
+              <span class="amount-currency" aria-hidden="true">$</span>
+            </div>
+            <p class="field-hint" id="amount-help">Например: 25 000 или 25 000,50 · до 100 000 000 $</p>
+            <div class="amount-chips" role="group" aria-label="Быстрый выбор суммы">
+              <button class="amount-chip" type="button" data-amount="5000">5 000 $</button>
+              <button class="amount-chip" type="button" data-amount="10000">10 000 $</button>
+              <button class="amount-chip" type="button" data-amount="50000">50 000 $</button>
+              <button class="amount-chip" type="button" data-amount="100000">100 000 $</button>
+              <button class="amount-chip" type="button" data-amount="500000">500 000 $</button>
+            </div>
+            <div class="slider-block">
+              <div class="range-wrap">
+                <input class="amount-range" id="amount-range" type="range" min="0" max="1000000" step="1" value="500000" aria-label="Сумма перевода">
+              </div>
+              <div class="range-marks" aria-hidden="true">
+                <span class="range-mark"><span class="mark-full">0 $</span><span class="mark-short">0</span></span>
+                <span class="range-mark" id="mark-10000"><span class="mark-full">10 000 $</span><span class="mark-short">10 тыс.</span></span>
+                <span class="range-mark" id="mark-100000"><span class="mark-full">100 000 $</span><span class="mark-short">100 тыс.</span></span>
+                <span class="range-mark"><span class="mark-full">1 000 000 $</span><span class="mark-short">1 млн</span></span>
+              </div>
+            </div>
+            <div class="calc-results" id="calc-results">
+              <div class="result">
+                <span class="result-label">Ставка комиссии</span>
+                <strong class="result-value" id="result-rate">2,15%</strong>
+              </div>
+              <div class="result">
+                <span class="result-label">Комиссия</span>
+                <strong class="result-value" id="result-fee">1 075,00 $</strong>
+              </div>
+              <div class="result result-total">
+                <span class="result-label">Итого с комиссией</span>
+                <strong class="result-value" id="result-total">51 075,00 $</strong>
+              </div>
+            </div>
+            <p class="tier-hint" id="tier-hint"></p>
+            <p class="calc-prompt" id="calc-prompt" hidden>Введите сумму перевода</p>
+            <div class="calc-footer">
+              <p class="calc-note">Расчёт предварительный: окончательные условия вы подтверждаете лично на встрече в Москве. Принимаем наличные.</p>
+              <button class="button button-gold" type="button" data-open-consultation>Оформить перевод</button>
+            </div>
+            <span id="calc-announcement" aria-live="polite" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"></span>
+          </div>
         </div>
-        <!-- Короткое описание компании на главной -->
-        <p class="hero-description">Денежные переводы для частных клиентов и компаний более чем в 50 стран. Принимаем наличные и предлагаем самые лучшие курсы, комиссия известна заранее — от 1,5%. Перевод оформляется лично, на встрече в Москве.</p>
-        <div class="hero-actions">
-          <a class="button button-gold" href="#calculator-section" data-scroll-calc>Рассчитать перевод</a>
-          <a class="button" href="#about" data-tab-link="about">Узнать больше</a>
-        </div>
-      </div>
-      <button class="hero-arrow" id="hero-arrow" type="button" aria-label="Перейти к калькулятору" data-scroll-calc>
-        <span class="scroll-line" aria-hidden="true"></span>
-      </button>
       </div>
 
       <!-- ===== ЦИФРЫ ===== -->
@@ -1146,66 +1186,6 @@
         </div>
       </div>
 
-      <!-- ===== КАЛЬКУЛЯТОР НА ГЛАВНОЙ ===== -->
-      <div class="home-calc" id="calculator-section">
-        <div class="container">
-          <header class="section-heading reveal">
-            <p class="section-kicker">Калькулятор</p>
-            <h2 id="calc-title">Рассчитайте перевод</h2>
-            <p class="section-subtitle">Введите сумму — ставка, комиссия и итог посчитаются сразу. Перевод оформляется при личной встрече в Москве.</p>
-            <div class="gold-line" aria-hidden="true"></div>
-          </header>
-
-          <div class="calculator reveal" id="calculator" aria-labelledby="calc-title">
-            <p class="calc-location"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg>Москва · личная встреча · принимаем наличные</p>
-            <label class="field-label" for="amount-input">Сумма перевода, $</label>
-            <div class="amount-field">
-              <input class="amount-input" id="amount-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="50 000" aria-describedby="amount-help">
-              <span class="amount-currency" aria-hidden="true">$</span>
-            </div>
-            <p class="field-hint" id="amount-help">Например: 25 000 или 25 000,50 · до 100 000 000 $</p>
-            <div class="amount-chips" role="group" aria-label="Быстрый выбор суммы">
-              <button class="amount-chip" type="button" data-amount="5000">5 000 $</button>
-              <button class="amount-chip" type="button" data-amount="10000">10 000 $</button>
-              <button class="amount-chip" type="button" data-amount="50000">50 000 $</button>
-              <button class="amount-chip" type="button" data-amount="100000">100 000 $</button>
-              <button class="amount-chip" type="button" data-amount="500000">500 000 $</button>
-            </div>
-            <div class="slider-block">
-              <div class="range-wrap">
-                <input class="amount-range" id="amount-range" type="range" min="0" max="1000000" step="1" value="500000" aria-label="Сумма перевода">
-              </div>
-              <div class="range-marks" aria-hidden="true">
-                <span class="range-mark"><span class="mark-full">0 $</span><span class="mark-short">0</span></span>
-                <span class="range-mark" id="mark-10000"><span class="mark-full">10 000 $</span><span class="mark-short">10 тыс.</span></span>
-                <span class="range-mark" id="mark-100000"><span class="mark-full">100 000 $</span><span class="mark-short">100 тыс.</span></span>
-                <span class="range-mark"><span class="mark-full">1 000 000 $</span><span class="mark-short">1 млн</span></span>
-              </div>
-            </div>
-            <div class="calc-results" id="calc-results">
-              <div class="result">
-                <span class="result-label">Ставка комиссии</span>
-                <strong class="result-value" id="result-rate">2,15%</strong>
-              </div>
-              <div class="result">
-                <span class="result-label">Комиссия</span>
-                <strong class="result-value" id="result-fee">1 075,00 $</strong>
-              </div>
-              <div class="result result-total">
-                <span class="result-label">Итого с комиссией</span>
-                <strong class="result-value" id="result-total">51 075,00 $</strong>
-              </div>
-            </div>
-            <p class="tier-hint" id="tier-hint"></p>
-            <p class="calc-prompt" id="calc-prompt" hidden>Введите сумму перевода</p>
-            <div class="calc-footer">
-              <p class="calc-note">Расчёт предварительный: окончательные условия вы подтверждаете лично на встрече в Москве. Принимаем наличные.</p>
-              <button class="button button-gold" type="button" data-open-consultation>Оформить перевод</button>
-            </div>
-            <span id="calc-announcement" aria-live="polite" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"></span>
-          </div>
-        </div>
-      </div>
 
       <!-- ===== О НАС (КРАТКО) ===== -->
       <div class="home-section home-about">
@@ -1837,13 +1817,13 @@
 
       const body = document.body;
       const header = $("#site-header");
-      const heroTitle = $("#hero-title");
+      const heroTitle = $("#site-header .brand-name"); // сюда «приземляется» надпись из заставки
       const introScreen = $("#intro-screen");
       const typedSlogan = $("#typed-slogan");
       const introStage = $("#intro-stage");
       const introWord = $("#intro-word");
       const SLOGAN = "Ваши переводы — наша забота";
-      const INTRO_WORD = heroTitle.dataset.text;
+      const INTRO_WORD = heroTitle.textContent.trim();
       const drawer = $("#drawer");
       const menuToggle = $("#menu-toggle");
       const modal = $("#consultation-modal");
@@ -1859,7 +1839,7 @@
       buildSlogan();
 
       /* ===== ЧАСТИЦЫ И ЭФФЕКТ ГЛУБИНЫ ===== */
-      const particlesRoot = $("#particles");
+      const particlesRoot = $("#particles") || document.createElement("div"); // первого экрана больше нет
       const particleLayers = [0.7, 1.25, 1.9].map((depth) => {
         const layer = document.createElement("div");
         layer.className = "particle-layer";
@@ -2382,6 +2362,7 @@
 
       /* ===== ПОЯВЛЕНИЕ СЛОГАНА ПО СЛОВАМ ===== */
       function buildSlogan() {
+        if (!typedSlogan) return;
         typedSlogan.textContent = "";
         const words = SLOGAN.split(" ");
         words.forEach((word, index) => {
@@ -2394,6 +2375,7 @@
       }
       function revealSlogan() {
         sloganRevealed = true;
+        if (!typedSlogan) return;
         const words = $$(".slogan-word", typedSlogan);
         words.forEach((word) => word.classList.remove("is-in"));
         void typedSlogan.offsetWidth;
@@ -2436,10 +2418,12 @@
       function buildIntroWord(fontSize, ratio) {
         introWord.textContent = "";
         introWord.style.fontSize = `${fontSize}px`;
+        const targetStyle = getComputedStyle(heroTitle);
+        introWord.style.letterSpacing = `${Number.parseFloat(targetStyle.letterSpacing) / Number.parseFloat(targetStyle.fontSize) || 0}em`;
         const halo = document.createElement("span");
         halo.className = "intro-halo";
         halo.textContent = INTRO_WORD;
-        halo.style.filter = `blur(${18 * ratio}px)`;
+        halo.style.filter = `blur(${Math.round(fontSize * 0.12)}px)`;
         introWord.appendChild(halo);
         const letters = Array.from(INTRO_WORD).map((char) => {
           const letter = document.createElement("span");
@@ -2498,7 +2482,9 @@
 
         const viewportWidth = document.documentElement.clientWidth;
         const viewportHeight = document.documentElement.clientHeight;
-        const target = heroTitle.getBoundingClientRect();
+        const headerShift = new DOMMatrixReadOnly(getComputedStyle(header).transform === "none" ? undefined : getComputedStyle(header).transform).m42;
+        const rect = heroTitle.getBoundingClientRect();
+        const target = { left: rect.left, top: rect.top - headerShift, width: rect.width, height: rect.height };
         const baseSize = Number.parseFloat(getComputedStyle(heroTitle).fontSize);
         const ratio = Math.max(1, Math.min((viewportWidth * 0.86) / target.width, (viewportHeight * 0.62) / target.height));
         const { halo, letters } = buildIntroWord(baseSize * ratio, ratio);
