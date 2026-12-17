@@ -583,9 +583,6 @@
     .footer-legal { padding: 26px 0; border-top: 1px solid rgba(168, 178, 193, 0.13); }
     .footer-disclaimer { max-width: 900px; color: rgba(168, 178, 193, 0.8); font-size: 12px; line-height: 1.7; }
     .footer-disclaimer strong { color: var(--color-muted); font-weight: 600; }
-    .legal-links { display: flex; margin-top: 16px; flex-wrap: wrap; gap: 6px 24px; }
-    .legal-links a { display: inline-flex; min-height: 36px; align-items: center; color: var(--color-muted); font-size: 12px; text-decoration: underline; text-decoration-color: rgba(212, 175, 55, 0.4); text-underline-offset: 4px; transition: color 0.3s, text-decoration-color 0.3s; }
-    .legal-links a:hover { color: var(--color-gold); text-decoration-color: var(--color-gold); }
     .copyright { padding: 0 0 26px; color: var(--color-muted); font-size: 12px; text-align: center; }
     .back-to-top { position: fixed; z-index: 40; right: 20px; bottom: calc(92px + env(safe-area-inset-bottom)); display: grid; width: 52px; height: 52px; border: 0; border-radius: 50%; opacity: 0; color: var(--color-bg); background: var(--color-gold); box-shadow: 0 10px 30px rgba(212, 175, 55, 0.25); transform: translateY(18px) scale(0.9); pointer-events: none; place-items: center; transition: opacity 0.3s, transform 0.3s var(--ease-main), background-color 0.3s; }
     .back-to-top.is-visible { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
@@ -706,7 +703,6 @@
       .faq-question { padding: 24px 30px; font-size: 1.08rem; }
       .faq-answer p { padding: 0 30px 26px; }
       .footer-legal { display: flex; align-items: flex-start; justify-content: space-between; gap: 48px; }
-      .legal-links { margin-top: 0; flex: 0 0 auto; flex-direction: column; align-items: flex-end; gap: 0; }
       .footer-main { padding: 38px 0; flex-direction: row; justify-content: space-between; }
       .footer-brand { text-align: left; }
       .footer-brand .brand { justify-content: flex-start; }
@@ -1692,15 +1688,10 @@
           <a class="nav-link" href="#commission" data-tab-link="commission">Комиссия</a>
         </nav>
       </div>
-      <!-- Юридический блок. Документы лежат рядом: privacy.html, terms.html, security.html.
-           Перед публикацией заполните в них реквизиты и проверьте тексты с юристом. -->
+      <!-- Юридический блок. Ссылки на privacy.html, terms.html, security.html из подвала убраны;
+           на политику конфиденциальности ссылаются формы (согласие на обработку данных). -->
       <div class="footer-legal">
         <p class="footer-disclaimer"><strong>Важная информация.</strong> Услуги оказываются только в Москве при личной встрече; принимаем наличные. Курсы в бегущей строке носят справочный характер, окончательный курс фиксируется на встрече. Информация на сайте носит ознакомительный характер и не является публичной офертой. Точные условия перевода — сумма, комиссия, сроки и получатель — согласовываются с клиентом индивидуально до начала операции.</p>
-        <nav class="legal-links" aria-label="Документы">
-          <a href="privacy.html">Политика конфиденциальности</a>
-          <a href="terms.html">Правила обслуживания</a>
-          <a href="security.html">Безопасность</a>
-        </nav>
       </div>
       <p class="copyright">© Кварто, 2026. Все права защищены.</p>
     </div>
