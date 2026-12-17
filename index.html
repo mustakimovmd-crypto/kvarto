@@ -402,6 +402,8 @@
     .tier-connector::after { content: ""; position: absolute; top: -4px; right: 0; width: 8px; height: 8px; border-top: 2px solid var(--color-gold); border-right: 2px solid var(--color-gold); transform: rotate(45deg); }
     .tier-connector span { position: absolute; right: 0; bottom: 10px; left: 0; color: var(--color-muted); font-size: 12px; text-align: center; }
     .tiers-grid { display: grid; gap: 24px; }
+    @media (min-width: 640px) { .tiers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .tiers-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; } }
     .tier { position: relative; height: 100%; padding: 32px 24px 28px; border: 1px solid rgba(212, 175, 55, 0.18); border-radius: 16px; background: var(--color-card); text-align: center; transition: opacity 0.4s, transform 0.4s var(--ease-main), border-color 0.4s, box-shadow 0.4s; }
     .tier.is-active { z-index: 2; border-color: var(--color-gold); opacity: 1; transform: scale(1.05); box-shadow: 0 14px 42px rgba(212, 175, 55, 0.2); }
     .tier.is-dim { opacity: 0.5; }
@@ -682,7 +684,7 @@
       .hero-description { font-size: 16.5px; }
       .hero-content { padding-bottom: 100px; }
       .hero-arrow { bottom: 24px; }
-      .values-grid, .projects-grid, .tiers-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .values-grid, .projects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .values-block, .stats-band { margin-top: 88px; }
       .about-copy { margin-top: 56px; }
       .stats-band { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 18px 28px; }
@@ -1208,7 +1210,7 @@
               <div class="service-body">
                 <p class="service-kicker">Крупные суммы</p>
                 <h3>Конфиденциальные крупные переводы</h3>
-                <p>Для переводов свыше 100 000 $ — минимальная ставка 1,5% и личный специалист, который сопровождает операцию от заявки до подтверждения.</p>
+                <p>Свыше 100 000 $ — ставка 1,8%, свыше 1 000 000 $ — минимальная 1,5%. Личный специалист, который сопровождает операцию от заявки до подтверждения.</p>
                 <button class="service-link" type="button" data-open-consultation>Обсудить приватно <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></button>
               </div>
             </article>
@@ -1505,7 +1507,7 @@
               <div class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-percent"></use></svg></div>
               <div>
                 <h4>Чем крупнее перевод, тем ниже процент</h4>
-                <p>Ставка снижается автоматически: с 2,8% для небольших сумм до 1,5% для переводов свыше 100 000 $.</p>
+                <p>Ставка снижается автоматически: с 2,8% для небольших сумм до 1,5% для переводов свыше 1 000 000 $.</p>
               </div>
             </article>
             <article class="benefit reveal" data-delay="2">
@@ -1603,7 +1605,7 @@
           <div class="faq-list" aria-labelledby="faq-title">
             <div class="faq-item reveal">
               <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">Как рассчитывается комиссия?<span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#icon-plus"></use></svg></span></button></h3>
-              <div class="faq-answer" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p>Ставка зависит от суммы перевода: 2,8% — до 10 000 $ включительно, 2,15% — свыше 10 000 до 100 000 $, 1,5% — свыше 100 000 $. Точную комиссию и итог покажет калькулятор на главной странице.</p></div></div>
+              <div class="faq-answer" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p>Ставка зависит от суммы перевода: 2,8% — до 10 000 $ включительно, 2,15% — свыше 10 000 до 100 000 $, 1,8% — свыше 100 000 до 1 000 000 $, 1,5% — свыше 1 000 000 $. Точную комиссию и итог покажет калькулятор на главной странице.</p></div></div>
             </div>
             <div class="faq-item reveal" data-delay="1">
               <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a7" id="faq-q7">Можно ли оплатить перевод наличными?<span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#icon-plus"></use></svg></span></button></h3>
@@ -1662,8 +1664,13 @@
               <div class="tier-track" aria-hidden="true"><div class="tier-bar" style="--bar-width:76.7857%"></div></div>
             </article>
             <article class="tier reveal" data-tier="2" data-delay="2">
+              <strong class="tier-rate">1,8%</strong>
+              <p class="tier-range">свыше 100 000 до 1 000 000 $</p>
+              <div class="tier-track" aria-hidden="true"><div class="tier-bar" style="--bar-width:64.2857%"></div></div>
+            </article>
+            <article class="tier reveal" data-tier="3" data-delay="3">
               <strong class="tier-rate">1,5%</strong>
-              <p class="tier-range">свыше 100 000 $</p>
+              <p class="tier-range">свыше 1 000 000 $</p>
               <div class="tier-track" aria-hidden="true"><div class="tier-bar" style="--bar-width:53.5714%"></div></div>
             </article>
           </div>
@@ -2122,10 +2129,11 @@
 
       /* ===== КАЛЬКУЛЯТОР КОМИССИИ =====
          Тарифы: верхняя граница включительно — 10 000 $ считаются по 2,8%,
-         100 000 $ — по 2,15%, всё что выше 100 000 $ (в том числе от 1 000 000 $) — по 1,5%. */
+         100 000 $ — по 2,15%, 1 000 000 $ — по 1,8%, всё что выше 1 000 000 $ — по 1,5%. */
       const TIERS = [
         { limit: 10000, rate: 2.8 },
         { limit: 100000, rate: 2.15 },
+        { limit: 1000000, rate: 1.8 },
         { limit: Infinity, rate: 1.5 }
       ];
       const MAX_AMOUNT = 100000000;          // максимум в поле ввода
