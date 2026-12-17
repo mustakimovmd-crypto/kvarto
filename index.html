@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0A1628">
-  <meta name="description" content="Кварто — принимаем наличные евро, рубли, доллары и дирхамы ОАЭ и конвертируем в USDT по самым лучшим курсам. Денежные переводы, комиссия от 1,5%. Москва, личная встреча.">
+  <meta name="description" content="Кварто — принимаем только наличные: евро, рубли, доллары и дирхамы ОАЭ, конвертируем в USDT по самым лучшим курсам. Денежные переводы, комиссия от 1,5%. Москва, личная встреча.">
   <title>Кварто — денежные переводы</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230A1628'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%23D4AF37' stroke-width='2'/%3E%3Cpath d='M22 16v32M43 16 25 32l19 16' fill='none' stroke='%23D4AF37' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -757,6 +757,8 @@
     /* ===== НАЛИЧНЫЕ → USDT (первый блок главной) ===== */
     .home-section.home-usdt { padding-top: calc(var(--header-height) + 56px); overflow: hidden; background: radial-gradient(ellipse at 70% 10%, rgba(212, 175, 55, 0.08), transparent 45%), radial-gradient(ellipse at 50% 0%, rgba(20, 41, 77, 0.95), transparent 65%); }
     .usdt-stage { display: grid; margin-top: 52px; align-items: center; gap: 8px; }
+    .cash-only-badge { display: inline-flex; margin: 0 0 22px; padding: 8px 18px; align-items: center; gap: 10px; border: 1px solid rgba(212, 175, 55, 0.55); border-radius: 999px; color: var(--color-gold-light); background: rgba(212, 175, 55, 0.08); font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
+    .cash-only-badge .icon { width: 18px; height: 18px; color: var(--color-gold); }
     .cash-grid { display: grid; margin: 0; padding: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; list-style: none; }
     .cash-card { position: relative; overflow: hidden; padding: 22px 18px 20px; border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 18px; background: linear-gradient(160deg, rgba(25, 48, 88, 0.95), rgba(11, 24, 46, 0.95)); box-shadow: 0 14px 40px rgba(5, 12, 24, 0.3); }
     .cash-card.is-visible { transition: opacity 1.2s var(--ease-expo), filter 1.2s var(--ease-expo), transform 0.6s var(--ease-expo), border-color 0.4s, box-shadow 0.4s; }
@@ -1032,10 +1034,9 @@
     <div class="rate-ticker" id="rate-ticker" role="region" aria-label="Курсы валют Кварто">
       <div class="rate-track" id="rate-track">
         <div class="rate-group">
-          <span class="rate-item rate-highlight">Принимаем наличные</span>
-          <span class="rate-item">EUR · RUB · USD · AED → USDT</span>
+          <span class="rate-item rate-highlight">Принимаем только наличные</span>
+          <span class="rate-item">USD · EUR · AED · RUB → USDT</span>
           <span class="rate-item rate-highlight">Самые лучшие курсы</span>
-          <span class="rate-item">Курсы обновляются ежедневно</span>
         </div>
       </div>
     </div>
@@ -1064,8 +1065,9 @@
       <div class="home-section home-usdt" id="usdt-section">
         <div class="container">
           <header class="section-heading reveal">
+            <p class="cash-only-badge"><svg class="icon" aria-hidden="true"><use href="#icon-cash"></use></svg>Только наличные</p>
             <h2 id="usdt-title">Наличные&nbsp;— в&nbsp;USDT</h2>
-            <p class="section-subtitle">Принимаем четыре валюты наличными и конвертируем их в USDT по самым лучшим курсам — на личной встрече в Москве.</p>
+            <p class="section-subtitle">Работаем только с наличными: принимаем четыре валюты и конвертируем их в USDT по самым лучшим курсам — на личной встрече в Москве.</p>
             <div class="gold-line" aria-hidden="true"></div>
           </header>
           <div class="usdt-stage">
@@ -1092,7 +1094,7 @@
             </div>
           </div>
           <ul class="usdt-points">
-            <li class="reveal"><span class="why-icon"><svg class="icon" aria-hidden="true"><use href="#icon-cash"></use></svg></span><div><strong>Четыре валюты</strong><span>Евро, рубли, доллары и дирхамы ОАЭ — наличными</span></div></li>
+            <li class="reveal"><span class="why-icon"><svg class="icon" aria-hidden="true"><use href="#icon-cash"></use></svg></span><div><strong>Четыре валюты</strong><span>Евро, рубли, доллары и дирхамы ОАЭ — только наличными</span></div></li>
             <li class="reveal" data-delay="1"><span class="why-icon"><svg class="icon" aria-hidden="true"><use href="#icon-trend"></use></svg></span><div><strong>Самые лучшие курсы</strong><span>Курс и итоговую сумму в USDT сообщаем заранее</span></div></li>
             <li class="reveal" data-delay="2"><span class="why-icon"><svg class="icon" aria-hidden="true"><use href="#icon-meeting"></use></svg></span><div><strong>Лично в Москве</strong><span>Пересчитываем наличные при вас на встрече</span></div></li>
           </ul>
@@ -1136,7 +1138,7 @@
               <div class="service-body">
                 <p class="service-kicker">Частным лицам</p>
                 <h3>Переводы родным и близким</h3>
-                <p>Отправьте деньги семье, друзьям или себе за рубеж — более чем в 50 стран. Оплатить можно наличными прямо на встрече.</p>
+                <p>Отправьте деньги семье, друзьям или себе за рубеж — более чем в 50 стран. Оплата — только наличными, прямо на встрече.</p>
                 <a class="service-link" href="#calculator-section" data-scroll-calc>Рассчитать перевод <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
               </div>
             </article>
@@ -1209,7 +1211,7 @@
           </header>
 
           <div class="calculator reveal" id="calculator" aria-labelledby="calc-title">
-            <p class="calc-location"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg>Москва · личная встреча · принимаем наличные</p>
+            <p class="calc-location"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg>Москва · личная встреча · только наличные</p>
             <label class="field-label" for="amount-input">Сумма перевода, $</label>
             <div class="amount-field">
               <input class="amount-input" id="amount-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="50 000" aria-describedby="amount-help">
@@ -1251,7 +1253,7 @@
             <p class="tier-hint" id="tier-hint"></p>
             <p class="calc-prompt" id="calc-prompt" hidden>Введите сумму перевода</p>
             <div class="calc-footer">
-              <p class="calc-note">Расчёт предварительный: окончательные условия вы подтверждаете лично на встрече в Москве. Принимаем наличные.</p>
+              <p class="calc-note">Расчёт предварительный: окончательные условия вы подтверждаете лично на встрече в Москве. Принимаем только наличные.</p>
               <button class="button button-gold" type="button" data-open-consultation>Оформить перевод</button>
             </div>
             <span id="calc-announcement" aria-live="polite" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"></span>
@@ -1265,7 +1267,7 @@
           <div class="home-stat reveal"><strong class="home-stat-value" data-count="1000" data-suffix="+">1000+</strong><span class="home-stat-label">довольных клиентов</span></div>
           <div class="home-stat reveal" data-delay="1"><strong class="home-stat-value" data-count="50" data-suffix="+">50+</strong><span class="home-stat-label">стран для переводов</span></div>
           <div class="home-stat reveal" data-delay="2"><strong class="home-stat-value">от 1,5%</strong><span class="home-stat-label">комиссия на крупные суммы</span></div>
-          <div class="home-stat reveal" data-delay="3"><strong class="home-stat-value">Москва</strong><span class="home-stat-label">личная встреча и наличные</span></div>
+          <div class="home-stat reveal" data-delay="3"><strong class="home-stat-value">Москва</strong><span class="home-stat-label">личная встреча, только наличные</span></div>
         </div>
       </div>
 
@@ -1304,7 +1306,7 @@
               </li>
               <li class="reveal" data-delay="1">
                 <span class="why-icon"><svg class="icon" aria-hidden="true"><use href="#icon-cash"></use></svg></span>
-                <div><h3>Принимаем наличные</h3><p>Оплата прямо на встрече — сумму пересчитаем при вас.</p></div>
+                <div><h3>Только наличные</h3><p>Оплата прямо на встрече — сумму пересчитаем при вас.</p></div>
               </li>
               <li class="reveal" data-delay="2">
                 <span class="why-icon"><svg class="icon" aria-hidden="true"><use href="#icon-trend"></use></svg></span>
@@ -1327,7 +1329,7 @@
           <ol class="mini-steps">
             <li class="mini-step reveal"><span class="mini-step-num" aria-hidden="true">01</span><h3>Заявка</h3><p>Оставляете заявку на сайте — это займёт минуту.</p></li>
             <li class="mini-step reveal" data-delay="1"><span class="mini-step-num" aria-hidden="true">02</span><h3>Расчёт</h3><p>Сообщаем комиссию и согласуем время и место встречи.</p></li>
-            <li class="mini-step reveal" data-delay="2"><span class="mini-step-num" aria-hidden="true">03</span><h3>Встреча</h3><p>В Москве вы подтверждаете условия и можете оплатить наличными.</p></li>
+            <li class="mini-step reveal" data-delay="2"><span class="mini-step-num" aria-hidden="true">03</span><h3>Встреча</h3><p>В Москве вы подтверждаете условия и оплачиваете наличными.</p></li>
             <li class="mini-step reveal" data-delay="3"><span class="mini-step-num" aria-hidden="true">04</span><h3>Перевод</h3><p>Отправляем деньги получателю и сообщаем о выполнении.</p></li>
           </ol>
           <p class="home-steps-more reveal"><a class="text-link" href="#how" data-tab-link="how">Подробнее о процессе <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a></p>
@@ -1399,7 +1401,7 @@
             <p class="contact-aside-title">Почему с нами спокойно</p>
             <ul class="contact-facts">
               <li><span class="contact-fact-icon"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg></span><div><strong>Москва</strong><span>Личная встреча — время и место согласуем после заявки</span></div></li>
-              <li><span class="contact-fact-icon"><svg class="icon" aria-hidden="true"><use href="#icon-cash"></use></svg></span><div><strong>Наличные</strong><span>Оплата перевода прямо на встрече</span></div></li>
+              <li><span class="contact-fact-icon"><svg class="icon" aria-hidden="true"><use href="#icon-cash"></use></svg></span><div><strong>Только наличные</strong><span>Оплата прямо на встрече, без безналичных переводов</span></div></li>
               <li><span class="contact-fact-icon"><svg class="icon" aria-hidden="true"><use href="#icon-percent"></use></svg></span><div><strong>от 1,5%</strong><span>Комиссия известна до начала перевода</span></div></li>
               <li><span class="contact-fact-icon"><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg></span><div><strong>Без предоплаты</strong><span>Мы не просим переводить деньги заранее</span></div></li>
             </ul>
@@ -1474,8 +1476,8 @@
             <article class="benefit reveal">
               <div class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#icon-cash"></use></svg></div>
               <div>
-                <h4>Принимаем наличные</h4>
-                <p>Оплатить перевод можно наличными прямо на личной встрече в Москве — сумму пересчитаем при вас.</p>
+                <h4>Только наличные</h4>
+                <p>Мы работаем только с наличными: оплата — на личной встрече в Москве, сумму пересчитаем при вас.</p>
               </div>
             </article>
             <article class="benefit reveal" data-delay="1">
@@ -1524,15 +1526,15 @@
         <header class="section-heading reveal">
           <p class="section-kicker">Процесс</p>
           <h2 id="how-title">Как мы работаем</h2>
-          <p class="section-subtitle">Мы работаем только в Москве и только при личной встрече, принимаем наличные. Всего четыре шага — от заявки до подтверждения перевода.</p>
+          <p class="section-subtitle">Мы работаем только в Москве и только при личной встрече, принимаем только наличные. Всего четыре шага — от заявки до подтверждения перевода.</p>
           <div class="gold-line" aria-hidden="true"></div>
         </header>
         <!-- ===== ФОРМАТ РАБОТЫ: МОСКВА, ЛИЧНАЯ ВСТРЕЧА ===== -->
         <div class="location-note reveal">
           <div class="location-icon"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg></div>
           <div>
-            <p class="location-kicker">Москва · личная встреча · наличные</p>
-            <p>Мы не проводим переводы удалённо. Все условия — сумму, получателя и комиссию — вы подтверждаете лично на встрече в Москве. Время и место встречи специалист согласует с вами после заявки. Принимаем наличные — оплатить перевод можно прямо на встрече.</p>
+            <p class="location-kicker">Москва · личная встреча · только наличные</p>
+            <p>Мы не проводим переводы удалённо. Все условия — сумму, получателя и комиссию — вы подтверждаете лично на встрече в Москве. Время и место встречи специалист согласует с вами после заявки. Принимаем только наличные — оплата прямо на встрече.</p>
           </div>
         </div>
 
@@ -1559,7 +1561,7 @@
             <div class="step-content">
               <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#icon-meeting"></use></svg></div>
               <h3>Личная встреча</h3>
-              <p>Встречаемся в Москве: вы лично подтверждаете сумму, получателя и комиссию и можете оплатить перевод наличными.</p>
+              <p>Встречаемся в Москве: вы лично подтверждаете сумму, получателя и комиссию и оплачиваете перевод наличными.</p>
             </div>
           </article>
           <article class="process-step">
@@ -1598,7 +1600,7 @@
             </div>
             <div class="faq-item reveal" data-delay="1">
               <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a7" id="faq-q7">Можно ли оплатить перевод наличными?<span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#icon-plus"></use></svg></span></button></h3>
-              <div class="faq-answer" id="faq-a7" role="region" aria-labelledby="faq-q7"><div><p>Да, мы принимаем наличные. Оплатить перевод можно прямо на личной встрече в Москве — сумму пересчитаем при вас, после чего вы подтверждаете условия и начинается перевод.</p></div></div>
+              <div class="faq-answer" id="faq-a7" role="region" aria-labelledby="faq-q7"><div><p>Да, и только наличными — безналичную оплату мы не принимаем. Оплата проходит на личной встрече в Москве — сумму пересчитаем при вас, после чего вы подтверждаете условия и начинается перевод.</p></div></div>
             </div>
             <div class="faq-item reveal" data-delay="1">
               <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a8" id="faq-q8">По какому курсу проводится обмен?<span class="faq-plus" aria-hidden="true"><svg class="icon"><use href="#icon-plus"></use></svg></span></button></h3>
@@ -1635,7 +1637,7 @@
         <header class="section-heading reveal">
           <p class="section-kicker">Стоимость</p>
           <h2 id="commission-title">Комиссия</h2>
-          <p class="section-subtitle">Размер комиссии зависит от суммы перевода: чем больше сумма, тем ниже процент. Ставка определяется автоматически. Принимаем наличные и предлагаем самые лучшие курсы.</p>
+          <p class="section-subtitle">Размер комиссии зависит от суммы перевода: чем больше сумма, тем ниже процент. Ставка определяется автоматически. Принимаем только наличные и предлагаем самые лучшие курсы.</p>
           <div class="gold-line" aria-hidden="true"></div>
         </header>
 
@@ -1703,7 +1705,7 @@
       <!-- Юридический блок. Ссылки на privacy.html, terms.html, security.html из подвала убраны;
            на политику конфиденциальности ссылаются формы (согласие на обработку данных). -->
       <div class="footer-legal">
-        <p class="footer-disclaimer"><strong>Важная информация.</strong> Услуги оказываются только в Москве при личной встрече; принимаем наличные. Курсы в бегущей строке носят справочный характер, окончательный курс фиксируется на встрече. Информация на сайте носит ознакомительный характер и не является публичной офертой. Точные условия перевода — сумма, комиссия, сроки и получатель — согласовываются с клиентом индивидуально до начала операции.</p>
+        <p class="footer-disclaimer"><strong>Важная информация.</strong> Услуги оказываются только в Москве при личной встрече; принимаем только наличные. Курсы в бегущей строке носят справочный характер, окончательный курс фиксируется на встрече. Информация на сайте носит ознакомительный характер и не является публичной офертой. Точные условия перевода — сумма, комиссия, сроки и получатель — согласовываются с клиентом индивидуально до начала операции.</p>
       </div>
       <p class="copyright">© Кварто, 2026. Все права защищены.</p>
     </div>
@@ -1712,7 +1714,7 @@
   <!-- ===== НИЖНЯЯ ПАНЕЛЬ (ТЕЛЕФОНЫ) ===== -->
   <div class="mobile-bar" id="mobile-bar" aria-label="Быстрая связь">
     <div class="mobile-bar-info">
-      <strong>Принимаем наличные</strong>
+      <strong>Только наличные</strong>
       <span>Лучшие курсы · от 1,5%</span>
     </div>
     <button class="button button-gold mobile-bar-button" type="button" data-open-consultation>Оставить заявку</button>
@@ -1731,7 +1733,7 @@
       </button>
       <div class="modal-heading">
         <h2 id="modal-title">Приватная консультация</h2>
-        <p id="modal-subtitle">Заполните форму — мы свяжемся с вами и согласуем встречу в Москве. Принимаем наличные.</p>
+        <p id="modal-subtitle">Заполните форму — мы свяжемся с вами и согласуем встречу в Москве. Принимаем только наличные.</p>
       </div>
       <form class="consult-form" id="consult-form" novalidate>
         <div class="form-field" id="name-field">
@@ -2992,15 +2994,23 @@
   </script>
 
   <!-- ===== КУРСЫ ВАЛЮТ (бегущая строка в шапке) =====
-       Курс считается автоматически, MARKUP — коэффициент к базовому курсу.
-       Список валют — в CURRENCIES. -->
+       Показывает цену 1 USDT в долларах, евро, дирхамах ОАЭ и рублях.
+       Основной источник — CoinGecko (рыночная цена USDT), запасной — курсы ЦБ РФ
+       (USDT считается равным 1 доллару). MARKUP — наценка к исходной цене. -->
   <script>
     (() => {
       "use strict";
-      const SOURCE = "https://www.cbr-xml-daily.ru/daily_json.js";
-      const MARKUP = 0.02;
-      const CURRENCIES = ["USD", "EUR", "CNY", "GBP", "CHF", "AED", "TRY"];
-      const CACHE_KEY = "kvarto-rates-v1";
+      const MARKUP = 0.05;
+      const MARKET_SOURCE = "https://api.coingecko.com/api/v3/simple/price?ids=tether&vs_currencies=usd,eur,aed,rub&include_24hr_change=true&include_last_updated_at=true";
+      const CBR_SOURCE = "https://www.cbr-xml-daily.ru/daily_json.js";
+      // Порядок показа и подписи валют
+      const CURRENCIES = [
+        { code: "USD", sign: "$" },
+        { code: "EUR", sign: "€" },
+        { code: "AED", sign: "Dh" },
+        { code: "RUB", sign: "₽" }
+      ];
+      const CACHE_KEY = "kvarto-usdt-rates-v1";
       const REFRESH_MS = 60 * 60 * 1000;
       const SPEED = 45; // пикселей в секунду
 
@@ -3014,37 +3024,75 @@
       let lastWidth = 0;
 
       const escapeHtml = (text) => String(text).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+      const isPositive = (value) => Number.isFinite(value) && value > 0;
+      const today = () => {
+        const now = new Date();
+        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      };
 
-      // Оставляем только нужные валюты и проверяем числа
-      function pick(data) {
-        if (!data || typeof data.Date !== "string" || !data.Valute) return null;
-        const rows = [];
-        for (const code of CURRENCIES) {
-          const row = data.Valute[code];
-          if (!row) continue;
-          const nominal = Number(row.Nominal) || 1;
-          const value = Number(row.Value) / nominal;
-          const previous = Number(row.Previous) / nominal;
-          if (!Number.isFinite(value) || value <= 0) continue;
-          rows.push({ code, value, previous: Number.isFinite(previous) ? previous : value });
+      // CoinGecko: { tether: { usd, usd_24h_change, eur, …, last_updated_at } }
+      function fromMarket(data) {
+        const t = data && data.tether;
+        if (!t) return null;
+        const rows = {};
+        for (const { code } of CURRENCIES) {
+          const key = code.toLowerCase();
+          const price = Number(t[key]);
+          if (!isPositive(price)) return null;
+          const change = Number(t[`${key}_24h_change`]);
+          rows[code] = { price, change: Number.isFinite(change) ? change : 0 };
         }
-        return rows.length ? { date: data.Date.slice(0, 10), rows } : null;
+        const stamp = Number(t.last_updated_at);
+        let date = today();
+        if (isPositive(stamp)) {
+          const d = new Date(stamp * 1000);
+          date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+        }
+        return { date, rows };
+      }
+
+      // ЦБ РФ: рубли за единицу валюты → цена 1 USDT (= 1 USD) в каждой валюте
+      function fromCbr(data) {
+        if (!data || typeof data.Date !== "string" || !data.Valute) return null;
+        const rub = (code, field) => {
+          const row = data.Valute[code];
+          if (!row) return NaN;
+          return Number(row[field]) / (Number(row.Nominal) || 1);
+        };
+        const usdNow = rub("USD", "Value");
+        const usdPrev = rub("USD", "Previous");
+        if (!isPositive(usdNow)) return null;
+        const rows = { USD: { price: 1, change: 0 } };
+        for (const code of ["EUR", "AED"]) {
+          const now = usdNow / rub(code, "Value");
+          const prev = usdPrev / rub(code, "Previous");
+          if (!isPositive(now)) return null;
+          rows[code] = { price: now, change: isPositive(prev) ? (now / prev - 1) * 100 : 0 };
+        }
+        rows.RUB = { price: usdNow, change: isPositive(usdPrev) ? (usdNow / usdPrev - 1) * 100 : 0 };
+        return { date: data.Date.slice(0, 10), rows };
+      }
+
+      function valid(rates) {
+        return rates && typeof rates.date === "string" && rates.rows &&
+          CURRENCIES.every(({ code }) => rates.rows[code] && isPositive(Number(rates.rows[code].price)));
       }
 
       function itemsHtml(rates) {
-        if (!rates) return fallbackItems;
+        if (!valid(rates)) return fallbackItems;
         const [y, m, d] = rates.date.split("-");
-        const parts = [`<span class="rate-item rate-label">Курс Кварто на ${escapeHtml(`${d}.${m}.${y}`)}</span>`];
-        for (const row of rates.rows) {
-          const ours = row.value * (1 + MARKUP);
-          const diff = row.value - row.previous;
-          const arrow = Math.abs(diff) < 0.00005 ? "" : diff > 0
+        const parts = [`<span class="rate-item rate-label">1 USDT · курс Кварто на ${escapeHtml(`${d}.${m}.${y}`)}</span>`];
+        for (const { code, sign } of CURRENCIES) {
+          const row = rates.rows[code];
+          const ours = Number(row.price) * (1 + MARKUP);
+          const change = Number(row.change) || 0;
+          const arrow = Math.abs(change) < 0.05 ? "" : change > 0
             ? '<span class="rate-up" aria-hidden="true">▲</span>'
             : '<span class="rate-down" aria-hidden="true">▼</span>';
-          parts.push(`<span class="rate-item"><b>${escapeHtml(row.code)}</b><span class="rate-value">${money.format(ours)} ₽</span>${arrow}</span>`);
+          parts.push(`<span class="rate-item"><b>${code}</b><span class="rate-value">${money.format(ours)} ${sign}</span>${arrow}</span>`);
         }
-        parts.push('<span class="rate-item rate-highlight">Принимаем наличные</span>');
-        parts.push('<span class="rate-item"><b>EUR · RUB · USD · AED</b> → <b>USDT</b></span>');
+        parts.push('<span class="rate-item rate-highlight">Принимаем только наличные</span>');
+        parts.push('<span class="rate-item"><b>USD · EUR · AED · RUB</b> → <b>USDT</b></span>');
         parts.push('<span class="rate-item rate-highlight">Самые лучшие курсы</span>');
         return parts.join("");
       }
@@ -3063,37 +3111,44 @@
       }
 
       function readCache() {
-        try { return pick(JSON.parse(localStorage.getItem(CACHE_KEY))); } catch (error) { return null; }
-      }
-
-      function writeCache(data) {
         try {
-          const slim = { Date: data.Date, Valute: {} };
-          CURRENCIES.forEach((code) => { if (data.Valute[code]) slim.Valute[code] = data.Valute[code]; });
-          localStorage.setItem(CACHE_KEY, JSON.stringify(slim));
-        } catch (error) { /* хранилище недоступно — не страшно */ }
+          const cached = JSON.parse(localStorage.getItem(CACHE_KEY));
+          return valid(cached) ? cached : null;
+        } catch (error) { return null; }
+      }
+      function writeCache(rates) {
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify(rates)); } catch (error) { /* хранилище недоступно — не страшно */ }
       }
 
-      async function load() {
+      async function fetchJson(url) {
         const controller = typeof AbortController === "function" ? new AbortController() : null;
         const timer = controller ? setTimeout(() => controller.abort(), 8000) : 0;
         try {
-          const response = await fetch(SOURCE, { cache: "no-cache", signal: controller ? controller.signal : undefined });
+          const response = await fetch(url, { cache: "no-cache", signal: controller ? controller.signal : undefined });
           if (!response.ok) throw new Error(`HTTP ${response.status}`);
-          const data = await response.json();
-          const rates = pick(data);
-          if (!rates) throw new Error("Неожиданный формат данных");
-          current = rates;
-          writeCache(data);
-          render();
-        } catch (error) {
-          // Нет связи с источником: остаются последние сохранённые курсы или текст без цифр
-          if (!current) render();
+          return await response.json();
         } finally {
           clearTimeout(timer);
         }
       }
 
+      async function load() {
+        let rates = null;
+        try { rates = fromMarket(await fetchJson(MARKET_SOURCE)); } catch (error) { rates = null; }
+        if (!valid(rates)) {
+          try { rates = fromCbr(await fetchJson(CBR_SOURCE)); } catch (error) { rates = null; }
+        }
+        if (valid(rates)) {
+          current = rates;
+          writeCache(rates);
+          render();
+        } else if (!current) {
+          // Нет связи с источниками: остаются последние сохранённые курсы или текст без цифр
+          render();
+        }
+      }
+
+      try { localStorage.removeItem("kvarto-rates-v1"); } catch (error) { /* старый кэш */ }
       current = readCache();
       render();
       load();
