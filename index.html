@@ -762,6 +762,131 @@
       .private-copy { flex-direction: column; }
     }
 
+    /* ===== ГЛАВНАЯ: НОВЫЕ БЛОКИ ===== */
+    #contact-section { scroll-margin-top: calc(var(--header-height) + 16px); }
+    .home-section { position: relative; padding: 84px 0; }
+    .home-section .section-heading { margin-bottom: 0; }
+
+    /* Цифры под первым экраном */
+    .home-stats { position: relative; border-top: 1px solid rgba(212, 175, 55, 0.16); border-bottom: 1px solid rgba(212, 175, 55, 0.16); background: linear-gradient(180deg, rgba(18, 35, 63, 0.7), rgba(10, 22, 40, 0.35)); }
+    .home-stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .home-stat { padding: 30px 10px; text-align: center; }
+    .home-stat:nth-child(odd) { border-right: 1px solid rgba(212, 175, 55, 0.12); }
+    .home-stat:nth-child(n + 3) { border-top: 1px solid rgba(212, 175, 55, 0.12); }
+    .home-stat-value { display: block; color: var(--color-gold); font-family: var(--font-display); font-size: 2.5rem; font-weight: 500; line-height: 1.05; font-variant-numeric: lining-nums; }
+    .home-stat-label { display: block; margin-top: 8px; color: var(--color-muted); font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; line-height: 1.5; text-transform: uppercase; }
+
+    /* Услуги */
+    .service-grid { display: grid; margin-top: 52px; gap: 20px; }
+    .service-card { display: flex; overflow: hidden; flex-direction: column; border: 1px solid rgba(212, 175, 55, 0.18); border-radius: 20px; background: var(--color-card); box-shadow: 0 18px 50px rgba(5, 12, 24, 0.25); }
+    .service-card.is-visible { transition: opacity 1.2s var(--ease-expo), filter 1.2s var(--ease-expo), transform 0.6s var(--ease-expo), border-color 0.4s, box-shadow 0.4s; }
+    .service-card:hover { border-color: rgba(212, 175, 55, 0.6); box-shadow: 0 24px 60px rgba(212, 175, 55, 0.12); transform: translateY(-6px); }
+    .service-art { position: relative; height: 200px; flex: none; overflow: hidden; border-bottom: 1px solid rgba(212, 175, 55, 0.14); background: radial-gradient(circle at 50% 62%, rgba(212, 175, 55, 0.18), transparent 58%), linear-gradient(160deg, #15305a, #0a1730 75%); }
+    .service-art::before { position: absolute; inset: 0; background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px); background-size: 26px 26px; content: ""; -webkit-mask-image: radial-gradient(circle at 50% 55%, #000, transparent 70%); mask-image: radial-gradient(circle at 50% 55%, #000, transparent 70%); }
+    .service-art svg { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--color-gold); transition: transform 0.9s var(--ease-expo); }
+    .service-card:hover .service-art svg { transform: scale(1.06); }
+    .art-line { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+    .art-soft { opacity: 0.35; }
+    .art-route { stroke-dasharray: 3 7; animation: routeFlow 2.6s linear infinite; }
+    .art-dot { fill: currentColor; }
+    .art-pulse { fill: none; stroke: currentColor; transform-box: fill-box; transform-origin: center; animation: artPulse 2.8s var(--ease-expo) infinite; }
+    .service-body { display: flex; flex: 1; flex-direction: column; padding: 26px 24px 28px; }
+    .service-card .service-kicker { margin-bottom: 10px; color: var(--color-gold); font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+    .service-card h3 { margin-bottom: 12px; font-family: var(--font-display); font-size: 1.75rem; font-weight: 600; line-height: 1.12; }
+    .service-card p { color: var(--color-muted); font-size: 15px; line-height: 1.65; }
+    .service-link, .text-link { display: inline-flex; min-height: 44px; align-items: center; gap: 10px; padding: 0; border: 0; color: var(--color-gold); background: transparent; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; transition: color 0.3s, gap 0.4s var(--ease-expo); }
+    .service-link { margin-top: auto; padding-top: 18px; align-self: flex-start; }
+    .service-link .icon, .text-link .icon { width: 20px; height: 20px; }
+    .service-link:hover, .text-link:hover { gap: 16px; color: var(--color-gold-light); }
+
+    /* О нас (кратко) */
+    .home-about { border-top: 1px solid rgba(212, 175, 55, 0.1); }
+    .home-about-grid { display: grid; align-items: center; gap: 48px; }
+    .home-about-art { position: relative; width: 100%; max-width: 520px; margin: 0 auto; overflow: hidden; border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 24px; background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.14), transparent 60%), linear-gradient(150deg, #15305a, #0a1730 80%); aspect-ratio: 1 / 1; color: var(--color-gold); }
+    .home-about-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .art-caption { position: absolute; right: 22px; bottom: 20px; left: 22px; display: flex; justify-content: space-between; color: var(--color-muted); font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; }
+    .art-caption strong { color: var(--color-gold); font-weight: 500; }
+    .home-about-copy .section-kicker::after { display: none; }
+    .home-about-copy h2 { font-size: 2.5rem; line-height: 1.06; }
+    .home-about-lead { margin-top: 22px; color: #bcc5d3; font-size: 16px; line-height: 1.75; }
+    .why-list { display: grid; margin: 32px 0 36px; padding: 0; gap: 18px; list-style: none; }
+    .why-list li { display: flex; align-items: flex-start; gap: 18px; padding-bottom: 18px; border-bottom: 1px solid rgba(168, 178, 193, 0.12); }
+    .why-icon { display: grid; width: 48px; height: 48px; flex: none; border-radius: 14px; color: var(--color-gold); background: rgba(212, 175, 55, 0.1); place-items: center; }
+    .why-icon .icon { width: 24px; height: 24px; }
+    .why-list h3 { margin-bottom: 4px; font-family: var(--font-display); font-size: 1.45rem; font-weight: 600; line-height: 1.2; }
+    .why-list p { color: var(--color-muted); font-size: 15px; line-height: 1.6; }
+
+    /* Шаги (кратко) */
+    .home-steps { border-top: 1px solid rgba(212, 175, 55, 0.1); background: linear-gradient(180deg, rgba(18, 35, 63, 0.35), transparent 60%); }
+    .mini-steps { display: grid; margin: 52px 0 0; padding: 0; gap: 16px; list-style: none; }
+    .mini-step { position: relative; padding: 26px 24px 28px; border: 1px solid rgba(212, 175, 55, 0.16); border-radius: 18px; background: linear-gradient(180deg, rgba(23, 44, 80, 0.65), rgba(15, 30, 56, 0.3)); }
+    .mini-step-num { display: block; margin-bottom: 14px; color: transparent; font-family: var(--font-display); font-size: 3.4rem; font-weight: 600; line-height: 1; font-variant-numeric: lining-nums; -webkit-text-stroke: 1px rgba(212, 175, 55, 0.75); }
+    .mini-step h3 { margin-bottom: 8px; font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; }
+    .mini-step p { color: var(--color-muted); font-size: 14.5px; line-height: 1.6; }
+    .home-steps-more { margin-top: 32px; text-align: center; }
+
+    /* Заявка */
+    .home-contact { border-top: 1px solid rgba(212, 175, 55, 0.1); }
+    .home-contact-grid { display: grid; gap: 20px; }
+    .contact-panel, .contact-aside { position: relative; overflow: hidden; padding: 34px 22px; border: 1px solid rgba(212, 175, 55, 0.22); border-radius: 22px; }
+    .contact-panel { background: var(--color-card); }
+    .contact-panel .section-kicker::after { display: none; }
+    .contact-panel h2 { font-size: 2.5rem; line-height: 1.06; }
+    .contact-lead { margin-top: 12px; color: #bcc5d3; font-family: var(--font-display); font-size: 1.3rem; font-style: italic; font-weight: 500; line-height: 1.45; }
+    .home-form { margin-top: 26px; }
+    .home-form-grid { display: grid; column-gap: 20px; row-gap: 6px; }
+    .home-form-grid .form-field + .form-field { margin-top: 0; }
+    .home-form .submit-wrap { justify-content: flex-start; }
+    .home-form .submit-button { width: 100%; }
+    .home-form .submit-button.is-loading, .home-form .submit-button.is-success { width: 56px; }
+    .home-form-success { padding: 40px 0 10px; text-align: left; }
+    .home-form-success .success-icon { margin: 0 0 22px; }
+    .contact-aside { display: flex; flex-direction: column; justify-content: flex-start; background: radial-gradient(circle at 85% 15%, rgba(212, 175, 55, 0.18), transparent 55%), linear-gradient(160deg, #17335f, #0a1730 85%); }
+    .contact-rings { position: absolute; right: -140px; bottom: -150px; width: 440px; height: 440px; color: var(--color-gold); opacity: 0.32; pointer-events: none; }
+    .contact-aside-title { position: relative; margin-bottom: 26px; color: var(--color-gold); font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; }
+    .contact-facts { position: relative; display: grid; margin: 0; padding: 0; gap: 24px; list-style: none; }
+    .contact-facts li { display: flex; align-items: flex-start; gap: 16px; }
+    .contact-fact-icon { display: grid; width: 46px; height: 46px; flex: none; border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 50%; color: var(--color-gold); place-items: center; }
+    .contact-fact-icon .icon { width: 22px; height: 22px; }
+    .contact-facts strong { display: block; margin-bottom: 2px; font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; line-height: 1.2; font-variant-numeric: lining-nums; }
+    .contact-facts span { color: var(--color-muted); font-size: 14.5px; line-height: 1.55; }
+
+    @keyframes routeFlow { to { stroke-dashoffset: -40; } }
+    @keyframes artPulse { 0% { opacity: 0.9; transform: scale(0.6); } 100% { opacity: 0; transform: scale(2.4); } }
+
+    @media (min-width: 640px) {
+      .service-card { display: grid; grid-template-columns: 0.9fr 1.1fr; }
+      .service-art { height: auto; min-height: 240px; border-right: 1px solid rgba(212, 175, 55, 0.14); border-bottom: 0; }
+      .home-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .home-form-grid .form-field.is-wide { grid-column: 1 / -1; }
+      .home-form .submit-button { width: auto; min-width: 260px; }
+      .mini-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 768px) {
+      .home-section { padding: 120px 0; }
+      .home-stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .home-stat { padding: 40px 16px; }
+      .home-stat:nth-child(odd) { border-right: 0; }
+      .home-stat:nth-child(n + 3) { border-top: 0; }
+      .home-stat + .home-stat { border-left: 1px solid rgba(212, 175, 55, 0.12); }
+      .home-stat-value { font-size: 3.4rem; }
+      .home-stat-label { font-size: 11px; }
+      .home-about-copy h2, .contact-panel h2 { font-size: 3.5rem; }
+      .contact-panel, .contact-aside { padding: 48px 44px; }
+    }
+    @media (min-width: 1024px) {
+      .service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+      .service-card { display: flex; }
+      .service-art { height: 210px; min-height: 0; border-right: 0; border-bottom: 1px solid rgba(212, 175, 55, 0.14); }
+      .service-body { padding: 30px 30px 32px; }
+      .home-about-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 88px; }
+      .mini-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .home-contact-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 0; overflow: hidden; border: 1px solid rgba(212, 175, 55, 0.22); border-radius: 26px; box-shadow: 0 30px 80px rgba(5, 12, 24, 0.35); }
+      .contact-panel, .contact-aside { border: 0; border-radius: 0; }
+      .contact-panel { padding: 60px 56px; }
+      .contact-aside { padding: 60px 52px; border-left: 1px solid rgba(212, 175, 55, 0.2); }
+    }
+
     /* ===== ТИПОГРАФИКА: у каждого вида информации свой шрифт =====
        Cormorant Garamond — заголовки и названия карточек; курсив — подзаголовки разделов.
        IBM Plex Mono — цифры, суммы, курсы и короткие служебные подписи.
@@ -833,6 +958,7 @@
     <symbol id="icon-meeting" viewBox="0 0 48 48"><circle cx="15" cy="14" r="6"/><circle cx="33" cy="14" r="6"/><path d="M4 40c1-7.5 5.2-12 11-12s10 4.5 11 12M22 40c1-7.5 5.2-12 11-12s10 4.5 11 12"/></symbol>
     <symbol id="icon-cash" viewBox="0 0 48 48"><rect x="4" y="12" width="40" height="24" rx="3"/><circle cx="24" cy="24" r="5.5"/><path d="M10 18v.5M38 29.5v.5"/></symbol>
     <symbol id="icon-trend" viewBox="0 0 48 48"><path d="M5 36 18 23l8 8 16-17"/><path d="M32 14h10v10"/></symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 48 48"><path d="M8 24h31M27 12l12 12-12 12"/></symbol>
     <symbol id="icon-plus" viewBox="0 0 48 48"><path d="M24 10v28M10 24h28"/></symbol>
   </svg>
 
@@ -916,6 +1042,110 @@
       </button>
       </div>
 
+      <!-- ===== ЦИФРЫ ===== -->
+      <div class="home-stats" aria-label="Кварто в цифрах">
+        <div class="container home-stats-grid">
+          <div class="home-stat reveal"><strong class="home-stat-value" data-count="1000" data-suffix="+">1000+</strong><span class="home-stat-label">довольных клиентов</span></div>
+          <div class="home-stat reveal" data-delay="1"><strong class="home-stat-value" data-count="50" data-suffix="+">50+</strong><span class="home-stat-label">стран для переводов</span></div>
+          <div class="home-stat reveal" data-delay="2"><strong class="home-stat-value">от 1,5%</strong><span class="home-stat-label">комиссия на крупные суммы</span></div>
+          <div class="home-stat reveal" data-delay="3"><strong class="home-stat-value">Москва</strong><span class="home-stat-label">личная встреча и наличные</span></div>
+        </div>
+      </div>
+
+      <!-- ===== УСЛУГИ ===== -->
+      <div class="home-section home-services" id="services-section">
+        <div class="container">
+          <header class="section-heading reveal">
+            <p class="section-kicker">Услуги</p>
+            <h2>Чем мы поможем</h2>
+            <p class="section-subtitle">Три направления — один понятный порядок: расчёт заранее, встреча в Москве, перевод после вашего подтверждения.</p>
+            <div class="gold-line" aria-hidden="true"></div>
+          </header>
+          <div class="service-grid">
+            <article class="service-card reveal">
+              <div class="service-art" aria-hidden="true">
+                <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet">
+                  <g class="art-line" stroke-width="1.2">
+                    <circle cx="160" cy="104" r="62"/>
+                    <ellipse class="art-soft" cx="160" cy="104" rx="26" ry="62"/>
+                    <ellipse class="art-soft" cx="160" cy="104" rx="48" ry="62"/>
+                    <path class="art-soft" d="M98 104h124M106 74h108M106 134h108"/>
+                  </g>
+                  <g class="art-line" stroke-width="1.4">
+                    <path class="art-route" d="M60 150C80 70 150 40 205 66"/>
+                    <path class="art-route" d="M60 150C110 110 190 120 262 84"/>
+                    <path class="art-route" d="M60 150C120 160 200 168 250 140"/>
+                  </g>
+                  <circle class="art-dot" cx="60" cy="150" r="4.5"/>
+                  <circle class="art-pulse" cx="60" cy="150" r="6" stroke-width="1"/>
+                  <circle class="art-dot" cx="205" cy="66" r="3.5"/>
+                  <circle class="art-dot" cx="262" cy="84" r="3.5"/>
+                  <circle class="art-dot" cx="250" cy="140" r="3.5"/>
+                </svg>
+              </div>
+              <div class="service-body">
+                <p class="service-kicker">Частным лицам</p>
+                <h3>Переводы родным и близким</h3>
+                <p>Отправьте деньги семье, друзьям или себе за рубеж — более чем в 50 стран. Оплатить можно наличными прямо на встрече.</p>
+                <a class="service-link" href="#calculator-section" data-scroll-calc>Рассчитать перевод <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+              </div>
+            </article>
+            <article class="service-card reveal" data-delay="1">
+              <div class="service-art" aria-hidden="true">
+                <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet">
+                  <g class="art-line" stroke-width="1.3">
+                    <path d="M92 74 160 38l68 36z"/>
+                    <path d="M98 80h124M98 86h124"/>
+                    <path d="M108 92v62M128 92v62M148 92v62M172 92v62M192 92v62M212 92v62"/>
+                    <path d="M92 160h136M84 168h152"/>
+                    <circle cx="160" cy="60" r="7"/>
+                  </g>
+                  <g class="art-line art-soft" stroke-width="1">
+                    <path d="M40 168h40M240 168h40M56 150h24M240 150h28"/>
+                  </g>
+                  <g class="art-line" stroke-width="1.2">
+                    <rect x="228" y="44" width="46" height="58" rx="4"/>
+                    <path class="art-soft" d="M237 58h28M237 68h28M237 78h18"/>
+                    <path d="m238 90 6 6 12-12"/>
+                  </g>
+                  <circle class="art-pulse" cx="160" cy="60" r="7" stroke-width="1"/>
+                </svg>
+              </div>
+              <div class="service-body">
+                <p class="service-kicker">Компаниям</p>
+                <h3>Платежи зарубежным партнёрам</h3>
+                <p>Оплата поставщикам и партнёрам за рубежом. Условия и необходимые документы обсудим лично на встрече в Москве.</p>
+                <a class="service-link" href="#contact-section" data-scroll-section="contact-section">Оставить заявку <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+              </div>
+            </article>
+            <article class="service-card reveal" data-delay="2">
+              <div class="service-art" aria-hidden="true">
+                <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet">
+                  <g class="art-line" stroke-width="1.3">
+                    <path d="M118 70h84l26 30-68 74-68-74z"/>
+                    <path d="M92 100h136"/>
+                    <path class="art-soft" d="M118 70l18 30 24-30 24 30 18-30M136 100l24 74 24-74"/>
+                  </g>
+                  <g class="art-line art-soft" stroke-width="1">
+                    <circle cx="160" cy="112" r="82"/>
+                    <circle cx="160" cy="112" r="100" stroke-dasharray="2 6"/>
+                  </g>
+                  <g class="art-line" stroke-width="1.2">
+                    <path d="M70 48v14M63 55h14M252 140v12M246 146h12M246 46v10M241 51h10"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="service-body">
+                <p class="service-kicker">Крупные суммы</p>
+                <h3>Конфиденциальные крупные переводы</h3>
+                <p>Для переводов свыше 100 000 $ — минимальная ставка 1,5% и личный специалист, который сопровождает операцию от заявки до подтверждения.</p>
+                <button class="service-link" type="button" data-open-consultation>Обсудить приватно <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
       <!-- ===== КАЛЬКУЛЯТОР НА ГЛАВНОЙ ===== -->
       <div class="home-calc" id="calculator-section">
         <div class="container">
@@ -974,6 +1204,141 @@
             </div>
             <span id="calc-announcement" aria-live="polite" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"></span>
           </div>
+        </div>
+      </div>
+
+      <!-- ===== О НАС (КРАТКО) ===== -->
+      <div class="home-section home-about">
+        <div class="container home-about-grid">
+          <div class="home-about-art reveal" aria-hidden="true">
+              <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet">
+                <g class="art-line" stroke-width="1">
+                  <circle class="art-soft" cx="200" cy="196" r="168" stroke-dasharray="3 7"/>
+                  <circle class="art-soft" cx="200" cy="196" r="128"/>
+                  <circle cx="200" cy="196" r="86" opacity="0.55"/>
+                  <circle cx="200" cy="196" r="46" opacity="0.8"/>
+                  <path class="art-soft" d="M200 18v356M22 196h356M74 70l252 252M326 70 74 322"/>
+                </g>
+                <path class="art-line" stroke-width="2.2" opacity="0.6" d="M26 236c40-6 64-40 104-34s46 48 86 40 34-62 76-60 52 34 84 30"/>
+                <circle class="art-pulse" cx="200" cy="196" r="10" stroke-width="1.2"/>
+                <circle class="art-pulse" cx="200" cy="196" r="10" stroke-width="1.2" style="animation-delay:1.4s"/>
+                <g class="art-line" stroke-width="1.6">
+                  <path d="M200 206s20-18 20-34a20 20 0 0 0-40 0c0 16 20 34 20 34Z" fill="rgba(10,22,40,.85)"/>
+                  <circle cx="200" cy="172" r="7"/>
+                </g>
+              </svg>
+            <div class="art-caption"><span>Только личные встречи</span><strong>Москва</strong></div>
+          </div>
+          <div class="home-about-copy">
+            <header class="reveal">
+              <p class="section-kicker">О нас</p>
+              <h2>Переводы, которым доверяют лично</h2>
+            </header>
+            <p class="home-about-lead reveal">Мы работаем только в Москве и только при личной встрече: вы видите специалиста, проверяете все условия и подтверждаете перевод сами. Без предоплат «вслепую» и неожиданных доплат.</p>
+            <ul class="why-list">
+              <li class="reveal">
+                <span class="why-icon"><svg class="icon" aria-hidden="true"><use href="#icon-receipt"></use></svg></span>
+                <div><h3>Условия известны заранее</h3><p>Ставка, комиссия и итоговая сумма — до начала перевода.</p></div>
+              </li>
+              <li class="reveal" data-delay="1">
+                <span class="why-icon"><svg class="icon" aria-hidden="true"><use href="#icon-cash"></use></svg></span>
+                <div><h3>Принимаем наличные</h3><p>Оплата прямо на встрече — сумму пересчитаем при вас.</p></div>
+              </li>
+              <li class="reveal" data-delay="2">
+                <span class="why-icon"><svg class="icon" aria-hidden="true"><use href="#icon-trend"></use></svg></span>
+                <div><h3>Самые лучшие курсы</h3><p>Курс обновляется каждый день — актуальные значения в строке вверху сайта.</p></div>
+              </li>
+            </ul>
+            <a class="button reveal" href="#about" data-tab-link="about">Подробнее о нас</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== КАК ЭТО РАБОТАЕТ (КРАТКО) ===== -->
+      <div class="home-section home-steps">
+        <div class="container">
+          <header class="section-heading reveal">
+            <p class="section-kicker">Процесс</p>
+            <h2>Четыре шага до перевода</h2>
+            <div class="gold-line" aria-hidden="true"></div>
+          </header>
+          <ol class="mini-steps">
+            <li class="mini-step reveal"><span class="mini-step-num" aria-hidden="true">01</span><h3>Заявка</h3><p>Оставляете заявку на сайте — это займёт минуту.</p></li>
+            <li class="mini-step reveal" data-delay="1"><span class="mini-step-num" aria-hidden="true">02</span><h3>Расчёт</h3><p>Сообщаем комиссию и согласуем время и место встречи.</p></li>
+            <li class="mini-step reveal" data-delay="2"><span class="mini-step-num" aria-hidden="true">03</span><h3>Встреча</h3><p>В Москве вы подтверждаете условия и можете оплатить наличными.</p></li>
+            <li class="mini-step reveal" data-delay="3"><span class="mini-step-num" aria-hidden="true">04</span><h3>Перевод</h3><p>Отправляем деньги получателю и сообщаем о выполнении.</p></li>
+          </ol>
+          <p class="home-steps-more reveal"><a class="text-link" href="#how" data-tab-link="how">Подробнее о процессе <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a></p>
+        </div>
+      </div>
+
+      <!-- ===== ЗАЯВКА =====
+           Форма пока не отправляет данные: подключите отправку в функции sendApplication в скрипте. -->
+      <div class="home-section home-contact" id="contact-section">
+        <div class="container home-contact-grid">
+          <div class="contact-panel reveal">
+            <header>
+              <p class="section-kicker">Заявка</p>
+              <h2 id="contact-title">Свяжитесь с нами</h2>
+              <p class="contact-lead">Оставьте контакты — специалист свяжется с вами, рассчитает перевод и согласует встречу в Москве.</p>
+            </header>
+            <form class="consult-form home-form" id="home-form" aria-labelledby="contact-title" novalidate>
+              <div class="home-form-grid">
+                <div class="form-field" id="home-name-field">
+                  <label for="home-name">Имя</label>
+                  <input id="home-name" name="name" type="text" autocomplete="name" required>
+                  <p class="field-error" id="home-name-error" aria-live="polite"></p>
+                </div>
+                <div class="form-field" id="home-contact-field">
+                  <label for="home-contact">Телефон или Telegram</label>
+                  <input id="home-contact" name="contact" type="text" autocomplete="tel" placeholder="+7 900 000-00-00 или @username" required>
+                  <p class="field-error" id="home-contact-error" aria-live="polite"></p>
+                </div>
+                <div class="form-field">
+                  <label for="home-amount">Сумма перевода, $</label>
+                  <input id="home-amount" name="amount" type="text" inputmode="decimal" autocomplete="off">
+                  <p class="field-error" aria-hidden="true"></p>
+                </div>
+                <div class="form-field">
+                  <label for="home-country">Страна получателя</label>
+                  <input id="home-country" name="country" type="text" autocomplete="off">
+                  <p class="field-error" aria-hidden="true"></p>
+                </div>
+                <div class="form-field is-wide">
+                  <label for="home-message">Комментарий</label>
+                  <textarea id="home-message" name="message" placeholder="Удобное время для звонка, вопросы по переводу"></textarea>
+                </div>
+              </div>
+              <p class="consent-note">Нажимая «Отправить заявку», вы даёте согласие на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank" rel="noopener">Политикой конфиденциальности</a>.</p>
+              <div class="submit-wrap">
+                <button class="button button-gold submit-button" id="home-submit" type="submit">
+                  <span class="submit-label">Отправить заявку</span>
+                  <span class="submit-spinner" aria-hidden="true"></span>
+                  <svg class="icon submit-check" aria-hidden="true"><use href="#icon-check"></use></svg>
+                </button>
+              </div>
+            </form>
+            <div class="form-success home-form-success" id="home-success" tabindex="-1" hidden>
+              <div class="success-icon"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></div>
+              <p>Спасибо! Заявка принята — мы свяжемся с вами в ближайшее время.</p>
+              <button class="button" id="home-again" type="button">Отправить ещё одну</button>
+            </div>
+          </div>
+          <aside class="contact-aside reveal" data-delay="1" aria-label="Условия работы">
+            <svg class="contact-rings" viewBox="0 0 440 440" aria-hidden="true">
+              <g class="art-line" stroke-width="1">
+                <circle cx="220" cy="220" r="60"/><circle cx="220" cy="220" r="110"/>
+                <circle cx="220" cy="220" r="160" stroke-dasharray="3 7"/><circle cx="220" cy="220" r="210"/>
+              </g>
+            </svg>
+            <p class="contact-aside-title">Почему с нами спокойно</p>
+            <ul class="contact-facts">
+              <li><span class="contact-fact-icon"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg></span><div><strong>Москва</strong><span>Личная встреча — время и место согласуем после заявки</span></div></li>
+              <li><span class="contact-fact-icon"><svg class="icon" aria-hidden="true"><use href="#icon-cash"></use></svg></span><div><strong>Наличные</strong><span>Оплата перевода прямо на встрече</span></div></li>
+              <li><span class="contact-fact-icon"><svg class="icon" aria-hidden="true"><use href="#icon-percent"></use></svg></span><div><strong>от 1,5%</strong><span>Комиссия известна до начала перевода</span></div></li>
+              <li><span class="contact-fact-icon"><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg></span><div><strong>Без предоплаты</strong><span>Мы не просим переводить деньги заранее</span></div></li>
+            </ul>
+          </aside>
         </div>
       </div>
     </section>
@@ -2351,6 +2716,110 @@
           $("#success-close").focus();
         }, reducedMotion.matches ? 100 : 1450));
       });
+
+      /* ===== ГЛАВНАЯ: ЦИФРЫ, ПЕРЕХОД К ЗАЯВКЕ, ФОРМА ===== */
+      const homeStatValues = $$(".home-stat-value[data-count]");
+      if (homeStatValues.length && "IntersectionObserver" in window) {
+        const statObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            statObserver.unobserve(entry.target);
+            const element = entry.target;
+            const target = Number(element.dataset.count);
+            const suffix = element.dataset.suffix || "";
+            if (reducedMotion.matches) return;
+            const start = performance.now();
+            const duration = 1600;
+            (function frame(now) {
+              const t = Math.min(1, (now - start) / duration);
+              const eased = 1 - Math.pow(1 - t, 4);
+              element.textContent = `${Math.round(target * eased)}${suffix}`;
+              if (t < 1) requestAnimationFrame(frame);
+            })(start);
+          });
+        }, { threshold: 0.6 });
+        homeStatValues.forEach((element) => statObserver.observe(element));
+      }
+
+      $$("[data-scroll-section]").forEach((link) => {
+        link.addEventListener("click", (event) => {
+          const target = document.getElementById(link.dataset.scrollSection);
+          if (!target) return;
+          event.preventDefault();
+          target.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
+          const firstField = target.querySelector("input");
+          if (firstField) window.setTimeout(() => firstField.focus({ preventScroll: true }), reducedMotion.matches ? 0 : 700);
+        });
+      });
+
+      // Здесь подключается реальная отправка заявки (fetch на ваш сервер, в Telegram-бота или сервис форм)
+      function sendApplication(data) {
+        return new Promise((resolve) => window.setTimeout(() => resolve(data), reducedMotion.matches ? 50 : 1000));
+      }
+      const homeForm = $("#home-form");
+      if (homeForm) {
+        const homeSubmit = $("#home-submit");
+        const homeSuccess = $("#home-success");
+        const homeAmount = $("#home-amount");
+        const contactLooksValid = (value) => {
+          const text = value.trim();
+          if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text)) return true;
+          if (/^@?[A-Za-z0-9_]{5,32}$/.test(text) && /[A-Za-z_]/.test(text)) return true;
+          return (text.match(/\d/g) || []).length >= 10;
+        };
+        homeAmount.addEventListener("focus", () => {
+          if (!homeAmount.value.trim() && readAmount() > 0) homeAmount.value = amountToField(readAmount());
+        });
+        homeAmount.addEventListener("input", (event) => { event.target.value = formatAmountField(event.target.value); });
+        $("#home-name").addEventListener("input", () => clearFieldError("home-name", "home-name-field", "home-name-error"));
+        $("#home-contact").addEventListener("input", () => clearFieldError("home-contact", "home-contact-field", "home-contact-error"));
+
+        homeForm.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const name = $("#home-name").value.trim();
+          const contact = $("#home-contact").value.trim();
+          clearFieldError("home-name", "home-name-field", "home-name-error");
+          clearFieldError("home-contact", "home-contact-field", "home-contact-error");
+          let firstInvalid = null;
+          if (!name) {
+            setFieldError("home-name", "home-name-field", "home-name-error", "Пожалуйста, укажите имя");
+            firstInvalid = $("#home-name");
+          }
+          if (!contactLooksValid(contact)) {
+            setFieldError("home-contact", "home-contact-field", "home-contact-error", "Укажите телефон (10+ цифр), Telegram (@username) или email");
+            firstInvalid = firstInvalid || $("#home-contact");
+          }
+          if (firstInvalid) {
+            firstInvalid.focus();
+            return;
+          }
+          homeSubmit.disabled = true;
+          homeSubmit.classList.add("is-loading");
+          await sendApplication({
+            name,
+            contact,
+            amount: homeAmount.value.trim(),
+            country: $("#home-country").value.trim(),
+            message: $("#home-message").value.trim()
+          });
+          homeSubmit.classList.remove("is-loading");
+          homeSubmit.classList.add("is-success");
+          await new Promise((resolve) => window.setTimeout(resolve, reducedMotion.matches ? 0 : 500));
+          homeForm.hidden = true;
+          homeSuccess.hidden = false;
+          if (!reducedMotion.matches) homeSuccess.animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 350, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+          homeSuccess.focus({ preventScroll: true });
+        });
+
+        $("#home-again").addEventListener("click", () => {
+          homeForm.reset();
+          homeSubmit.disabled = false;
+          homeSubmit.classList.remove("is-loading", "is-success");
+          homeSuccess.hidden = true;
+          homeForm.hidden = false;
+          $("#home-name").focus();
+        });
+      }
 
       /* ===== ОТЗЫВЫ ===== */
       const reviewModal = $("#review-modal");
