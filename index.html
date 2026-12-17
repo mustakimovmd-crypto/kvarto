@@ -1677,16 +1677,6 @@
           <a class="button" href="#home" data-tab-link="home" data-scroll-to="calculator-section">Открыть калькулятор</a>
         </div>
 
-        <div class="private-band reveal">
-          <div class="private-copy">
-            <svg class="icon" aria-hidden="true"><use href="#icon-lock"></use></svg>
-            <div>
-              <h3>Хотите обсудить условия лично?</h3>
-              <p>Мы готовы конфиденциально обсудить ваш перевод и ответить на все вопросы. Оставьте заявку, и наш специалист свяжется с вами.</p>
-            </div>
-          </div>
-          <button class="button button-gold" id="open-consultation" type="button">Обсудить приватно</button>
-        </div>
       </div>
     </section>
 
@@ -2739,7 +2729,6 @@
           if (lastFocused && document.contains(lastFocused)) lastFocused.focus();
         }, reducedMotion.matches ? 0 : 300);
       }
-      $("#open-consultation").addEventListener("click", openModal);
       $$("[data-open-consultation]").forEach((button) => button.addEventListener("click", openModal));
 
       /* ===== ЧАСТЫЕ ВОПРОСЫ (АККОРДЕОН) ===== */
