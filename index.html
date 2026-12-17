@@ -624,6 +624,16 @@
     .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .consent-note { margin-top: 18px; color: rgba(168, 178, 193, 0.8); font-size: 12px; line-height: 1.6; }
     .consent-note a { color: var(--color-gold); text-decoration: underline; text-underline-offset: 3px; }
+    .send-error { margin: 14px 0 0; padding: 12px 14px; border: 1px solid rgba(229, 72, 77, 0.45); border-radius: 12px; color: #f3b9bb; background: rgba(229, 72, 77, 0.08); font-size: 13.5px; line-height: 1.55; }
+    .send-error a, .success-tg a { color: var(--color-gold); text-decoration: underline; text-underline-offset: 3px; }
+    .success-tg { margin-top: -14px; margin-bottom: 26px; color: var(--color-muted); font-size: 14.5px; }
+    .contact-direct { position: relative; margin-top: 34px; padding-top: 28px; border-top: 1px solid rgba(212, 175, 55, 0.18); }
+    .contact-direct-title { margin-bottom: 16px; color: var(--color-gold); font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; }
+    .contact-direct-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+    .contact-direct .button { min-height: 48px; padding: 0 24px; }
+    .contact-direct .button .icon { width: 18px; height: 18px; margin-right: 10px; }
+    .contact-email { color: var(--color-text); font-size: 15px; text-decoration: underline; text-decoration-color: rgba(212, 175, 55, 0.5); text-underline-offset: 4px; overflow-wrap: anywhere; }
+    .contact-email:hover { color: var(--color-gold-light); }
     .form-success { padding: 36px 0 8px; text-align: center; }
     .success-icon { display: grid; width: 72px; height: 72px; margin: 0 auto 24px; border-radius: 50%; color: var(--color-bg); background: var(--color-gold); place-items: center; }
     .success-icon .icon { width: 40px; height: 40px; }
@@ -991,6 +1001,7 @@
     <symbol id="icon-cash" viewBox="0 0 48 48"><rect x="4" y="12" width="40" height="24" rx="3"/><circle cx="24" cy="24" r="5.5"/><path d="M10 18v.5M38 29.5v.5"/></symbol>
     <symbol id="icon-trend" viewBox="0 0 48 48"><path d="M5 36 18 23l8 8 16-17"/><path d="M32 14h10v10"/></symbol>
     <symbol id="icon-arrow-right" viewBox="0 0 48 48"><path d="M8 24h31M27 12l12 12-12 12"/></symbol>
+    <symbol id="icon-telegram" viewBox="0 0 48 48"><path d="M43 7 4 22.5l12 4.4L38 13 20 30.2l.6 10.8 6.5-7.8 9.1 6.8L43 7Z"/></symbol>
     <symbol id="icon-plus" viewBox="0 0 48 48"><path d="M24 10v28M10 24h28"/></symbol>
   </svg>
 
@@ -1324,7 +1335,8 @@
       </div>
 
       <!-- ===== ЗАЯВКА =====
-           Форма пока не отправляет данные: подключите отправку в функции sendApplication в скрипте. -->
+           Куда приходят заявки и какой Telegram показывать — задаётся в блоке
+           «КОНТАКТЫ ДЛЯ ЗАЯВОК» (window.KVARTO_CONTACTS) в конце файла. -->
       <div class="home-section home-contact" id="contact-section">
         <div class="container home-contact-grid">
           <div class="contact-panel reveal">
@@ -1361,6 +1373,7 @@
                 </div>
               </div>
               <p class="consent-note">Нажимая «Отправить заявку», вы даёте согласие на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank" rel="noopener">Политикой конфиденциальности</a>.</p>
+              <p class="send-error" id="home-send-error" role="alert" hidden></p>
               <div class="submit-wrap">
                 <button class="button button-gold submit-button" id="home-submit" type="submit">
                   <span class="submit-label">Отправить заявку</span>
@@ -1372,6 +1385,7 @@
             <div class="form-success home-form-success" id="home-success" tabindex="-1" hidden>
               <div class="success-icon"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></div>
               <p>Спасибо! Заявка принята — мы свяжемся с вами в ближайшее время.</p>
+              <p class="success-tg" data-telegram-note hidden>Если удобнее — напишите нам в Telegram: <a data-telegram-link href="#" target="_blank" rel="noopener"></a></p>
               <button class="button" id="home-again" type="button">Отправить ещё одну</button>
             </div>
           </div>
@@ -1389,6 +1403,14 @@
               <li><span class="contact-fact-icon"><svg class="icon" aria-hidden="true"><use href="#icon-percent"></use></svg></span><div><strong>от 1,5%</strong><span>Комиссия известна до начала перевода</span></div></li>
               <li><span class="contact-fact-icon"><svg class="icon" aria-hidden="true"><use href="#icon-shield"></use></svg></span><div><strong>Без предоплаты</strong><span>Мы не просим переводить деньги заранее</span></div></li>
             </ul>
+            <!-- Появляется сам, когда в KVARTO_CONTACTS указан Telegram или email -->
+            <div class="contact-direct" id="contact-direct" hidden>
+              <p class="contact-direct-title">Или напишите напрямую</p>
+              <div class="contact-direct-links">
+                <a class="button button-gold" data-telegram-link data-telegram-button href="#" target="_blank" rel="noopener" hidden><svg class="icon" aria-hidden="true"><use href="#icon-telegram"></use></svg>Telegram</a>
+                <a class="contact-email" data-email-link href="#" hidden></a>
+              </div>
+            </div>
           </aside>
         </div>
       </div>
@@ -1742,6 +1764,7 @@
           <textarea id="client-message" name="message"></textarea>
         </div>
         <p class="consent-note">Нажимая «Отправить», вы даёте согласие на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank" rel="noopener">Политикой конфиденциальности</a>.</p>
+        <p class="send-error" id="consult-send-error" role="alert" hidden></p>
         <div class="submit-wrap">
           <button class="button submit-button" id="submit-consultation" type="submit" aria-label="Отправить заявку">
             <span class="submit-label">Отправить</span>
@@ -1753,10 +1776,29 @@
       <div class="form-success" id="form-success" hidden>
         <div class="success-icon"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></div>
         <p>Спасибо! Мы свяжемся с вами в ближайшее время.</p>
+        <p class="success-tg" data-telegram-note hidden>Если удобнее — напишите нам в Telegram: <a data-telegram-link href="#" target="_blank" rel="noopener"></a></p>
         <button class="button" id="success-close" type="button">Закрыть</button>
       </div>
     </div>
   </div>
+
+  <script>
+    /* ==================================================================
+       КОНТАКТЫ ДЛЯ ЗАЯВОК — впишите свои данные между кавычками
+       ------------------------------------------------------------------
+       email    — почта, на которую будут приходить заявки с сайта.
+                  Письма отправляет сервис FormSubmit (formsubmit.co).
+                  После первой заявки на эту почту придёт письмо
+                  «Activate Form» — нажмите в нём кнопку один раз.
+       telegram — ваш username в Telegram без @, например: kvarto_moscow.
+                  На сайте появится кнопка «Telegram» со ссылкой на вас.
+       Пока поле пустое, эта функция на сайте выключена.
+       ================================================================== */
+    window.KVARTO_CONTACTS = {
+      email: "",
+      telegram: ""
+    };
+  </script>
 
   <script>
     /* ===== СТРАХОВКА: если что-то пошло не так, сайт всё равно показывается ===== */
@@ -2578,6 +2620,76 @@
       menuToggle.addEventListener("click", () => drawer.classList.contains("is-open") ? closeDrawer() : openDrawer());
       $("#drawer-backdrop").addEventListener("click", () => closeDrawer());
 
+      /* ===== ОТПРАВКА ЗАЯВОК (настройки — в window.KVARTO_CONTACTS) ===== */
+      const contactsConfig = window.KVARTO_CONTACTS || {};
+      const leadEmailRaw = String(contactsConfig.email || "").trim();
+      const leadEmail = /^[^\s@/?#]+@[^\s@/?#]+\.[^\s@/?#]+$/.test(leadEmailRaw) ? leadEmailRaw : "";
+      const telegramUser = String(contactsConfig.telegram || "").trim()
+        .replace(/^https?:\/\/(www\.)?(t|telegram)\.me\//i, "").replace(/^@/, "").replace(/\/+$/, "");
+      const telegramUrl = /^[A-Za-z0-9_]{5,32}$/.test(telegramUser) ? `https://t.me/${telegramUser}` : "";
+      if (leadEmailRaw && !leadEmail) console.warn("KVARTO_CONTACTS.email: адрес почты указан с ошибкой");
+      if (contactsConfig.telegram && !telegramUrl) console.warn("KVARTO_CONTACTS.telegram: username указан с ошибкой");
+      if (!leadEmail) console.info("Кварто: почта для заявок не указана (KVARTO_CONTACTS.email) — заявки не отправляются.");
+
+      $$("[data-telegram-link]").forEach((link) => {
+        if (!telegramUrl) return;
+        link.href = telegramUrl;
+        if (!link.hasAttribute("data-telegram-button")) link.textContent = `@${telegramUser}`;
+        link.hidden = false;
+      });
+      $$("[data-telegram-note]").forEach((note) => { note.hidden = !telegramUrl; });
+      $$("[data-email-link]").forEach((link) => {
+        if (!leadEmail) return;
+        link.href = `mailto:${leadEmail}`;
+        link.textContent = leadEmail;
+        link.hidden = false;
+      });
+      const contactDirect = $("#contact-direct");
+      if (contactDirect) contactDirect.hidden = !(telegramUrl || leadEmail);
+
+      const wait = (ms) => new Promise((resolve) => window.setTimeout(resolve, reducedMotion.matches ? 0 : ms));
+      async function sendApplication(data) {
+        if (!leadEmail) {
+          await wait(1000);
+          return;
+        }
+        const fields = {
+          _subject: `Заявка с сайта Кварто — ${data.name}`,
+          _template: "table",
+          _captcha: "false",
+          "Форма": data.form,
+          "Имя": data.name,
+          "Контакт": data.contact,
+          "Сумма, $": data.amount || "—",
+          "Страна получателя": data.country || "—",
+          "Комментарий": data.message || "—"
+        };
+        const [response] = await Promise.all([
+          fetch(`https://formsubmit.co/ajax/${leadEmail}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify(fields)
+          }),
+          wait(600)
+        ]);
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || String(result.success) === "false") throw new Error(result.message || `HTTP ${response.status}`);
+      }
+      function showSendError(element) {
+        element.textContent = "Не удалось отправить заявку. Проверьте интернет и попробуйте ещё раз";
+        if (telegramUrl) {
+          element.append(" или напишите нам в Telegram: ");
+          const link = document.createElement("a");
+          link.href = telegramUrl;
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.textContent = `@${telegramUser}`;
+          element.append(link);
+        }
+        element.append(".");
+        element.hidden = false;
+      }
+
       /* ===== ОКНО И ФОРМА ===== */
       const form = $("#consult-form");
       const submitButton = $("#submit-consultation");
@@ -2604,6 +2716,7 @@
         form.reset();
         clearFieldError("client-name", "name-field", "name-error");
         clearFieldError("client-email", "email-field", "email-error");
+        $("#consult-send-error").hidden = true;
         form.hidden = false;
         successBlock.hidden = true;
         submitButton.disabled = false;
@@ -2647,7 +2760,7 @@
         event.target.value = formatAmountField(event.target.value);
       });
 
-      form.addEventListener("submit", (event) => {
+      form.addEventListener("submit", async (event) => {
         event.preventDefault();
         const name = $("#client-name").value.trim();
         const email = $("#client-email").value.trim();
@@ -2668,12 +2781,29 @@
           return;
         }
 
+        const sendError = $("#consult-send-error");
+        sendError.hidden = true;
         submitButton.disabled = true;
         submitButton.classList.add("is-loading");
-        submissionTimers.push(window.setTimeout(() => {
+        try {
+          await sendApplication({
+            form: "Окно «Приватная консультация»",
+            name,
+            contact: email,
+            amount: $("#consult-amount").value.trim(),
+            country: "",
+            message: $("#client-message").value.trim()
+          });
+        } catch (error) {
+          console.error("Кварто: заявка не отправлена", error);
           submitButton.classList.remove("is-loading");
-          submitButton.classList.add("is-success");
-        }, reducedMotion.matches ? 50 : 1000));
+          submitButton.disabled = false;
+          if (!modal.hidden) showSendError(sendError);
+          return;
+        }
+        if (modal.hidden) return;
+        submitButton.classList.remove("is-loading");
+        submitButton.classList.add("is-success");
         submissionTimers.push(window.setTimeout(async () => {
           if (!reducedMotion.matches) {
             const hiding = form.animate([{ opacity: 1, transform: "translateY(0)" }, { opacity: 0, transform: "translateY(-10px)" }], { duration: 250, fill: "forwards" });
@@ -2684,7 +2814,7 @@
           successBlock.hidden = false;
           successBlock.animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: reducedMotion.matches ? 1 : 350, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
           $("#success-close").focus();
-        }, reducedMotion.matches ? 100 : 1450));
+        }, reducedMotion.matches ? 50 : 450));
       });
 
       /* ===== ГЛАВНАЯ: ЦИФРЫ, ПЕРЕХОД К ЗАЯВКЕ, ФОРМА ===== */
@@ -2722,10 +2852,6 @@
         });
       });
 
-      // Здесь подключается реальная отправка заявки (fetch на ваш сервер, в Telegram-бота или сервис форм)
-      function sendApplication(data) {
-        return new Promise((resolve) => window.setTimeout(() => resolve(data), reducedMotion.matches ? 50 : 1000));
-      }
       const homeForm = $("#home-form");
       if (homeForm) {
         const homeSubmit = $("#home-submit");
@@ -2738,7 +2864,11 @@
           return (text.match(/\d/g) || []).length >= 10;
         };
         homeAmount.addEventListener("focus", () => {
-          if (!homeAmount.value.trim() && readAmount() > 0) homeAmount.value = amountToField(readAmount());
+          if (!homeAmount.value.trim() && readAmount() > 0) {
+            homeAmount.value = amountToField(readAmount());
+            // Подставленная сумма выделяется — если начать печатать, она заменится
+            requestAnimationFrame(() => { if (document.activeElement === homeAmount) homeAmount.select(); });
+          }
         });
         homeAmount.addEventListener("input", (event) => { event.target.value = formatAmountField(event.target.value); });
         $("#home-name").addEventListener("input", () => clearFieldError("home-name", "home-name-field", "home-name-error"));
@@ -2763,15 +2893,26 @@
             firstInvalid.focus();
             return;
           }
+          const homeSendError = $("#home-send-error");
+          homeSendError.hidden = true;
           homeSubmit.disabled = true;
           homeSubmit.classList.add("is-loading");
-          await sendApplication({
-            name,
-            contact,
-            amount: homeAmount.value.trim(),
-            country: $("#home-country").value.trim(),
-            message: $("#home-message").value.trim()
-          });
+          try {
+            await sendApplication({
+              form: "Заявка на главной",
+              name,
+              contact,
+              amount: homeAmount.value.trim(),
+              country: $("#home-country").value.trim(),
+              message: $("#home-message").value.trim()
+            });
+          } catch (error) {
+            console.error("Кварто: заявка не отправлена", error);
+            homeSubmit.classList.remove("is-loading");
+            homeSubmit.disabled = false;
+            showSendError(homeSendError);
+            return;
+          }
           homeSubmit.classList.remove("is-loading");
           homeSubmit.classList.add("is-success");
           await new Promise((resolve) => window.setTimeout(resolve, reducedMotion.matches ? 0 : 500));
