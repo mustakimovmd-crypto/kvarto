@@ -7,9 +7,7 @@
   <meta name="description" content="Кварто — принимаем только наличные: евро, рубли, доллары и дирхамы ОАЭ, конвертируем в USDT по самым лучшим курсам. Денежные переводы, комиссия от 1,8%. Москва, личная встреча.">
   <title>Кварто — денежные переводы</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230A1628'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%23D4AF37' stroke-width='2'/%3E%3Cpath d='M22 16v32M43 16 25 32l19 16' fill='none' stroke='%23D4AF37' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fonts/fonts.css">
   <style>
     /* ===== ЦВЕТА И ОБЩИЕ НАСТРОЙКИ ===== */
     :root {
@@ -625,12 +623,13 @@
     .consent-note a { color: var(--color-gold); text-decoration: underline; text-underline-offset: 3px; }
     .contact-cards { display: grid; margin-top: 30px; gap: 14px; }
     .contact-card { display: flex; min-height: 84px; padding: 18px 20px; align-items: center; gap: 16px; border: 1px solid rgba(212, 175, 55, 0.28); border-radius: 18px; color: var(--color-text); background: linear-gradient(150deg, rgba(25, 48, 88, 0.9), rgba(11, 24, 46, 0.9)); transition: border-color 0.35s, box-shadow 0.35s, transform 0.5s var(--ease-expo); }
+    .contact-card[hidden] { display: none; }
     .contact-card[href]:hover, .contact-card[href]:focus-visible { border-color: var(--color-gold); box-shadow: 0 16px 44px rgba(212, 175, 55, 0.14); transform: translateY(-3px); }
     .contact-card-icon { display: grid; width: 52px; height: 52px; flex: none; border-radius: 50%; color: #0a1628; background: var(--color-gold); place-items: center; }
     .contact-card-icon .icon { width: 24px; height: 24px; }
     .contact-card-body { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 4px; }
     .contact-card-label { color: var(--color-gold); font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; }
-    .contact-card-value { overflow: hidden; font-family: var(--font-display); font-size: 1.45rem; font-weight: 600; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+    .contact-card-value { overflow: hidden; font-family: var(--font-display); font-size: 1.45rem; font-weight: 600; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: lining-nums; }
     .contact-card-arrow { width: 22px; height: 22px; flex: none; color: var(--color-gold); transition: transform 0.4s var(--ease-expo); }
     .contact-card[href]:hover .contact-card-arrow { transform: translateX(4px); }
     .contact-card.is-empty { border-style: dashed; background: rgba(11, 24, 46, 0.5); cursor: default; }
@@ -998,6 +997,8 @@
     <symbol id="icon-cash" viewBox="0 0 48 48"><rect x="4" y="12" width="40" height="24" rx="3"/><circle cx="24" cy="24" r="5.5"/><path d="M10 18v.5M38 29.5v.5"/></symbol>
     <symbol id="icon-trend" viewBox="0 0 48 48"><path d="M5 36 18 23l8 8 16-17"/><path d="M32 14h10v10"/></symbol>
     <symbol id="icon-arrow-right" viewBox="0 0 48 48"><path d="M8 24h31M27 12l12 12-12 12"/></symbol>
+    <symbol id="icon-phone" viewBox="0 0 48 48"><path d="M14 5h-4a4 4 0 0 0-4 4c0 18 15 33 33 33a4 4 0 0 0 4-4v-4l-9-4-4 4c-5-2-10-7-12-12l4-4-4-9Z"/></symbol>
+    <symbol id="icon-chat" viewBox="0 0 48 48"><path d="M24 6C13.5 6 5 13.6 5 23c0 4 1.6 7.7 4.2 10.6L7 42l9-3.4c2.4 1 5.1 1.4 8 1.4 10.5 0 19-7.6 19-17S34.5 6 24 6Z"/><path d="M17 21h14M17 27h9"/></symbol>
     <symbol id="icon-mail" viewBox="0 0 48 48"><rect x="5" y="10" width="38" height="28" rx="4"/><path d="m6 13 18 13 18-13"/></symbol>
     <symbol id="icon-telegram" viewBox="0 0 48 48"><path d="M43 7 4 22.5l12 4.4L38 13 20 30.2l.6 10.8 6.5-7.8 9.1 6.8L43 7Z"/></symbol>
     <symbol id="icon-plus" viewBox="0 0 48 48"><path d="M24 10v28M10 24h28"/></symbol>
@@ -1321,7 +1322,7 @@
             <div class="gold-line" aria-hidden="true"></div>
           </header>
           <ol class="mini-steps">
-            <li class="mini-step reveal"><span class="mini-step-num" aria-hidden="true">01</span><h3>Сообщение</h3><p>Пишете нам в Telegram или на почту — это займёт минуту.</p></li>
+            <li class="mini-step reveal"><span class="mini-step-num" aria-hidden="true">01</span><h3>Сообщение</h3><p>Пишете нам удобным способом — это займёт минуту.</p></li>
             <li class="mini-step reveal" data-delay="1"><span class="mini-step-num" aria-hidden="true">02</span><h3>Расчёт курса</h3><p>Рассчитываем курс и итоговую сумму, согласуем время и место встречи.</p></li>
             <li class="mini-step reveal" data-delay="2"><span class="mini-step-num" aria-hidden="true">03</span><h3>Встреча</h3><p>В Москве вы подтверждаете условия и оплачиваете наличными.</p></li>
             <li class="mini-step reveal" data-delay="3"><span class="mini-step-num" aria-hidden="true">04</span><h3>Перевод</h3><p>Отправляем деньги получателю и сообщаем о выполнении.</p></li>
@@ -1340,12 +1341,22 @@
             <header>
               <p class="section-kicker">Контакты</p>
               <h2 id="contact-title">Напишите нам</h2>
-              <p class="contact-lead">Наши контакты — пишите в Telegram или на почту. Специалист ответит, рассчитает курс и согласует встречу в Москве.</p>
+              <p class="contact-lead">Наши контакты — напишите нам удобным способом. Специалист ответит, рассчитает курс и согласует встречу в Москве.</p>
             </header>
             <div class="contact-cards">
                 <a class="contact-card" data-contact="telegram" target="_blank" rel="noopener">
                   <span class="contact-card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-telegram"></use></svg></span>
                   <span class="contact-card-body"><span class="contact-card-label">Telegram</span><span class="contact-card-value" data-contact-value>@username</span></span>
+                  <svg class="icon contact-card-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+                </a>
+                <a class="contact-card" data-contact="whatsapp" target="_blank" rel="noopener">
+                  <span class="contact-card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-chat"></use></svg></span>
+                  <span class="contact-card-body"><span class="contact-card-label">WhatsApp</span><span class="contact-card-value" data-contact-value>+7 900 000-00-00</span></span>
+                  <svg class="icon contact-card-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+                </a>
+                <a class="contact-card" data-contact="phone">
+                  <span class="contact-card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg></span>
+                  <span class="contact-card-body"><span class="contact-card-label">Телефон</span><span class="contact-card-value" data-contact-value>+7 900 000-00-00</span></span>
                   <svg class="icon contact-card-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
                 </a>
                 <a class="contact-card" data-contact="email">
@@ -1502,7 +1513,7 @@
             <div class="step-content">
               <div class="step-icon"><svg class="icon" aria-hidden="true"><use href="#icon-document"></use></svg></div>
               <h3>Сообщение</h3>
-              <p>Вы пишете нам в Telegram или на почту и указываете сумму и получателя перевода.</p>
+              <p>Вы пишете нам по контактам с сайта и указываете сумму и получателя перевода.</p>
             </div>
           </article>
           <article class="process-step">
@@ -1654,8 +1665,8 @@
           <a class="nav-link" href="#commission" data-tab-link="commission">Комиссия</a>
         </nav>
       </div>
-      <!-- Юридический блок. Ссылки на privacy.html, terms.html, security.html из подвала убраны;
-           форм для сбора данных на сайте нет — клиенты пишут напрямую. -->
+      <!-- Юридический блок. Сайт не собирает персональные данные: нет форм, cookie,
+           аналитики и обращений браузера к сторонним серверам (шрифты и курсы — с этого же сайта). -->
       <div class="footer-legal">
         <p class="footer-disclaimer"><strong>Важная информация.</strong> Услуги оказываются только в Москве при личной встрече; принимаем только наличные. Курсы в бегущей строке носят справочный характер, окончательный курс фиксируется на встрече. Информация на сайте носит ознакомительный характер и не является публичной офертой. Точные условия перевода — сумма, комиссия, сроки и получатель — согласовываются с клиентом индивидуально до начала операции.</p>
       </div>
@@ -1685,12 +1696,22 @@
       </button>
       <div class="modal-heading">
         <h2 id="modal-title">Напишите нам</h2>
-        <p id="modal-subtitle">Обсудим ваш перевод конфиденциально. Напишите в Telegram или на почту — специалист ответит, рассчитает курс и согласует встречу в Москве.</p>
+        <p id="modal-subtitle">Обсудим ваш перевод конфиденциально. Напишите нам удобным способом — специалист ответит, рассчитает курс и согласует встречу в Москве.</p>
       </div>
       <div class="contact-cards">
         <a class="contact-card" data-contact="telegram" target="_blank" rel="noopener">
           <span class="contact-card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-telegram"></use></svg></span>
           <span class="contact-card-body"><span class="contact-card-label">Telegram</span><span class="contact-card-value" data-contact-value>@username</span></span>
+          <svg class="icon contact-card-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+        </a>
+        <a class="contact-card" data-contact="whatsapp" target="_blank" rel="noopener">
+          <span class="contact-card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-chat"></use></svg></span>
+          <span class="contact-card-body"><span class="contact-card-label">WhatsApp</span><span class="contact-card-value" data-contact-value>+7 900 000-00-00</span></span>
+          <svg class="icon contact-card-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+        </a>
+        <a class="contact-card" data-contact="phone">
+          <span class="contact-card-icon"><svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg></span>
+          <span class="contact-card-body"><span class="contact-card-label">Телефон</span><span class="contact-card-value" data-contact-value>+7 900 000-00-00</span></span>
           <svg class="icon contact-card-arrow" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
         </a>
         <a class="contact-card" data-contact="email">
@@ -1706,14 +1727,17 @@
     /* ==================================================================
        НАШИ КОНТАКТЫ — впишите свои данные между кавычками
        ------------------------------------------------------------------
-       telegram — ваш username в Telegram без @, например: kvarto_moscow
-       email    — ваша почта для клиентов, например: info@kvarto.ru
-       Они появятся в блоке «Напишите нам» на главной и в окне,
-       которое открывают кнопки «Обсудить приватно» и «Написать нам».
+       Заполните те способы связи, которые используете; пустые не будут
+       показаны. Контакты появятся в блоке «Напишите нам» на главной и в
+       окне, которое открывают кнопки «Обсудить приватно» и «Написать нам».
+       Пока не заполнено ни одного поля, на сайте видны пунктирные
+       образцы для Telegram и почты.
        ================================================================== */
     window.KVARTO_CONTACTS = {
-      telegram: "",
-      email: ""
+      telegram: "",   // username без @, например: kvarto_moscow
+      whatsapp: "",   // номер для WhatsApp, например: +7 900 123-45-67
+      phone: "",      // номер для звонков, например: +7 900 123-45-67
+      email: ""       // почта, например: info@kvarto.ru
     };
   </script>
 
@@ -2538,27 +2562,49 @@
 
       /* ===== НАШИ КОНТАКТЫ (настройки — в window.KVARTO_CONTACTS) ===== */
       const contactsConfig = window.KVARTO_CONTACTS || {};
-      const telegramUser = String(contactsConfig.telegram || "").trim()
+      const clean = (value) => String(value || "").trim();
+      const telegramUser = clean(contactsConfig.telegram)
         .replace(/^https?:\/\/(www\.)?(t|telegram)\.me\//i, "").replace(/^@/, "").replace(/\/+$/, "");
-      const telegramUrl = /^[A-Za-z0-9_]{5,32}$/.test(telegramUser) ? `https://t.me/${telegramUser}` : "";
-      const emailRaw = String(contactsConfig.email || "").trim();
-      const contactEmail = /^[^\s@/?#]+@[^\s@/?#]+\.[^\s@/?#]+$/.test(emailRaw) ? emailRaw : "";
-      if (contactsConfig.telegram && !telegramUrl) console.warn("KVARTO_CONTACTS.telegram: username указан с ошибкой");
-      if (emailRaw && !contactEmail) console.warn("KVARTO_CONTACTS.email: адрес почты указан с ошибкой");
+      const phoneDigits = (value) => {
+        let digits = clean(value).replace(/\D/g, "");
+        if (digits.length === 11 && digits[0] === "8") digits = `7${digits.slice(1)}`;
+        return digits.length >= 10 && digits.length <= 15 ? digits : "";
+      };
+      const emailText = clean(contactsConfig.email);
+      const whatsappDigits = phoneDigits(contactsConfig.whatsapp);
+      const phoneNumber = phoneDigits(contactsConfig.phone);
+      // Для каждого способа связи: ссылка, текст на карточке, подпись для экранных дикторов
+      const contactLinks = {
+        telegram: /^[A-Za-z0-9_]{5,32}$/.test(telegramUser)
+          ? { href: `https://t.me/${telegramUser}`, text: `@${telegramUser}`, label: `Написать в Telegram @${telegramUser}` } : null,
+        whatsapp: whatsappDigits
+          ? { href: `https://wa.me/${whatsappDigits}`, text: clean(contactsConfig.whatsapp), label: `Написать в WhatsApp ${clean(contactsConfig.whatsapp)}` } : null,
+        phone: phoneNumber
+          ? { href: `tel:+${phoneNumber}`, text: clean(contactsConfig.phone), label: `Позвонить ${clean(contactsConfig.phone)}` } : null,
+        email: /^[^\s@/?#]+@[^\s@/?#]+\.[^\s@/?#]+$/.test(emailText)
+          ? { href: `mailto:${emailText}`, text: emailText, label: `Написать на почту ${emailText}` } : null
+      };
+      Object.keys(contactLinks).forEach((key) => {
+        if (clean(contactsConfig[key]) && !contactLinks[key]) console.warn(`KVARTO_CONTACTS.${key}: значение указано с ошибкой`);
+      });
+      const anyContact = Object.values(contactLinks).some(Boolean);
       $$("[data-contact]").forEach((card) => {
-        const isTelegram = card.dataset.contact === "telegram";
-        const href = isTelegram ? telegramUrl : (contactEmail ? `mailto:${contactEmail}` : "");
-        const value = $("[data-contact-value]", card);
-        if (href) {
-          card.href = href;
-          value.textContent = isTelegram ? `@${telegramUser}` : contactEmail;
-          card.setAttribute("aria-label", isTelegram ? `Написать в Telegram @${telegramUser}` : `Написать на почту ${contactEmail}`);
-        } else {
-          // Контакт ещё не указан: карточка остаётся образцом и никуда не ведёт
+        const kind = card.dataset.contact;
+        const link = contactLinks[kind];
+        if (link) {
+          card.href = link.href;
+          $("[data-contact-value]", card).textContent = link.text;
+          card.setAttribute("aria-label", link.label);
+          return;
+        }
+        card.removeAttribute("href");
+        // Ничего не заполнено — показываем пунктирные образцы Telegram и почты; иначе пустые прячем
+        if (!anyContact && (kind === "telegram" || kind === "email")) {
           card.classList.add("is-empty");
-          card.removeAttribute("href");
           card.setAttribute("aria-disabled", "true");
-          card.setAttribute("aria-label", isTelegram ? "Telegram — скоро здесь появится наш username" : "Email — скоро здесь появится наша почта");
+          card.setAttribute("aria-label", kind === "telegram" ? "Telegram — скоро здесь появится наш контакт" : "Email — скоро здесь появится наша почта");
+        } else {
+          card.hidden = true;
         }
       });
 
@@ -2702,14 +2748,15 @@
 
   <!-- ===== КУРСЫ ВАЛЮТ (бегущая строка в шапке) =====
        Показывает цену 1 USDT в долларах, евро, дирхамах ОАЭ и рублях.
-       Основной источник — CoinGecko (рыночная цена USDT), запасной — курсы ЦБ РФ
-       (USDT считается равным 1 доллару). MARKUP — наценка к исходной цене. -->
+       Цены берутся из файла rates.json на этом же сайте — его обновляет
+       GitHub Actions (.github/workflows/rates.yml, scripts/update_rates.py).
+       Браузер посетителя к сторонним сервисам не обращается.
+       MARKUP — наценка к исходной цене. -->
   <script>
     (() => {
       "use strict";
       const MARKUP = 0.05;
-      const MARKET_SOURCE = "https://api.coingecko.com/api/v3/simple/price?ids=tether&vs_currencies=usd,eur,aed,rub&include_24hr_change=true&include_last_updated_at=true";
-      const CBR_SOURCE = "https://www.cbr-xml-daily.ru/daily_json.js";
+      const SOURCE = "rates.json";
       // Порядок показа и подписи валют
       const CURRENCIES = [
         { code: "USD", sign: "$" },
@@ -2732,56 +2779,9 @@
 
       const escapeHtml = (text) => String(text).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
       const isPositive = (value) => Number.isFinite(value) && value > 0;
-      const today = () => {
-        const now = new Date();
-        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-      };
-
-      // CoinGecko: { tether: { usd, usd_24h_change, eur, …, last_updated_at } }
-      function fromMarket(data) {
-        const t = data && data.tether;
-        if (!t) return null;
-        const rows = {};
-        for (const { code } of CURRENCIES) {
-          const key = code.toLowerCase();
-          const price = Number(t[key]);
-          if (!isPositive(price)) return null;
-          const change = Number(t[`${key}_24h_change`]);
-          rows[code] = { price, change: Number.isFinite(change) ? change : 0 };
-        }
-        const stamp = Number(t.last_updated_at);
-        let date = today();
-        if (isPositive(stamp)) {
-          const d = new Date(stamp * 1000);
-          date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-        }
-        return { date, rows };
-      }
-
-      // ЦБ РФ: рубли за единицу валюты → цена 1 USDT (= 1 USD) в каждой валюте
-      function fromCbr(data) {
-        if (!data || typeof data.Date !== "string" || !data.Valute) return null;
-        const rub = (code, field) => {
-          const row = data.Valute[code];
-          if (!row) return NaN;
-          return Number(row[field]) / (Number(row.Nominal) || 1);
-        };
-        const usdNow = rub("USD", "Value");
-        const usdPrev = rub("USD", "Previous");
-        if (!isPositive(usdNow)) return null;
-        const rows = { USD: { price: 1, change: 0 } };
-        for (const code of ["EUR", "AED"]) {
-          const now = usdNow / rub(code, "Value");
-          const prev = usdPrev / rub(code, "Previous");
-          if (!isPositive(now)) return null;
-          rows[code] = { price: now, change: isPositive(prev) ? (now / prev - 1) * 100 : 0 };
-        }
-        rows.RUB = { price: usdNow, change: isPositive(usdPrev) ? (usdNow / usdPrev - 1) * 100 : 0 };
-        return { date: data.Date.slice(0, 10), rows };
-      }
 
       function valid(rates) {
-        return rates && typeof rates.date === "string" && rates.rows &&
+        return rates && typeof rates.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(rates.date) && rates.rows &&
           CURRENCIES.every(({ code }) => rates.rows[code] && isPositive(Number(rates.rows[code].price)));
       }
 
@@ -2840,16 +2840,13 @@
 
       async function load() {
         let rates = null;
-        try { rates = fromMarket(await fetchJson(MARKET_SOURCE)); } catch (error) { rates = null; }
-        if (!valid(rates)) {
-          try { rates = fromCbr(await fetchJson(CBR_SOURCE)); } catch (error) { rates = null; }
-        }
+        try { rates = await fetchJson(`${SOURCE}?t=${Math.floor(Date.now() / REFRESH_MS)}`); } catch (error) { rates = null; }
         if (valid(rates)) {
           current = rates;
           writeCache(rates);
           render();
         } else if (!current) {
-          // Нет связи с источниками: остаются последние сохранённые курсы или текст без цифр
+          // Нет файла с курсами или связи: остаются последние сохранённые курсы или текст без цифр
           render();
         }
       }

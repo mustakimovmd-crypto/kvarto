@@ -1,0 +1,35 @@
+# Обновляет rates.json (цена 1 USDT) каждые 3 часа.
+# Запустить вручную: вкладка Actions → «Курсы USDT» → Run workflow.
+name: Курсы USDT
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rates
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Получить курсы
+        run: python3 scripts/update_rates.py
+      - name: Сохранить, если изменились
+        run: |
+          if [ -z "$(git status --porcelain -- rates.json)" ]; then
+            echo "Курсы не изменились"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add rates.json
+          git commit -m "Обновление курсов USDT"
+          git pull --rebase --quiet
+          git push
