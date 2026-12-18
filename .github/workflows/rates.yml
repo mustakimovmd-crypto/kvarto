@@ -1,10 +1,16 @@
-# Обновляет rates.json (цена 1 USDT) каждые 3 часа.
+# Обновляет rates.json (цена 1 USDT) каждые 3 часа — то есть несколько раз в день.
+# Также запускается сразу после изменения этого файла или скрипта.
 # Запустить вручную: вкладка Actions → «Курсы USDT» → Run workflow.
 name: Курсы USDT
 
 on:
   schedule:
     - cron: "17 */3 * * *"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/rates.yml"
+      - "scripts/update_rates.py"
   workflow_dispatch:
 
 permissions:
