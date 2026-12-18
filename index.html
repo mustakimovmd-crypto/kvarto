@@ -458,6 +458,27 @@
     .result-label { display: block; margin-bottom: 8px; color: var(--color-muted); font-size: 12px; }
     .result-value { display: block; font-size: 1.2rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .result-total .result-value { color: var(--color-gold); font-size: 1.45rem; font-weight: 800; }
+    .calc-pay { margin-top: 22px; padding: 22px 16px 18px; border: 1px solid rgba(212, 175, 55, 0.28); border-radius: 14px; background: linear-gradient(160deg, rgba(212, 175, 55, 0.07), rgba(10, 22, 40, 0.55) 60%); }
+    .calc-pay-title { margin-bottom: 16px; color: var(--color-gold); font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-align: center; text-transform: uppercase; }
+    .calc-pay-date { color: var(--color-muted); }
+    .calc-pay-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .pay-item { display: flex; min-width: 0; padding: 14px 8px 12px; flex-direction: column; align-items: center; gap: 4px; border-radius: 10px; background: rgba(10, 22, 40, 0.6); text-align: center; }
+    .pay-code { color: var(--color-gold); font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.12em; }
+    .pay-value { max-width: 100%; overflow: hidden; color: var(--color-text); font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; line-height: 1.15; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+    .pay-name { color: var(--color-muted); font-size: 11.5px; }
+    .calc-pay-note { margin-top: 14px; color: var(--color-muted); font-size: 12.5px; line-height: 1.5; text-align: center; }
+    @media (max-width: 639px) {
+      .calc-pay-grid { grid-template-columns: 1fr; gap: 8px; }
+      .pay-item { display: grid; padding: 12px 14px; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "code value" "name value"; align-items: center; column-gap: 14px; row-gap: 2px; text-align: left; }
+      .pay-code { grid-area: code; }
+      .pay-name { grid-area: name; }
+      .pay-value { grid-area: value; justify-self: end; font-size: 1.3rem; }
+    }
+    @media (min-width: 768px) {
+      .calc-pay { padding: 24px 22px 20px; }
+      .calc-pay-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+      .pay-value { font-size: 1.5rem; }
+    }
     .rate-flash { animation: rateFlash 0.5s var(--ease-main); }
     .calc-prompt { margin-top: 28px; padding: 28px 16px; border: 1px dashed rgba(212, 175, 55, 0.35); border-radius: 12px; color: var(--color-muted); text-align: center; }
 
@@ -1244,6 +1265,16 @@
                 <span class="result-label">Итого с комиссией</span>
                 <strong class="result-value" id="result-total">51 075,00 $</strong>
               </div>
+            </div>
+            <div class="calc-pay" id="calc-pay" hidden>
+              <p class="calc-pay-title">К оплате наличными <span class="calc-pay-date" id="calc-pay-date"></span></p>
+              <div class="calc-pay-grid">
+                <div class="pay-item"><span class="pay-code">USD</span><strong class="pay-value" data-pay="USD">—</strong><span class="pay-name">доллары</span></div>
+                <div class="pay-item"><span class="pay-code">EUR</span><strong class="pay-value" data-pay="EUR">—</strong><span class="pay-name">евро</span></div>
+                <div class="pay-item"><span class="pay-code">AED</span><strong class="pay-value" data-pay="AED">—</strong><span class="pay-name">дирхамы ОАЭ</span></div>
+                <div class="pay-item"><span class="pay-code">RUB</span><strong class="pay-value" data-pay="RUB">—</strong><span class="pay-name">рубли</span></div>
+              </div>
+              <p class="calc-pay-note">Итог с комиссией по курсу Кварто — в той валюте, которой вам удобно платить.</p>
             </div>
             <p class="tier-hint" id="tier-hint"></p>
             <p class="calc-prompt" id="calc-prompt" hidden>Введите сумму перевода</p>
@@ -2110,6 +2141,31 @@
           tierHint.innerHTML = `Вы получаете <strong>минимальную ставку</strong> Кварто`;
         }
       }
+      /* Оплата в четырёх валютах: курсы приходят из скрипта «КУРСЫ ВАЛЮТ» (событие kvarto:rates) */
+      const PAY_SIGNS = { USD: "$", EUR: "€", AED: "Dh", RUB: "₽" };
+      const payFormat = new Intl.NumberFormat("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const calcPay = $("#calc-pay");
+      let payRates = window.KVARTO_RATES || null;
+      function updatePay(total) {
+        if (!calcPay) return;
+        if (!total || !payRates) {
+          calcPay.hidden = true;
+          return;
+        }
+        $$("[data-pay]", calcPay).forEach((cell) => {
+          const code = cell.dataset.pay;
+          const unit = payRates.prices[code];
+          cell.textContent = unit ? `${payFormat.format(Math.round(total * unit * 100) / 100)} ${PAY_SIGNS[code]}` : "—";
+        });
+        const [y, m, d] = payRates.date.split("-");
+        $("#calc-pay-date").textContent = `· курс на ${d}.${m}.${y}`;
+        calcPay.hidden = false;
+      }
+      document.addEventListener("kvarto:rates", (event) => {
+        payRates = event.detail;
+        updateCalculator(true);
+      });
+
       function updateCalculator(immediate = false, fromSlider = false) {
         const amount = readAmount();
         if (!fromSlider) amountRange.value = String(amountToSlider(amount));
@@ -2120,6 +2176,7 @@
         if (!amount) {
           calcResults.hidden = true;
           calcPrompt.hidden = false;
+          updatePay(0);
           tierHint.textContent = "";
           highlightTier(null);
           previousRate = null;
@@ -2145,6 +2202,7 @@
         }
         animateValue(resultFee, fee, immediate);
         animateValue(resultTotal, total, immediate);
+        updatePay(total);
         previousRate = rate;
         clearTimeout(announcementTimer);
         announcementTimer = window.setTimeout(() => {
@@ -2804,6 +2862,15 @@
       }
 
       // Повторяем набор, чтобы строка была шире экрана, и дублируем для бесшовной прокрутки
+      // Передаём курсы калькулятору: цена 1 USDT в каждой валюте уже с наценкой
+      function publish() {
+        if (!valid(current)) return;
+        const prices = {};
+        CURRENCIES.forEach(({ code }) => { prices[code] = Number(current.rows[code].price) * (1 + MARKUP); });
+        window.KVARTO_RATES = { date: current.date, prices };
+        document.dispatchEvent(new CustomEvent("kvarto:rates", { detail: window.KVARTO_RATES }));
+      }
+
       function render() {
         const items = itemsHtml(current);
         track.innerHTML = `<div class="rate-group">${items}</div>`;
@@ -2845,6 +2912,7 @@
           current = rates;
           writeCache(rates);
           render();
+          publish();
         } else if (!current) {
           // Нет файла с курсами или связи: остаются последние сохранённые курсы или текст без цифр
           render();
@@ -2854,6 +2922,7 @@
       try { localStorage.removeItem("kvarto-rates-v1"); } catch (error) { /* старый кэш */ }
       current = readCache();
       render();
+      publish();
       load();
       setInterval(load, REFRESH_MS);
 
