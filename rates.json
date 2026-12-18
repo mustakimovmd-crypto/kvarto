@@ -3,16 +3,16 @@
   "source": "coingecko",
   "rows": {
     "USD": {
-      "price": 0.998982,
-      "change": -0.016
+      "price": 0.998992,
+      "change": -0.017
     },
     "EUR": {
-      "price": 0.932244,
+      "price": 0.932254,
       "change": -0.149
     },
     "AED": {
       "price": 3.67,
-      "change": -0.016
+      "change": -0.017
     },
     "RUB": {
       "price": 82.84,
