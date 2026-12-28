@@ -1,22 +1,22 @@
 {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "source": "coingecko",
   "rows": {
     "USD": {
-      "price": 0.999454,
-      "change": 0.018
+      "price": 0.999254,
+      "change": -0.026
     },
     "EUR": {
-      "price": 0.932109,
-      "change": -0.155
+      "price": 0.936415,
+      "change": 0.456
     },
     "AED": {
       "price": 3.67,
-      "change": 0.018
+      "change": -0.026
     },
     "RUB": {
-      "price": 81.72,
-      "change": -0.026
+      "price": 81.92,
+      "change": 0.242
     }
   }
 }
